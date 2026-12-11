@@ -13,3 +13,39 @@
 export function formatThousands(n) {
   return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('ja-JP') : String(n);
 }
+
+/** 外から来た文字（写真の作者名など）をHTMLに入れるときの書き換え */
+export function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * 【80本目、Minami決定】写真の作者とライセンスの1行の文字（「写真：作者名／CC BY-SA 4.0」）。
+ * パブリックドメイン・CC0は「パブリックドメイン」。作者かライセンスが取れなかった写真は「写真：Wikimedia Commons」
+ * （日本語版Wikipediaに直接上げられたファイルは「写真：Wikipedia 日本語版」）。image_creditが無ければ空文字。
+ * image_creditはビルドのとき（scripts/build-pipeline/photo-credits.js）に付ける。
+ */
+export function photoCreditText(credit) {
+  if (!credit || !credit.page_url) return '';
+  if (credit.license) {
+    const license = credit.public_domain ? 'パブリックドメイン' : credit.license;
+    return credit.artist ? `写真：${credit.artist}／${license}` : `写真：${license}`;
+  }
+  return credit.source === 'ja' ? '写真：Wikipedia 日本語版' : '写真：Wikimedia Commons';
+}
+
+/**
+ * 写真の下に出す1行（ファイルのページへのリンクはこの1つだけ）。1行に収まらなければCSSで…にする（.photo-credit）。
+ * @param {object|undefined} credit spot.image_credit
+ * @param {string} className 'detail-photo-credit' または 'photo-viewer-credit'
+ */
+export function photoCreditHtml(credit, className) {
+  const text = photoCreditText(credit);
+  if (!text) return '';
+  return `<p class="photo-credit ${className}"><a href="${escapeHtml(credit.page_url)}" target="_blank" rel="noopener" title="${escapeHtml(text)}">${escapeHtml(text)}</a></p>`;
+}

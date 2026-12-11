@@ -1549,6 +1549,38 @@ body {
   margin: 0;
 }
 
+/* 【80本目、Minami決定】詳細の写真と、その下の作者とライセンスの1行（「写真：作者名／CC BY-SA 4.0」）。
+   1行に収まらなければ…で省く。写真の読み込みに失敗して代わりの絵になったときは出さない。 */
+.detail-photo {
+  margin: 0 0 8px;
+}
+
+.detail-photo .detail-image-btn {
+  margin: 0;
+}
+
+.photo-credit {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-photo-credit {
+  margin-top: 2px;
+  color: var(--color-text-sub);
+}
+
+.photo-credit a {
+  color: inherit;
+}
+
+.detail-photo:has(.spot-image-placeholder) .detail-photo-credit {
+  display: none;
+}
+
 .detail-image.spot-image-placeholder {
   height: 120px;
   font-size: 3rem;
@@ -1588,8 +1620,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 56px 12px 12px;
+  padding: 56px 12px 40px;
   background: rgba(0, 0, 0, 0.88);
+}
+
+/* 【80本目】拡大表示の作者とライセンスの1行（写真の下、画面の下の端） */
+.photo-viewer-credit-slot {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  text-align: center;
+}
+
+.photo-viewer-credit {
+  color: #fff;
+  font-size: 0.8rem;
 }
 
 .photo-viewer[hidden] {
@@ -4034,7 +4080,7 @@ body {
 
   /* 【66本目】低い画面（.sheet-compact、400×464など）の詳細：横幅いっぱいの写真では紹介文まで入らないため、写真は左に
      小さく置き、紹介文を横に回り込ませる（スクロールせずに名前・写真・紹介文の1行目が見える） */
-  #app-layout.sheet-compact .results-sheet .detail-image-btn,
+  #app-layout.sheet-compact .results-sheet .detail-photo,
   #app-layout.sheet-compact .results-sheet .detail-image.spot-image-placeholder {
     float: left;
     width: 112px;

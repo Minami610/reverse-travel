@@ -12,7 +12,7 @@ import { buildOnwardCandidates } from './onward-candidates.js';
 import { MapView, isFiniteNumber, formatReachRadiusKm, pinCategory } from './map-view.js';
 import { isWebglLikelySupported, loadTerrainModule, preloadTerrainModuleWhenIdle } from './terrain-loader.js';
 import { LayoutController } from './layout-controller.js';
-import { formatThousands } from './format.js';
+import { formatThousands, photoCreditHtml } from './format.js';
 import {
   loadFavorites, isFavorite, toggleFavorite, removeFavorite, upsertFavorite,
   buildSpotShareUrl, parseSpotShareParams, buildListShareUrl, parseListParam,
@@ -3054,8 +3054,9 @@ class ReverseTravel {
       typeof spot.source_ride_duration_min === 'number' ? `片道 約${spot.source_ride_duration_min}分` : null,
       isFiniteNumber(spot.distance) ? `駅から${spot.distance.toFixed(1)}km` : null,
     ].filter(Boolean);
+    // 【80本目、Minami決定】写真の下に作者とライセンスを小さく1行（Commonsのファイルのページへのリンクはこの1つだけ）
     const imageHtml = spot.image
-      ? `<button type="button" class="detail-image-btn" aria-label="写真を大きく見る">${renderSpotImageHtml(spot, 'detail-image')}</button>`
+      ? `<div class="detail-photo"><button type="button" class="detail-image-btn" aria-label="写真を大きく見る">${renderSpotImageHtml(spot, 'detail-image')}</button>${photoCreditHtml(spot.image_credit, 'detail-photo-credit')}</div>`
       : renderSpotImageHtml(spot, 'detail-image');
     const html = `
       <div class="detail-head">
@@ -3166,7 +3167,7 @@ class ReverseTravel {
       viewer.hidden = true;
       viewer.setAttribute('role', 'dialog');
       viewer.setAttribute('aria-modal', 'true');
-      viewer.innerHTML = '<img class="photo-viewer-image" alt=""><button type="button" class="photo-viewer-close" aria-label="閉じる">×</button>';
+      viewer.innerHTML = '<img class="photo-viewer-image" alt=""><div class="photo-viewer-credit-slot"></div><button type="button" class="photo-viewer-close" aria-label="閉じる">×</button>';
       document.body.appendChild(viewer);
       const close = () => {
         if (viewer.hidden) return;
@@ -3183,6 +3184,8 @@ class ReverseTravel {
     const img = viewer.querySelector('.photo-viewer-image');
     img.src = spot.image;
     img.alt = spot.name;
+    // 【80本目】拡大表示にも作者とライセンスの1行（取れなかった写真は「写真：Wikimedia Commons」）
+    viewer.querySelector('.photo-viewer-credit-slot').innerHTML = photoCreditHtml(spot.image_credit, 'photo-viewer-credit');
     viewer.setAttribute('aria-label', `${spot.name}の写真`);
     viewer.hidden = false;
     document.addEventListener('keydown', viewer._onKey);

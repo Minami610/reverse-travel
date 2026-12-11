@@ -2238,6 +2238,38 @@ body {
   margin: 0;
 }
 
+/* 【80本目、Minami決定】詳細の写真と、その下の作者とライセンスの1行（「写真：作者名／CC BY-SA 4.0」）。
+   1行に収まらなければ…で省く。写真の読み込みに失敗して代わりの絵になったときは出さない。 */
+.detail-photo {
+  margin: 0 0 8px;
+}
+
+.detail-photo .detail-image-btn {
+  margin: 0;
+}
+
+.photo-credit {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-photo-credit {
+  margin-top: 2px;
+  color: var(--color-text-sub);
+}
+
+.photo-credit a {
+  color: inherit;
+}
+
+.detail-photo:has(.spot-image-placeholder) .detail-photo-credit {
+  display: none;
+}
+
 .detail-image.spot-image-placeholder {
   height: 120px;
   font-size: 3rem;
@@ -2277,8 +2309,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 56px 12px 12px;
+  padding: 56px 12px 40px;
   background: rgba(0, 0, 0, 0.88);
+}
+
+/* 【80本目】拡大表示の作者とライセンスの1行（写真の下、画面の下の端） */
+.photo-viewer-credit-slot {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  text-align: center;
+}
+
+.photo-viewer-credit {
+  color: #fff;
+  font-size: 0.8rem;
 }
 
 .photo-viewer[hidden] {
@@ -4723,7 +4769,7 @@ body {
 
   /* 【66本目】低い画面（.sheet-compact、400×464など）の詳細：横幅いっぱいの写真では紹介文まで入らないため、写真は左に
      小さく置き、紹介文を横に回り込ませる（スクロールせずに名前・写真・紹介文の1行目が見える） */
-  #app-layout.sheet-compact .results-sheet .detail-image-btn,
+  #app-layout.sheet-compact .results-sheet .detail-photo,
   #app-layout.sheet-compact .results-sheet .detail-image.spot-image-placeholder {
     float: left;
     width: 112px;
@@ -5187,7 +5233,7 @@ body {
         「NEW」は、検索した金額（検索し直したときは前の検索の金額）より高く、今の金額で新しく行けるようになった場所です。
         近くにたくさんある場所は数字の丸にまとまり、押すと近づいて分かれます。
         ピンを押すと、パソコンでは左の一覧にその場所の詳しい情報（行きかた・運賃など）が出ます。スマートフォンでは下にその場所のカードが出て、「詳細を見る」で詳しい情報が見られます（×か、地図の何もないところを押すと元に戻ります）。
-        詳しい情報の写真を押すと、画面いっぱいに大きく見られます。
+        詳しい情報の写真を押すと、画面いっぱいに大きく見られます。写真の下には、写真の作者とライセンスが出ます（押すと Wikimedia Commons の写真のページが開きます）。
       </p>
 
       <h3>金額を変える</h3>
@@ -5214,6 +5260,7 @@ body {
       <p>
         地図の右下の「i」を押すと、地図の出典が出ます。「データ出典・免責」を押すと、使っているデータの一覧・
         正確さを保証できないこと・問い合わせ先が見られます。運行の内容は、お出かけ前に各交通事業者の案内で確かめてください。
+        観光地の名前・分類・座標は Wikidata（CC0）、紹介文は Wikipedia 日本語版（本文は CC BY-SA 4.0）、写真は Wikimedia Commons の各ファイル（ライセンスはファイルごと）を使っています。
       </p>
 
       <h3>予算に含まれるもの・含まれないもの</h3>
@@ -5251,8 +5298,10 @@ body {
         提供実験のデータのため、国土地理院の都合で仕様が変わったり提供が終わったりすることがあります
         （地図を読み込む前と、WebGLが使えない端末では、地理院タイルの淡色地図を表示します）。
         3D表示では、地理院タイル（標高タイル）を<strong>加工して立体の地形として表示</strong>しています。<br>
-        観光地の説明・画像・座標は <strong>Wikipedia 日本語版</strong>および <strong>Wikidata</strong>
-        （<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）に基づきます。
+        観光地の名前・分類・座標は <strong>Wikidata</strong>（<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0</a>）、
+        紹介文は <strong>Wikipedia 日本語版</strong>の記事（本文は <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）、
+        写真は <strong>Wikimedia Commons</strong> の各ファイル（ライセンスはファイルごとに異なります）に基づきます。
+        写真の作者とライセンスは、各場所の詳細に表示しています。
       </p>
       <ul id="about-build-time-data-list">
         <li>読み込み中…</li>
@@ -5362,6 +5411,42 @@ function debugLog(...args) {
 /** 数字を3桁区切りにする（例: 1740 → "1,740"）。数でないもの（壊れた値）はそのまま文字にする */
 function formatThousands(n) {
   return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('ja-JP') : String(n);
+}
+
+/** 外から来た文字（写真の作者名など）をHTMLに入れるときの書き換え */
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * 【80本目、Minami決定】写真の作者とライセンスの1行の文字（「写真：作者名／CC BY-SA 4.0」）。
+ * パブリックドメイン・CC0は「パブリックドメイン」。作者かライセンスが取れなかった写真は「写真：Wikimedia Commons」
+ * （日本語版Wikipediaに直接上げられたファイルは「写真：Wikipedia 日本語版」）。image_creditが無ければ空文字。
+ * image_creditはビルドのとき（scripts/build-pipeline/photo-credits.js）に付ける。
+ */
+function photoCreditText(credit) {
+  if (!credit || !credit.page_url) return '';
+  if (credit.license) {
+    const license = credit.public_domain ? 'パブリックドメイン' : credit.license;
+    return credit.artist ? `写真：${credit.artist}／${license}` : `写真：${license}`;
+  }
+  return credit.source === 'ja' ? '写真：Wikipedia 日本語版' : '写真：Wikimedia Commons';
+}
+
+/**
+ * 写真の下に出す1行（ファイルのページへのリンクはこの1つだけ）。1行に収まらなければCSSで…にする（.photo-credit）。
+ * @param {object|undefined} credit spot.image_credit
+ * @param {string} className 'detail-photo-credit' または 'photo-viewer-credit'
+ */
+function photoCreditHtml(credit, className) {
+  const text = photoCreditText(credit);
+  if (!text) return '';
+  return `<p class="photo-credit ${className}"><a href="${escapeHtml(credit.page_url)}" target="_blank" rel="noopener" title="${escapeHtml(text)}">${escapeHtml(text)}</a></p>`;
 }
 
 
@@ -12234,8 +12319,9 @@ class ReverseTravel {
       typeof spot.source_ride_duration_min === 'number' ? `片道 約${spot.source_ride_duration_min}分` : null,
       isFiniteNumber(spot.distance) ? `駅から${spot.distance.toFixed(1)}km` : null,
     ].filter(Boolean);
+    // 【80本目、Minami決定】写真の下に作者とライセンスを小さく1行（Commonsのファイルのページへのリンクはこの1つだけ）
     const imageHtml = spot.image
-      ? `<button type="button" class="detail-image-btn" aria-label="写真を大きく見る">${renderSpotImageHtml(spot, 'detail-image')}</button>`
+      ? `<div class="detail-photo"><button type="button" class="detail-image-btn" aria-label="写真を大きく見る">${renderSpotImageHtml(spot, 'detail-image')}</button>${photoCreditHtml(spot.image_credit, 'detail-photo-credit')}</div>`
       : renderSpotImageHtml(spot, 'detail-image');
     const html = `
       <div class="detail-head">
@@ -12346,7 +12432,7 @@ class ReverseTravel {
       viewer.hidden = true;
       viewer.setAttribute('role', 'dialog');
       viewer.setAttribute('aria-modal', 'true');
-      viewer.innerHTML = '<img class="photo-viewer-image" alt=""><button type="button" class="photo-viewer-close" aria-label="閉じる">×</button>';
+      viewer.innerHTML = '<img class="photo-viewer-image" alt=""><div class="photo-viewer-credit-slot"></div><button type="button" class="photo-viewer-close" aria-label="閉じる">×</button>';
       document.body.appendChild(viewer);
       const close = () => {
         if (viewer.hidden) return;
@@ -12363,6 +12449,8 @@ class ReverseTravel {
     const img = viewer.querySelector('.photo-viewer-image');
     img.src = spot.image;
     img.alt = spot.name;
+    // 【80本目】拡大表示にも作者とライセンスの1行（取れなかった写真は「写真：Wikimedia Commons」）
+    viewer.querySelector('.photo-viewer-credit-slot').innerHTML = photoCreditHtml(spot.image_credit, 'photo-viewer-credit');
     viewer.setAttribute('aria-label', `${spot.name}の写真`);
     viewer.hidden = false;
     document.addEventListener('keydown', viewer._onKey);
