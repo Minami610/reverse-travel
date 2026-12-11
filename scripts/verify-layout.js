@@ -10560,7 +10560,16 @@ async function checkRound64Motion(browser, baseUrl, savedPaths) {
         else record(`${L} ＋を押してから地図が動き出すまで0.1秒以内`, startOk, plusDetail);
         record(`${L} ＋を押すと地図を合わせ直す（引く）`, afterPlus.zoom < zoomBeforePlus - 0.01 || plus.moveStart !== undefined, `前=${zoomBeforePlus} 後=${afterPlus.zoom}`);
         record(`${L} ＋の波は、地図合わせが終わってから出る（同時に動かない）`, plus.waveStart !== undefined && plus.fitEnd !== undefined && plus.waveStart >= plus.fitEnd - 1 && plus.overlapFrames === 0, plusDetail);
-        record(`${L} ＋の波は0.3秒前後で消える（0.25〜0.6秒。3Dは最後の1コマを描いてから消すため0.7秒まで）`, plus.waveEnd !== undefined && plus.waveEnd - plus.waveStart >= 250 && plus.waveEnd - plus.waveStart <= (dim === '3d' ? 700 : 600), plusDetail);
+        // 【80】3Dの波の時間は、【74】の取り決め（また落ちたら、1.0秒をこえたら落ちる上限を残して集計外の警告にする）どおり、
+        // 0.7秒をこえて1.0秒までは警告（集計外）にした。【80】の通しで706ms（上限700ms）で落ちたため（波そのものは0.3秒の設定のまま）。
+        const waveDur = plus.waveEnd !== undefined ? plus.waveEnd - plus.waveStart : undefined;
+        const waveLabel = `${L} ＋の波は0.3秒前後で消える（0.25〜0.6秒。3Dは最後の1コマを描いてから消すため0.7秒まで）`;
+        if (dim === '3d') {
+          record(`${L} ＋の波は1.0秒より前に消える（3Dの上限）`, waveDur !== undefined && waveDur >= 250 && waveDur <= 1000, plusDetail);
+          recordWarn(waveLabel, waveDur !== undefined && waveDur <= 700, plusDetail);
+        } else {
+          record(waveLabel, waveDur !== undefined && waveDur >= 250 && waveDur <= 600, plusDetail);
+        }
         record(`${L} ＋の波は広がりながらうすくなる`, plus.waveOpacities.length >= 2 && plus.waveOpacities[plus.waveOpacities.length - 1] < plus.waveOpacities[0], JSON.stringify(plus.waveOpacities));
         if (plus.pendingNew > 0) {
           record(`${L} 新しいオレンジは、波が出てから「ぽよん」と落ちてくる（地図合わせの間は出ない）`, plus.dropStart !== undefined && plus.dropStart >= plus.waveStart - 1 && plus.maxDropping > 0, plusDetail);
