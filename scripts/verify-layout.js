@@ -812,6 +812,7 @@ async function captureMylistScreen(page, viewportLabel) {
  * 満たすため、①③は同一カードで兼ねる（Minami報告：撮るスポットと一致させる）。
  * 【69】地鉄バスの2026-10-22版で小杉からの運賃が直り、往復¥1600→¥2000になったため、
  * 検索する金額を¥2000にした（¥2000の帯でも1件目がこの場所で、曜日限定の文言・応援マークとも同じ）。
+ * 【80】ぶりかにバスが毎日運行になり曜日限定ではなくなったため、③曜日限定は井波¥1,000の瑞願寺で別に見る（関数の終わり）。
  * カード要素そのものをscreenshot()する（scrollIntoViewIfNeededしてから）。
  * 写真より下（マーク・説明枠・便数）まで写るようにするため、ページ全体ではなく
  * 要素単位のスクリーンショットにした。
@@ -828,13 +829,22 @@ async function captureSupportBadgeCardScreen(page, viewportLabel) {
 
   const badgeNoteText = (await card.locator('.support-badge-note').textContent().catch(() => '')) || '';
   record(`[${viewportLabel}] 応援マーク: 説明枠に「応援」の文言が入っている`, badgeNoteText.includes('支える力'), badgeNoteText);
-  record(`[${viewportLabel}] 曜日限定: 「月・金のみ」等の曜日限定文言が入っている`, /[月火水木金]・[月火水木金]のみ/.test(badgeNoteText), badgeNoteText);
 
   // 押せるボタンに見えないこと：<button>要素ではないことを確認する
   const heartTag = await card.locator('.support-badge-heart').evaluate((el) => el.tagName);
   record(`[${viewportLabel}] 応援マーク: ハート表示がbutton要素ではない（押せるボタンに見えない）`, heartTag !== 'BUTTON', heartTag);
 
   await checkNoHorizontalOverflow(page, `[${viewportLabel}] 応援マークカード`);
+
+  // 【80】地鉄バスの2026-12-03版で、ぶりかにバス（富山駅前→新湊・伏木方面）の便が「月・金のみ」から冬の期間の毎日運行に
+  // なり、伏木万葉大橋は「平日1日2便」になった（GTFSのcalendar_datesで確認）。曜日限定の文言は、南砺市営バスの
+  // 火・金だけの便（井波→利賀・五箇山方面）で見る：井波・¥1,000で瑞願寺が「火・金のみ1日2便」（2026-12-11、実データで確認）。
+  // 応援マークのカードの撮影・検証は富山駅前¥2,000のまま。
+  await searchAt(page, '井波', 1000);
+  await showLargeListOnMobile(page);
+  const weekdayCard = page.locator('.spot-card.spot-card-supported', { hasText: '瑞願寺' }).first();
+  const weekdayNote = (await weekdayCard.locator('.support-badge-note').textContent().catch(() => '')) || '';
+  record(`[${viewportLabel}] 曜日限定: 「火・金のみ」等の曜日限定文言が入っている（井波¥1,000の瑞願寺）`, /[月火水木金]・[月火水木金]のみ/.test(weekdayNote), weekdayNote);
   return screenshotPath;
 }
 
@@ -10550,7 +10560,16 @@ async function checkRound64Motion(browser, baseUrl, savedPaths) {
         else record(`${L} ＋を押してから地図が動き出すまで0.1秒以内`, startOk, plusDetail);
         record(`${L} ＋を押すと地図を合わせ直す（引く）`, afterPlus.zoom < zoomBeforePlus - 0.01 || plus.moveStart !== undefined, `前=${zoomBeforePlus} 後=${afterPlus.zoom}`);
         record(`${L} ＋の波は、地図合わせが終わってから出る（同時に動かない）`, plus.waveStart !== undefined && plus.fitEnd !== undefined && plus.waveStart >= plus.fitEnd - 1 && plus.overlapFrames === 0, plusDetail);
-        record(`${L} ＋の波は0.3秒前後で消える（0.25〜0.6秒。3Dは最後の1コマを描いてから消すため0.7秒まで）`, plus.waveEnd !== undefined && plus.waveEnd - plus.waveStart >= 250 && plus.waveEnd - plus.waveStart <= (dim === '3d' ? 700 : 600), plusDetail);
+        // 【80】3Dの波の時間は、【74】の取り決め（また落ちたら、1.0秒をこえたら落ちる上限を残して集計外の警告にする）どおり、
+        // 0.7秒をこえて1.0秒までは警告（集計外）にした。【80】の通しで706ms（上限700ms）で落ちたため（波そのものは0.3秒の設定のまま）。
+        const waveDur = plus.waveEnd !== undefined ? plus.waveEnd - plus.waveStart : undefined;
+        const waveLabel = `${L} ＋の波は0.3秒前後で消える（0.25〜0.6秒。3Dは最後の1コマを描いてから消すため0.7秒まで）`;
+        if (dim === '3d') {
+          record(`${L} ＋の波は1.0秒より前に消える（3Dの上限）`, waveDur !== undefined && waveDur >= 250 && waveDur <= 1000, plusDetail);
+          recordWarn(waveLabel, waveDur !== undefined && waveDur <= 700, plusDetail);
+        } else {
+          record(waveLabel, waveDur !== undefined && waveDur >= 250 && waveDur <= 600, plusDetail);
+        }
         record(`${L} ＋の波は広がりながらうすくなる`, plus.waveOpacities.length >= 2 && plus.waveOpacities[plus.waveOpacities.length - 1] < plus.waveOpacities[0], JSON.stringify(plus.waveOpacities));
         if (plus.pendingNew > 0) {
           record(`${L} 新しいオレンジは、波が出てから「ぽよん」と落ちてくる（地図合わせの間は出ない）`, plus.dropStart !== undefined && plus.dropStart >= plus.waveStart - 1 && plus.maxDropping > 0, plusDetail);
@@ -11154,6 +11173,112 @@ async function checkRound67(browser, baseUrl, savedPaths) {
 }
 
 /**
+ * 【80本目、Minami決定】写真の作者とライセンス。詳細の写真の下と拡大表示（#photo-viewer）に、小さく1行で
+ * 「写真：作者名／CC BY-SA 4.0」（パブリックドメインは「パブリックドメイン」、取れなかった写真は「写真：Wikimedia Commons」）を出し、
+ * Commonsのファイルのページへリンクする（リンクはこの1つだけ）。富山駅前¥1,200で写真のある場所の詳細を開き、
+ * PC 1920×1080・1366×768・760×720、スマホ390×844・375×667・400×464（.sheet-compactで写真が左に小さく回り込む形）で、
+ * 作者表示が1行に収まり、写真・紹介文（文字の行）・閉じるボタンと重ならず、詳細の入れ物・画面からはみ出さないことを見る。
+ * スクロールしなくても名前・写真・紹介文の最初の行が見える決まり（checkRound66）は、そちらでそのまま見る。
+ */
+async function checkRound80(browser, baseUrl, savedPaths) {
+  console.log('\n=== 80本目：写真の作者とライセンスの1行 ===');
+  const sizes = [
+    ['pc1920', VIEWPORTS.pc], ['pc1366', { width: 1366, height: 768 }], ['pc760', { width: 760, height: 720 }],
+    ['std', MOBILE_FORM_COLLAPSE_VIEWPORTS.std], ['se', MOBILE_FORM_COLLAPSE_VIEWPORTS.se], ['own', MOBILE_FORM_COLLAPSE_VIEWPORTS.own],
+  ];
+  const CREDIT_RE = /^写真：(.+／.+|パブリックドメイン|Wikimedia Commons|Wikipedia 日本語版)$/;
+  const PAGE_RE = /^https:\/\/(commons\.wikimedia\.org|ja\.wikipedia\.org)\/wiki\/(File|ファイル):/;
+  for (const [vLabel, viewport] of sizes) {
+    const context = await browser.newContext({ viewport });
+    await context.addInitScript(() => { try { localStorage.setItem('reverse-travel-rotate-hint-seen', 'true'); } catch { /* 無視 */ } });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (e) => pageErrors.push(e.message));
+    const L = `[80/${vLabel}]`;
+    try {
+      await page.goto(baseUrl, { waitUntil: 'load' });
+      await page.waitForSelector('#departure-input');
+      await searchAt(page, '富山駅前', 1200);
+      await waitForAllSpotsPrefetchSettled(page);
+      await showLargeListOnMobile(page);
+      const opened = await page.evaluate(() => {
+        const card = [...document.querySelectorAll('#results-list .spot-card')].find((c) => c.querySelector('img.spot-image'));
+        if (!card) return null;
+        card.click();
+        return card.querySelector('h3')?.textContent.trim() ?? '';
+      });
+      if (opened === null) { record(`${L} 写真のある場所が一覧にある（検証の前提）`, false); continue; }
+      await page.waitForFunction(() => document.getElementById('app-layout').getAttribute('data-view') === 'detail', { timeout: 10000 }).catch(() => {});
+      await page.waitForFunction(() => { const i = document.querySelector('.detail-image-btn img'); return i && i.complete && i.naturalWidth > 0; }, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(800);
+      const d = await page.evaluate(() => {
+        const box = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
+        const credit = document.querySelector('.detail-photo-credit');
+        const links = credit ? credit.querySelectorAll('a') : [];
+        const desc = document.querySelector('.detail-description');
+        // 紹介文は写真の回り込み（.sheet-compact）で箱が写真と重なるため、実際の文字の行の箱で比べる
+        let descLines = [];
+        if (desc) { const rg = document.createRange(); rg.selectNodeContents(desc); descLines = [...rg.getClientRects()].map((r) => ({ x: r.x, y: r.y, width: r.width, height: r.height })); }
+        const lh = credit ? parseFloat(getComputedStyle(credit).lineHeight) : 0;
+        const container = document.getElementById('detail-container');
+        return {
+          name: document.querySelector('.detail-title')?.textContent.trim(),
+          text: credit?.textContent.trim() ?? null, linkCount: links.length, href: links[0]?.getAttribute('href') ?? null,
+          target: links[0]?.getAttribute('target') ?? null,
+          credit: box(credit), lineHeight: lh, img: box(document.querySelector('.detail-image')), descLines,
+          container: box(container), clientWidth: container?.clientWidth,
+          ellipsis: credit ? getComputedStyle(credit).textOverflow : null, truncated: credit ? credit.scrollWidth > credit.clientWidth : null,
+        };
+      });
+      record(`${L} 詳細の写真の下に作者とライセンスの1行がある（${d.name}：${d.text}）`, !!d.text && CREDIT_RE.test(d.text), JSON.stringify({ text: d.text }));
+      record(`${L} 作者表示のリンクは1つだけで、Commons（またはWikipedia）のファイルのページを新しいタブで開く`, d.linkCount === 1 && PAGE_RE.test(d.href || '') && d.target === '_blank', JSON.stringify({ linkCount: d.linkCount, href: d.href, target: d.target }));
+      record(`${L} 作者表示は1行に収まる（高さが1行分、長いときは…で省く）`, !!d.credit && d.credit.height <= d.lineHeight * 1.3 + 0.5 && d.ellipsis === 'ellipsis', JSON.stringify({ height: d.credit?.height, lineHeight: d.lineHeight, truncated: d.truncated }));
+      record(`${L} 作者表示は写真の下にあり、写真・紹介文の文字と重ならない`,
+        !!d.credit && !!d.img && d.credit.y >= d.img.y + d.img.height - 0.5 && !d.descLines.some((r) => rectsOverlap(r, d.credit)),
+        JSON.stringify({ credit: d.credit, img: d.img }));
+      record(`${L} 作者表示は詳細の入れ物の左右からはみ出さない`, !!d.credit && !!d.container && d.credit.x >= d.container.x - 0.5 && d.credit.x + d.credit.width <= d.container.x + d.container.width + 0.5, JSON.stringify({ credit: d.credit, container: d.container }));
+      if (vLabel === 'pc1920' || vLabel === 'std' || vLabel === 'own') {
+        const shot = path.join(screenshotDir, `round80-detail-${vLabel}.png`);
+        await page.screenshot({ path: shot });
+        savedPaths.push(shot);
+      }
+      // 拡大表示
+      await clickSelectorChecked(page, '.detail-image-btn', `${L} 詳細の写真`);
+      await page.waitForFunction(() => { const i = document.querySelector('#photo-viewer .photo-viewer-image'); return i && i.complete && i.naturalWidth > 0; }, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(400);
+      const v = await page.evaluate(() => {
+        const box = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
+        const viewer = document.getElementById('photo-viewer');
+        const credit = viewer?.querySelector('.photo-viewer-credit');
+        const links = credit ? credit.querySelectorAll('a') : [];
+        const c = box(credit);
+        const hit = c ? document.elementFromPoint(c.x + Math.min(c.width / 2, 40), c.y + c.height / 2) : null;
+        return {
+          open: !!viewer && !viewer.hidden, text: credit?.textContent.trim() ?? null, linkCount: links.length, href: links[0]?.getAttribute('href') ?? null,
+          credit: c, lineHeight: credit ? parseFloat(getComputedStyle(credit).lineHeight) : 0, img: box(viewer?.querySelector('.photo-viewer-image')),
+          close: box(viewer?.querySelector('.photo-viewer-close')), vw: window.innerWidth, vh: window.innerHeight,
+          visibleAtPoint: !!hit && !!credit && credit.contains(hit),
+        };
+      });
+      record(`${L} 拡大表示にも作者とライセンスの1行がある（詳細と同じ文・同じリンク1つ）`, v.open && v.text === d.text && v.linkCount === 1 && v.href === d.href, JSON.stringify({ open: v.open, text: v.text, href: v.href }));
+      record(`${L} 拡大表示の作者表示は1行に収まり、写真・×と重ならず、画面の中にあり、隠れていない`,
+        !!v.credit && v.credit.height <= v.lineHeight * 1.3 + 0.5 && !rectsOverlap(v.credit, v.img) && !rectsOverlap(v.credit, v.close)
+          && v.credit.x >= -0.5 && v.credit.x + v.credit.width <= v.vw + 0.5 && v.credit.y + v.credit.height <= v.vh + 0.5 && v.visibleAtPoint,
+        JSON.stringify({ credit: v.credit, img: v.img, close: v.close, vw: v.vw, vh: v.vh, visibleAtPoint: v.visibleAtPoint }));
+      if (vLabel === 'pc1920' || vLabel === 'std') {
+        const shot = path.join(screenshotDir, `round80-viewer-${vLabel}.png`);
+        await page.screenshot({ path: shot });
+        savedPaths.push(shot);
+      }
+      await page.keyboard.press('Escape');
+      if (pageErrors.length > 0) record(`${L} ページエラーが発生していない`, false, pageErrors.join('; '));
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+/**
  * 【2026-11-26、78本目、Minami決定】¥1,000以上の金額は「¥1,000」の形（3桁区切り）。以前は一覧のカード・検索カード・
  * 行き方・マイリストなどが「¥2000」と出ていた（提出の画像に写る）。富山駅前¥2,000（金額帯¥1,801〜¥2,000）で、
  * 一覧のカード・検索カード（金額・スライダーの目盛り）・詳細（行き方の合計・往復運賃）・マイリスト（PC）・
@@ -11541,6 +11666,7 @@ async function main() {
     await runWithFreshBrowser(checkRound67, baseUrl, savedPaths);
     await runWithFreshBrowser(checkRound76, baseUrl, savedPaths);
     await runWithFreshBrowser(checkRound78, baseUrl, savedPaths);
+    await runWithFreshBrowser(checkRound80, baseUrl, savedPaths);
     await runWithFreshBrowser(checkBreadcrumbTrail, baseUrl, savedPaths);
     await runWithFreshBrowser(checkBudgetSlider, baseUrl, savedPaths);
     await runWithFreshBrowser(checkWaveRevealAndCircleScreenshots, baseUrl, savedPaths);

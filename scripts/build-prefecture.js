@@ -45,6 +45,7 @@ import { computeSpotDiff, logSpotDiff, listSpotsWithoutInstanceOf, logSpotsWitho
 import { computeGtfsDiff, logGtfsDiff } from './build-pipeline/gtfs-diff-report.js';
 import { checkOperatorReachability } from './build-pipeline/operator-reachability-check.js';
 import { buildMunicipalityPolygonFinder } from './build-pipeline/municipality-polygon-lookup.js';
+import { addPhotoCredits } from './build-pipeline/photo-credits.js';
 import { PREFECTURE_ADJACENCY } from './build-pipeline/generate-site-data.js';
 import { isCommunityBusOperator } from './build-pipeline/operator-classification.js';
 
@@ -355,6 +356,11 @@ async function buildOnePrefecture(code, { force, acceptDiff }) {
     }
   }
   console.log(`  - 市町村名を解決: ${municipalityResolvedCount}/${normalizedOutput.spots.length}件`);
+
+  // 【ステップ3c】写真の作者とライセンス（【80】、Minami決定）。CC BY・CC BY-SAの写真は作者名とライセンスを示す必要がある。
+  // 詳細の写真の下と拡大表示に「写真：作者名／ライセンス」を出す。取れた数が0なら例外（件数0の成功は失敗）。
+  console.log('\n【ステップ3c】写真の作者とライセンスを取得（Wikimedia CommonsのAPI）');
+  await addPhotoCredits(normalizedOutput.spots, prefName);
 
   fs.writeFileSync(spotsPath, JSON.stringify(normalizedOutput));
   console.log(`✅ spots-by-station.json (${normalizedOutput.spotsIndex.length}件のユニークスポット)`);

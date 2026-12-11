@@ -2429,6 +2429,24 @@ async function checkShareTextMunicipalityAndFrequency() {
   const fmtOk = formatThousands(2000) === '2,000' && formatThousands(980) === '980' && formatThousands(0) === '0' && formatThousands('壊れた値') === '壊れた値';
   ok = ok && fmtOk;
   console.log(fmtOk ? '✅ formatThousands()：2000→2,000・980→980・0→0、数でない値はそのまま' : '❌ formatThousands()の結果が想定と異なる');
+
+  // 【80本目、Minami決定】写真の作者とライセンスの1行。作者名は外から来る文字なので、HTMLに入れるときに書き換える。
+  const { photoCreditText, photoCreditHtml } = await import(toEngineModuleUrl('assets/js/format.js'));
+  const page = 'https://commons.wikimedia.org/wiki/File:A.jpg';
+  const creditCases = [
+    [{ artist: '663highland', license: 'CC BY 2.5', public_domain: false, page_url: page, source: 'commons' }, '写真：663highland／CC BY 2.5'],
+    [{ artist: '', license: 'Public domain', public_domain: true, page_url: page, source: 'commons' }, '写真：パブリックドメイン'],
+    [{ artist: 'ラハール', license: 'CC0', public_domain: true, page_url: page, source: 'commons' }, '写真：ラハール／パブリックドメイン'],
+    [{ page_url: page, source: 'commons' }, '写真：Wikimedia Commons'],
+    [{ page_url: 'https://ja.wikipedia.org/wiki/File:B.jpg', source: 'ja' }, '写真：Wikipedia 日本語版'],
+    [undefined, ''],
+  ];
+  const creditTextOk = creditCases.every(([c, want]) => photoCreditText(c) === want);
+  const evil = photoCreditHtml({ artist: '<img src=x onerror=alert(1)>', license: 'CC BY-SA 4.0', page_url: page, source: 'commons' }, 'detail-photo-credit');
+  const creditHtmlOk = !evil.includes('<img') && evil.includes('&lt;img') && (evil.match(/<a /g) || []).length === 1 && evil.includes(`href="${page}"`);
+  ok = ok && creditTextOk && creditHtmlOk;
+  console.log(creditTextOk ? '✅ 写真の作者表示：「写真：作者／ライセンス」・パブリックドメイン・取れなかった写真（Wikimedia Commons／Wikipedia 日本語版）' : `❌ 写真の作者表示の文が想定と異なる: ${JSON.stringify(creditCases.map(([c]) => photoCreditText(c)))}`);
+  console.log(creditHtmlOk ? '✅ 写真の作者表示：作者名のHTMLは文字として書き換え、リンクはファイルのページへの1つだけ' : `❌ 写真の作者表示のHTMLが想定と異なる: ${evil}`);
   const dom = new JSDOM('', { url: 'http://localhost/' });
   globalThis.localStorage = dom.window.localStorage;
   const oldEntry = { qid: 'Q_OLD_1', name: '古い保存', prefCode: '16', departureStationId: 'x:1', departureName: '富山駅前', roundTripFare: 1960, durationMin: 40, savedAt: '2026-11-01T00:00:00.000Z' };
