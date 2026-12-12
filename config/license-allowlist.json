@@ -8,5 +8,19 @@
     "ODbL 1.0",
     "公共交通オープンデータ基本ライセンス",
     "チャレンジ2026限定ライセンス"
-  ]
+  ],
+  "usage_condition_patterns": [
+    "禁止",
+    "許可を得"
+  ],
+  "usage_condition_accepted_operators": [
+    "chitetsu.chitetsubus",
+    "kaetsunou.kaetsunouippan",
+    "kaetsunou.kaetsunousekaiisan",
+    "kaetsunou.kaetsunouhimi",
+    "namerikawacity.norumycar",
+    "oyabecity.oyabecitybus",
+    "hakusancity.hakusan_bus_meguru"
+  ],
+  "usage_condition_note": "【2026-12-13（【81】）】feed_info.txtの行（全列）にusage_condition_patternsのどれかを含むフィードは、ライセンスが許可リストに一致していても取り込まない（理由付きで「対象外としたデータ」に出す）。GTFS変換ソフト「その筋屋」の注意書き（【日本バス情報協会の関係者・支持者は利用禁止。GTFSデータリポジトリへのCCライセンスでの登録禁止】）などの利用条件の文が、新しい県のフィードに紛れ込んでいないかを機械的に見るため（CLAUDE.md「新しくデータを加えるときは、同じような利用条件の文が紛れ込んでいないか確かめる」）。usage_condition_accepted_operatorsは、2026-10-13にMinamiが「データは使い続ける」と決めた富山・石川の7件（富山地方鉄道バス・加越能バス×3・滑川市のるmycar・小矢部市営バス・白山市めぐーる）。今の版に注意書きが無いものも、次の版で付いたときに止めないため並べている。新しく見つかったフィードは、Minamiの判断があるまでここに足さない。版名だけの「その筋屋 1.664」のような文（利用条件を含まない）は対象外。"
 }

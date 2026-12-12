@@ -39,7 +39,7 @@ import { generateRouteDetails } from './build-pipeline/generate-route-details.js
 import { generateDataSourcesManifest } from './build-pipeline/generate-data-sources-manifest.js';
 import { generateSpotsForRegion } from './build-pipeline/generate-spots-by-region.js';
 import { loadOrBuildCatalogSnapshot, recordFetchedFeedVersions } from './build-pipeline/catalog-snapshot.js';
-import { checkLicenseAllowed } from './build-pipeline/license-check.js';
+import { checkLicenseAllowed, checkUsageConditionText } from './build-pipeline/license-check.js';
 import { checkFeedHasFareData } from './build-pipeline/fare-feed-check.js';
 import { computeSpotDiff, logSpotDiff, listSpotsWithoutInstanceOf, logSpotsWithoutInstanceOf } from './build-pipeline/spot-diff-report.js';
 import { computeGtfsDiff, logGtfsDiff } from './build-pipeline/gtfs-diff-report.js';
@@ -87,6 +87,8 @@ function readFeedInfo(operatorId) {
     feedStartDate: row?.feed_start_date || null,
     feedEndDate: row?.feed_end_date || null,
     feedPublisherName: row?.feed_publisher_name || null,
+    // 【81】利用条件の文の確認用（checkUsageConditionText）。全列をつなぐ
+    feedInfoText: row ? Object.values(row).join(',') : null,
   };
 }
 
@@ -126,7 +128,7 @@ function filterOperators(operators) {
  * 1都道府県分をビルドする。失敗時は例外を投げる（呼び出し側=main()で捕捉し、
  * 他の県の処理は継続する）。
  */
-async function buildOnePrefecture(code, { force, acceptDiff }) {
+async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }) {
   const codeStr = prefCodeStr(code);
   const outputDir = prefOutputDir(code);
   const markerPath = completionMarkerPath(code);
@@ -204,15 +206,47 @@ async function buildOnePrefecture(code, { force, acceptDiff }) {
       });
       return false;
     }
+    if (minFeedEnd && info?.feedEndDate && info.feedEndDate < minFeedEnd) {
+      console.warn(`  ⚠️  ${op.name}: 運行期間が${minFeedEnd}より前に終わるため除外（feed_end_date=${info.feedEndDate}、--min-feed-end）`);
+      expiredExcluded.push({
+        operator: op.id,
+        operator_name: op.name,
+        reason: `運行期間がまもなく終わるデータ（feed_end_date=${info.feedEndDate}。次の版が出たら取り込む）`,
+      });
+      return false;
+    }
+    return true;
+  });
+
+  // 【2026-12-13（【81】）】feed_info.txtに利用条件の文（「その筋屋」の注意書きなど）が
+  // あるフィードは、Minamiが認めたもの以外は取り込まない（config/license-allowlist.jsonの
+  // usage_condition_note参照）。全国へ広げるときに、同じような文が紛れ込んだフィードを
+  // 人の目で見落とさないため。
+  const usageExcluded = [];
+  const usageFiltered = activeFiltered.filter((op) => {
+    const info = feedInfoByOperator.get(op.id);
+    const check = checkUsageConditionText(op.id, info?.feedInfoText);
+    if (check.accepted) {
+      console.log(`  ℹ️  ${op.name}: feed_infoに利用条件の文（「${check.matchedPattern}」）があるが、Minamiの判断で使うフィード`);
+    }
+    if (check.excluded) {
+      console.warn(`  ⚠️  ${op.name}: feed_infoに利用条件の文（「${check.matchedPattern}」）があるため除外`);
+      usageExcluded.push({
+        operator: op.id,
+        operator_name: op.name,
+        reason: `feed_infoに利用条件の文がある（「${check.matchedPattern}」を含む。取り込むかは判断待ち）`,
+      });
+      return false;
+    }
     return true;
   });
 
   // 3. 運賃データの有無で最終的な対象事業者を確定する（除外理由を記録）
-  const { included: operators, excluded: fareExcluded } = filterOperators(activeFiltered);
+  const { included: operators, excluded: fareExcluded } = filterOperators(usageFiltered);
   // カタログ取得段階（廃止フィード・gtfs-data.jp詳細取得失敗）・ライセンス・期限切れ・
   // 運賃データの4段階すべての除外理由を1つにまとめ、出典画面の「対象外としたデータ」に
   // そのまま出す。
-  const excluded = [...(catalogEntry.excluded_operators || []), ...licenseExcluded, ...expiredExcluded, ...fareExcluded];
+  const excluded = [...(catalogEntry.excluded_operators || []), ...licenseExcluded, ...expiredExcluded, ...usageExcluded, ...fareExcluded];
   if (excluded.length > 0) {
     console.log(`\n⚠️  除外したフィード: ${excluded.length}件`);
     for (const e of excluded) console.log(`   - ${e.operator}: ${e.reason}`);
@@ -409,11 +443,20 @@ function parseArgs(argv) {
     throw new Error('都道府県コードを指定してください（例: node scripts/build-prefecture.js 37）');
   }
   const codes = codesArg.split(',').map((s) => s.trim()).filter(Boolean);
-  return { codes, force, acceptDiff };
+  // 【2026-12-13（【81】）】--min-feed-end=YYYYMMDD：運行期間（feed_info.txtのfeed_end_date）が
+  // この日より前に終わるフィードを、理由付きで除外する。新しい県を公開するときに、公開のあとすぐ
+  // 期限が切れるフィードを入れないため（入れると generate-site-data.js の checkFeedExpiry() が
+  // 期限の翌日から止まり、ほかの県の作り直し〈1/4の内灘町〉までできなくなる）。
+  const minEndArg = argv.find((a) => a.startsWith('--min-feed-end='));
+  const minFeedEnd = minEndArg ? minEndArg.split('=')[1] : null;
+  if (minFeedEnd !== null && !/^[0-9]{8}$/.test(minFeedEnd)) {
+    throw new Error(`--min-feed-end はYYYYMMDDで指定してください（${minFeedEnd}）`);
+  }
+  return { codes, force, acceptDiff, minFeedEnd };
 }
 
 async function main() {
-  const { codes, force, acceptDiff } = parseArgs(process.argv.slice(2));
+  const { codes, force, acceptDiff, minFeedEnd } = parseArgs(process.argv.slice(2));
 
   const succeeded = [];
   const skipped = [];
@@ -421,7 +464,7 @@ async function main() {
 
   for (const code of codes) {
     try {
-      const result = await buildOnePrefecture(code, { force, acceptDiff });
+      const result = await buildOnePrefecture(code, { force, acceptDiff, minFeedEnd });
       if (result.skipped) {
         skipped.push({ code: prefCodeStr(code), prefName: result.prefName });
       } else {
