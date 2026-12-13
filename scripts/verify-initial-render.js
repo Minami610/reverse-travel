@@ -33,6 +33,7 @@ import path from 'path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { assertBundleFresh, assertSiteDataFresh, assertMaplibreVendorFresh } from './check-bundle-freshness.js';
+import { expandStationIndex } from '../assets/js/gtfs-loader.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -94,7 +95,7 @@ function checkPublishedPrefecturesConsistency() {
   // 駅一覧（出発駅の選択肢）に、公開リスト外の都道府県コードが混ざっていないか
   const stationIndexPath = path.join(docsDir, 'data/national/station-index.json');
   if (fs.existsSync(stationIndexPath)) {
-    const stationIndex = JSON.parse(fs.readFileSync(stationIndexPath, 'utf-8'));
+    const stationIndex = expandStationIndex(JSON.parse(fs.readFileSync(stationIndexPath, 'utf-8')));
     const codesInStationIndex = new Set(stationIndex.map(([, prefCode]) => String(prefCode).padStart(2, '0')));
     const extraCodes = [...codesInStationIndex].filter((c) => !published.has(c));
     if (extraCodes.length > 0) {
@@ -1253,8 +1254,13 @@ function loadBaselineStations() {
   const baseline = JSON.parse(
     fs.readFileSync(path.join(rootDir, 'config/regression-baseline.json'), 'utf-8')
   );
+  // 【81】公開中の県だけ（公開する前に基準値を足しておく県は、docs/dataにまだ無いため）
+  const published = new Set(
+    (JSON.parse(fs.readFileSync(path.join(rootDir, 'config/published-prefectures.json'), 'utf-8')).published || []).map((c) => String(c).padStart(2, '0'))
+  );
   const stations = [];
   for (const [prefCode, pref] of Object.entries(baseline.prefectures)) {
+    if (!published.has(String(prefCode).padStart(2, '0'))) continue;
     for (const dep of pref.departures) {
       stations.push({ prefCode, displayName: dep.display_name });
     }
@@ -1863,7 +1869,7 @@ async function checkSharedSpotAmbiguousName(html) {
   window.fetch = async (reqUrl) => {
     const relPath = String(reqUrl).replace(/^\//, '');
     if (relPath === 'data/national/station-index.json') {
-      const original = JSON.parse(fs.readFileSync(path.join(docsDir, relPath), 'utf-8'));
+      const original = expandStationIndex(JSON.parse(fs.readFileSync(path.join(docsDir, relPath), 'utf-8')));
       const withDuplicates = [...original, [DUPLICATE_NAME, 37, 0], [DUPLICATE_NAME, 37, 1]];
       return { ok: true, status: 200, json: async () => withDuplicates };
     }

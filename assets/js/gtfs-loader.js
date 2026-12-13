@@ -90,6 +90,26 @@ function prefCodeStr(code) {
   return String(code).padStart(2, '0');
 }
 
+/**
+ * 【81】全国の駅一覧（station-index.json）を、画面で使う形（[表示名, 県コード, 県内通し番号]の配列）に戻す。
+ * 出発地の県が増えると、この一覧の大きさで起動してから駅を選べるまでの時間が延びる（Slow 4Gで6県・9,050駅のとき、
+ * 地図のタイルと回線を分け合って13秒）。そのためgenerate-site-data.jsは、県ごとに表示名だけを並べた形
+ * （{"v":2,"prefs":[[県コード,[表示名,…]],…]}、県内通し番号＝配列の位置）で書き出す（gzipで約3割小さい）。
+ * 県の並び順は配列で持つ（オブジェクトのキーにすると数字の昇順に並び替わり、候補の並び順が変わるため）。
+ * 古い形（[表示名, 県コード, 県内通し番号]の配列）もそのまま受け付ける。
+ */
+export function expandStationIndex(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (raw && raw.v === 2 && Array.isArray(raw.prefs)) {
+    const entries = [];
+    for (const [prefCode, names] of raw.prefs) {
+      names.forEach((name, localIndex) => entries.push([name, prefCode, localIndex]));
+    }
+    return entries;
+  }
+  throw new Error('station-index.json の形が想定と違います');
+}
+
 export class GTFSLoader {
   constructor() {
     this.stationIndex = null; // [[表示名, 県コード, 県内通し番号], ...]（公開中の都道府県分のみ）
@@ -133,7 +153,7 @@ export class GTFSLoader {
         return null;
       }),
     ]);
-    this.stationIndex = stationIndex;
+    this.stationIndex = expandStationIndex(stationIndex);
     this.prefectureAdjacency = adjacency;
     this.publishedPrefectures = publishedPrefectures;
     if (rankingConfig) {

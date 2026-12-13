@@ -210,7 +210,11 @@ export const PREFECTURE_ADJACENCY = {
  * ときのインデックスで決める（生成側・参照側で同じソート規則を使えば一致する）。
  */
 export function generateStationIndex(prefCodes, outRoot = DOCS_DATA_ROOT) {
+  // 【81】書き出す形は {"v":2,"prefs":[[県コード,[表示名,…]],…]}（県内通し番号＝配列の位置）。
+  // 画面側はgtfs-loader.jsのexpandStationIndex()で[表示名, 県コード, 県内通し番号]の配列に戻す。
+  // 県が増えると起動してから駅を選べるまでの時間がこの大きさで延びるため、番号と括弧を省いて約3割小さくした。
   const entries = [];
+  const prefs = [];
   for (const prefCode of prefCodes) {
     const codeStr = prefCodeStr(prefCode);
     const stationsPath = path.join(outRoot, 'pref', codeStr, 'stations.json');
@@ -219,15 +223,18 @@ export function generateStationIndex(prefCodes, outRoot = DOCS_DATA_ROOT) {
     }
     const stations = JSON.parse(fs.readFileSync(stationsPath, 'utf-8'));
     const sortedIds = Object.keys(stations).sort();
+    const names = [];
     sortedIds.forEach((stationId, localIndex) => {
       entries.push([stations[stationId].display_name, Number(codeStr), localIndex]);
+      names.push(stations[stationId].display_name);
     });
+    prefs.push([Number(codeStr), names]);
   }
 
   const outDir = path.join(outRoot, 'national');
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, 'station-index.json');
-  fs.writeFileSync(outPath, JSON.stringify(entries));
+  fs.writeFileSync(outPath, JSON.stringify({ v: 2, prefs }));
   console.log(`✅ ${path.relative(rootDir, outPath)} を生成（${entries.length}駅、${prefCodes.length}都道府県分）`);
 
   const adjacencyPath = path.join(outDir, 'prefecture-adjacency.json');
