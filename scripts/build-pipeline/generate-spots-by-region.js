@@ -250,6 +250,9 @@ const BOX_QUERY_RETRY_BACKOFF_MS = [5000, 15000];
 // （WDQSの混み具合ではなく、項目が密集した都市の中心部では1/256の範囲でもクエリが重すぎる）。
 // 分けるのは失敗したときと40秒をこえたときだけで、分けても取れる項目の集まりは同じため、今までの県の結果は変わらない。
 const MAX_SPLIT_DEPTH = 6; // 6回分割＝最大4096分割で打ち切り
+// 除外統計（件数をログに出すだけ）は今までどおり深さ4まで。深くすると件数を数えるだけのクエリが大きく増え、
+// ビルドが何時間も延びるため。誤除外チェックは欠落を減らしたいのでMAX_SPLIT_DEPTHまで分ける。
+const STATS_MAX_SPLIT_DEPTH = 4;
 const SIBLING_QUERY_INTERVAL_MS = 800; // 兄弟クエリ間の間隔（WDQSへの配慮）
 // WDQSの応答時間は日によって変動する（同じクエリが1回目504・2回目26秒等）。
 // 成功しても40秒を超えた範囲は「今回はたまたま間に合っただけ」とみなし、
@@ -698,7 +701,7 @@ async function fetchExcludedItemsQueryOnce(bbox, suspiciousOnly) {
  * 上位階層からのフォールバック（itemsWithinBbox）は行わず、諦めた範囲は単に
  * 欠落として警告するだけに留める（本体データには一切影響しない）。
  */
-export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ', gaps = null } = {}) {
+export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ', gaps = null, maxDepth = MAX_SPLIT_DEPTH } = {}) {
   let result;
   try {
     result = await fetchExcludedItemsQueryOnce(bbox, suspiciousOnly);
@@ -710,7 +713,7 @@ export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspicious
     return result.items;
   }
 
-  if (depth >= MAX_SPLIT_DEPTH) {
+  if (depth >= maxDepth) {
     console.warn(
       `   ⚠️  ${label}: 最大分割深度に到達、この範囲は統計から欠落します（${result.ok ? result.elapsedMs + 'ms' : result.reason}）`
     );
@@ -728,7 +731,7 @@ export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspicious
   const quads = splitBboxInto4(bbox);
   const merged = new Map();
   for (let i = 0; i < quads.length; i += 1) {
-    const items = await fetchExcludedItemsForLogging(quads[i], { depth: depth + 1, suspiciousOnly, label, gaps });
+    const items = await fetchExcludedItemsForLogging(quads[i], { depth: depth + 1, suspiciousOnly, label, gaps, maxDepth });
     for (const item of items) merged.set(item.id, item);
     if (i < quads.length - 1) await sleep(SIBLING_QUERY_INTERVAL_MS);
   }
@@ -1074,7 +1077,7 @@ export async function generateSpotsForRegion(stops, options = {}) {
 
   await resolveUnresolvedPrefecturesViaFollowUp(regionItems);
 
-  const excludedItems = await fetchExcludedItemsForLogging(bbox, { label: `${label} 除外統計` });
+  const excludedItems = await fetchExcludedItemsForLogging(bbox, { label: `${label} 除外統計`, maxDepth: STATS_MAX_SPLIT_DEPTH });
   logExclusionStats(regionItems, excludedItems, label);
   const suspiciousCheckGaps = [];
   // 【81】誤除外の疑い（記事・画像・sitelinks>=3なのに除外）の一覧を返し、spot-diff-report.jsonに残す。

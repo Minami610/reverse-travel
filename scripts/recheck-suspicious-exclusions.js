@@ -44,8 +44,8 @@ for (let round = 1; round <= rounds && gaps.length > 0; round += 1) {
   const still = [];
   for (const gap of gaps) {
     const sub = [];
-    // 最大深度の子範囲。さらに4分割まで許す（depth=3から始める＝1段だけ分割できる）
-    const items = await fetchExcludedItemsForLogging(gap.bbox, { suspiciousOnly: true, label: `${code} 取り直し`, depth: 3, gaps: sub });
+    // 取れなかった範囲（深さ6）を、さらに1段だけ分けて取り直す（depth=5から始める）
+    const items = await fetchExcludedItemsForLogging(gap.bbox, { suspiciousOnly: true, label: `${code} 取り直し`, depth: 5, gaps: sub });
     if (sub.length > 0) {
       still.push(...sub.map((s) => ({ bbox: s.bbox, reason: s.reason })));
       console.warn(`   ⚠️  ${box(gap.bbox)}: まだ取れない部分 ${sub.length}件（${sub.map((s) => s.reason).join('、')}）`);
