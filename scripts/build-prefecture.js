@@ -343,7 +343,7 @@ async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }
 
   console.log('\n【ステップ3】観光スポット情報を生成（Wikidata bbox一括取得）');
   const stopsMeta = JSON.parse(fs.readFileSync(path.join(outputDir, 'stops-metadata.json'), 'utf-8'));
-  const { normalizedOutput, excludedItems, regionItems, suspiciousCheckGaps } = await generateSpotsForRegion(stopsMeta, { label: prefName });
+  const { normalizedOutput, excludedItems, regionItems, suspiciousCheckGaps, suspiciousExclusions } = await generateSpotsForRegion(stopsMeta, { label: prefName });
   if (normalizedOutput.spotsIndex.length === 0) {
     throw new Error(`${prefName}: スポット件数が0件です`);
   }
@@ -360,6 +360,7 @@ async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }
   // 【81】誤除外チェックで取れなかった範囲。公開の前に scripts/recheck-suspicious-exclusions.js で取り直し、
   // 取り直せたら空にする（取り直しても残る県は、範囲と件数を報告に書く）
   spotDiff.suspiciousCheckGaps = suspiciousCheckGaps || [];
+  spotDiff.suspiciousExclusions = suspiciousExclusions || [];
   fs.writeFileSync(path.join(outputDir, 'spot-diff-report.json'), JSON.stringify(spotDiff, null, 2));
 
   if (spotDiff.hasPrevious && spotDiff.removalRatio > SPOT_REMOVAL_RATIO_THRESHOLD && !acceptDiff) {

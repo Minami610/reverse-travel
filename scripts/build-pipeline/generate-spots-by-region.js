@@ -1074,7 +1074,9 @@ export async function generateSpotsForRegion(stops, options = {}) {
   const excludedItems = await fetchExcludedItemsForLogging(bbox, { label: `${label} 除外統計` });
   logExclusionStats(regionItems, excludedItems, label);
   const suspiciousCheckGaps = [];
-  await checkSuspiciousExclusions(bbox, label, regionItems.length, { gaps: suspiciousCheckGaps });
+  // 【81】誤除外の疑い（記事・画像・sitelinks>=3なのに除外）の一覧を返し、spot-diff-report.jsonに残す。
+  // 以前はログにP31の上位だけを出していて、どの項目かを見るには問い合わせ直すしかなかった
+  const suspiciousItems = await checkSuspiciousExclusions(bbox, label, regionItems.length, { gaps: suspiciousCheckGaps });
   if (suspiciousCheckGaps.length > 0) {
     console.warn(
       `   ⚠️  [${label}] 誤除外チェックで取れなかった範囲: ${suspiciousCheckGaps.length}件。` +
@@ -1120,7 +1122,14 @@ export async function generateSpotsForRegion(stops, options = {}) {
   const normalizedOutput = buildIndexedSpotsOutput(spotsByStation);
   // excludedItemsはビルド間差分レポート（build-prefecture.js）が「消えたQIDの除外原因クラス」を
   // 表示するために使う。ログ専用に取得したものをそのまま返すだけで、追加のクエリは発生しない。
-  return { normalizedOutput, spotsByStation, regionItems, excludedItems, failLog, suspiciousCheckGaps, spotDetailsCache };
+  const suspiciousExclusions = suspiciousItems.map((item) => ({
+    qid: item.id,
+    name: item.name,
+    p31: item.instanceOfQids,
+    matchedExcludedQids: item.matchedExcludedQids,
+    confirmed: suspiciousConfirmedQidSet.has(item.id),
+  }));
+  return { normalizedOutput, spotsByStation, regionItems, excludedItems, failLog, suspiciousCheckGaps, suspiciousExclusions, spotDetailsCache };
 }
 
 /**
