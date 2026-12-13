@@ -246,7 +246,10 @@ export async function resolveUnresolvedPrefecturesViaFollowUp(items) {
 const BOX_QUERY_TIMEOUT_MS = 70000;
 const BOX_QUERY_MAX_RETRIES = 2; // 分割前に同じ範囲で最大2回リトライ（WDQS側の負荷変動対策）
 const BOX_QUERY_RETRY_BACKOFF_MS = [5000, 15000];
-const MAX_SPLIT_DEPTH = 4; // 4回分割＝最大256分割で打ち切り
+// 【81】4→6。岐阜（名古屋の中心部）と徳島（大阪の中心部）で、深さ4の同じ範囲が2回続けてHTTP 500になった
+// （WDQSの混み具合ではなく、項目が密集した都市の中心部では1/256の範囲でもクエリが重すぎる）。
+// 分けるのは失敗したときと40秒をこえたときだけで、分けても取れる項目の集まりは同じため、今までの県の結果は変わらない。
+const MAX_SPLIT_DEPTH = 6; // 6回分割＝最大4096分割で打ち切り
 const SIBLING_QUERY_INTERVAL_MS = 800; // 兄弟クエリ間の間隔（WDQSへの配慮）
 // WDQSの応答時間は日によって変動する（同じクエリが1回目504・2回目26秒等）。
 // 成功しても40秒を超えた範囲は「今回はたまたま間に合っただけ」とみなし、
