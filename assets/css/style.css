@@ -324,6 +324,13 @@ body {
   transition: background-color 0.2s;
 }
 
+/* 【81】ほかの県に同じ名前の駅があるときだけ添える県名 */
+.suggestion-pref {
+  margin-left: 0.5em;
+  font-size: 0.8em;
+  color: var(--color-text-sub);
+}
+
 .suggestion-item:hover {
   background-color: var(--color-main-light);
 }

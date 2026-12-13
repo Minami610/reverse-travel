@@ -257,14 +257,15 @@ async function waitFor(predicate, timeoutMs, intervalMs = 50) {
   return predicate();
 }
 
-async function waitForSuggestion(doc, window, inputText, exactName, timeoutMs = 8000) {
+async function waitForSuggestion(doc, window, inputText, exactName, timeoutMs = 8000, prefCode = null) {
   const departureInput = doc.getElementById('departure-input');
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     departureInput.value = inputText;
     departureInput.dispatchEvent(new window.Event('input', { bubbles: true }));
     const item = [...doc.querySelectorAll('.suggestion-item')].find(
-      (el) => el.getAttribute('data-station-name') === exactName
+      // 【81】同じ名前の駅がほかの県にもあるため、県を指定されたらその県の候補を選ぶ
+      (el) => el.getAttribute('data-station-name') === exactName && (prefCode === null || el.getAttribute('data-pref-code') === String(Number(prefCode)))
     );
     if (item) return item;
     await new Promise((r) => setTimeout(r, 100));
@@ -313,7 +314,7 @@ async function searchFromFirstStation(prefCode, dataRoot = previewDir, budget = 
   const doc = window.document;
 
   const t0 = Date.now();
-  const item = await waitForSuggestion(doc, window, firstStationName, firstStationName);
+  const item = await waitForSuggestion(doc, window, firstStationName, firstStationName, 8000, prefCode);
   if (!item) {
     console.log(`❌ ${prefCode}（${firstStationName}、県内通し番号0）: 出発駅の候補が見つかりません`);
     if (errors.length > 0) console.log('   エラー:', errors);
