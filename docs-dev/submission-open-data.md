@@ -1,6 +1,6 @@
 # 提出物⑨ 使用したオープンデータ
 
-> 2026-11-27（【79】）作成、2026-12-11（【80】）更新。もとは `docs/data/national/data-sources.json`（公開中の3県〈香川・富山・石川〉を統合したもの。【80】の富山の作り直しのあと 2026-12-11 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
+> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15（【81】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・岡山〉を統合したもの。【81】で新潟・岡山を加えたあと 2026-12-15 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
 > `data/derived/data-sources.json` は 2026-09-30 の香川だけの古いファイルのため使わなかった。
 > フィードの版が変わったら `docs/data/national/data-sources.json` から作り直す。
 
@@ -27,6 +27,15 @@
    - 小松市「木場潟線」「市内循環線南コース」のGTFSデータ
    - 野々市市「コミュニティバス」のGTFSデータ
    - 内灘町「コミュニティバス」のGTFSデータ
+   - 糸魚川バス株式会社「糸魚川バス」のGTFSデータ
+   - 上越市「上越市市営バス」のGTFSデータ
+   - 加茂市「加茂市営バス かもんバス」のGTFSデータ
+   - 村上市「村上市コミュニティバス」のGTFSデータ
+   - 早島町「早島町コミュニティバス」のGTFSデータ
+   - 北振バス株式会社「井原あいあいバス」「北振バス」のGTFSデータ
+   - 奈義町「なぎバス」のGTFSデータ
+   - 新見市「新見市営バス」のGTFSデータ
+   - 瀬戸内市「長船だがし線」「瀬戸内市営バス」のGTFSデータ
  * 高松琴平電気鉄道株式会社（事業者のサイトから直接取得）: https://www.kotoden.co.jp/publichtm/gtfs/index.html
    - 「ことでん電車」「ことでんバス」のGTFSデータ
  * Wikidata: https://www.wikidata.org/
@@ -42,7 +51,7 @@
    - 行政区域データ（N03）〈ビルドのときだけ。同じ名前の駅・停留所を市区町村名で区別するため〉
 ```
 
-## GTFSのフィード（28件）
+## GTFSのフィード（39件）
 
 取得元は、gtfs-data.jp のものは API v2 の `https://api.gtfs-data.jp/v2/organizations/{組織}/feeds/{フィード}/files/feed.zip`（`?uid=` の版指定は省いた）。期間は `feed_info.txt` の `feed_start_date`〜`feed_end_date`。
 
@@ -76,13 +85,25 @@
 | 26 | 石川 | 小松市 | 市内循環線南コース | gtfs-data.jp komatsucity/orange | CC0 1.0 | 2026-04-01〜2027-03-31 |
 | 27 | 石川 | 野々市市 | コミュニティバス | gtfs-data.jp nonoichicity/communitybus | CC BY 4.0 | 2026-02-05〜2027-03-31 |
 | 28 | 石川 | 内灘町 | コミュニティバス | gtfs-data.jp uchinadatown/communitybus | CC BY 4.0 | 2025-11-17〜2026-12-31 |
+| 29 | 新潟 | 糸魚川バス株式会社 | 糸魚川バス | gtfs-data.jp itoigawabus/itoigawabus | CC BY 4.0 | 2026-07-31〜2027-03-31 |
+| 30 | 新潟 | 上越市総合政策部交通政策課 | 上越市市営バス | gtfs-data.jp joetsucity/joetsu | CC BY 2.1 JP | 2026-04-01〜2027-03-31 |
+| 31 | 新潟 | 加茂市 | 加茂市営バス かもんバス | gtfs-data.jp kamocity/kamonbus | CC BY 4.0 | 2026-06-01〜2027-05-31 |
+| 32 | 新潟 | 村上市 | 村上市コミュニティバス | gtfs-data.jp murakamicity/murakamisicommunitybus | CC BY 4.0 | 2026-07-30〜2027-07-29 |
+| 33 | 岡山 | 早島町 | 早島町コミュニティバス | gtfs-data.jp hayashimatown/hayashimatowncommunitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 34 | 岡山 | 北振バス株式会社 | 井原あいあいバス | gtfs-data.jp hokushin-bus/ibaraaiaibus | CC0 1.0 | 2026-10-27〜2027-10-26 |
+| 35 | 岡山 | 北振バス株式会社 | 北振バス | gtfs-data.jp hokushin-bus/hokushinbus | CC0 1.0 | 2026-11-25〜2027-11-24 |
+| 36 | 岡山 | 奈義町 | なぎバス | gtfs-data.jp nagitown/nagibus | CC BY 4.0 | 2026-03-02〜2027-03-01 |
+| 37 | 岡山 | 新見市 | 新見市営バス | gtfs-data.jp niimicity/niimishieibus | CC BY 4.0 | 2026-06-30〜2027-06-29 |
+| 38 | 岡山 | 瀬戸内市 | 長船だがし線 | gtfs-data.jp setouchicity/setouchicitykankobus | CC0 1.0 | 2026-08-01〜2027-01-31 |
+| 39 | 岡山 | 瀬戸内市 | 瀬戸内市営バス | gtfs-data.jp setouchicity/setouchicitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
 
-- ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja
+- ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja ／ CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/
 - （※）木場潟線の `feed_publisher_name` は法人番号「3000020172031」（小松市）と書かれている。表では小松市とした。
 - 【80】で富山を作り直し、加越能バス（一般路線）・富山地方鉄道バス・立山町営バス・八尾コミュニティバスが新しい版（2026-12-01〜の改正）になった。
 - 内灘町コミュニティバスは 2026-12-31 で期限。gtfs-data.jp には次の版（2027-01-01〜2027-12-31）が出ている。rid="current" が変わったら石川（17）を作り直し（`docs-dev/feed-expiry.md`）、この表も直す。
+- 【81】（2026-12-15）新潟（15）・岡山（33）を出発地に加え、29〜39を足した。瀬戸内市の長船だがし線は 2027-01-31 で期限。上越市市営バスは CC BY 2.1 JP。北振バスの2フィードの版名（feed_version）にある「その筋屋 1.664」は作成ツールの名前と版で、利用条件の文ではない。
 
-### 取得したが使っていないフィード（11件、出典画面の「対象外としたデータ」と同じ）
+### 取得したが使っていないフィード（28件、出典画面の「対象外としたデータ」と同じ）
 
 | 提供元・データセット名 | 理由 |
 |---|---|
@@ -97,6 +118,23 @@
 | 富山市 堀川南地域コミュニティバス | 運賃データなし |
 | 富山市 呉羽いきいきバス | 運賃データなし |
 | 小松市 市内循環線北コース | 運賃データなし（解決できる運賃ルールが無い） |
+| 上越市 【清里区】櫛池線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【名立区】東飛山線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【牧区】宇津俣線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【大島区】旭線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【大島区】菖蒲線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【板倉区】上関田線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【牧区】坪山線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【板倉区】山寺薬師・菰立線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【牧区】高谷・平山線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 上越市 【頸城区】大池線 | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 三条市 三条市循環バスぐるっとさん | gtfs-data.jpに今の版（rid="current"）が無い |
+| 燕市 燕市コミュニティバス | 運賃データなし |
+| 津山市 のるイコつやま | gtfs-data.jp上で廃止済み |
+| 和気町 和気町営バス「わけまろ号」 | gtfs-data.jpに今の版（rid="current"）が無い |
+| 鏡野町 鏡野町営バス | 運賃データなし |
+| 真庭市 真庭市コミュニティバス「まにわくん」 | 運賃データなし（解決できる運賃ルールが無い） |
+| 勝央町 勝央町ふれあいバス | 運賃データなし |
 
 ## GTFS以外のデータ
 
