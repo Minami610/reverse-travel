@@ -812,7 +812,7 @@ async function captureMylistScreen(page, viewportLabel) {
  * 満たすため、①③は同一カードで兼ねる（Minami報告：撮るスポットと一致させる）。
  * 【69】地鉄バスの2026-10-22版で小杉からの運賃が直り、往復¥1600→¥2000になったため、
  * 検索する金額を¥2000にした（¥2000の帯でも1件目がこの場所で、曜日限定の文言・応援マークとも同じ）。
- * 【80】ぶりかにバスが毎日運行になり曜日限定ではなくなったため、③曜日限定は井波¥1,000の瑞願寺で別に見る（関数の終わり）。
+ * 【80】ぶりかにバスが毎日運行になり曜日限定ではなくなったため、③曜日限定は坪野（井波・庄川方面）¥1,000の瑞願寺で別に見る（関数の終わり）。
  * カード要素そのものをscreenshot()する（scrollIntoViewIfNeededしてから）。
  * 写真より下（マーク・説明枠・便数）まで写るようにするため、ページ全体ではなく
  * 要素単位のスクリーンショットにした。
@@ -838,13 +838,15 @@ async function captureSupportBadgeCardScreen(page, viewportLabel) {
 
   // 【80】地鉄バスの2026-12-03版で、ぶりかにバス（富山駅前→新湊・伏木方面）の便が「月・金のみ」から冬の期間の毎日運行に
   // なり、伏木万葉大橋は「平日1日2便」になった（GTFSのcalendar_datesで確認）。曜日限定の文言は、南砺市営バスの
-  // 火・金だけの便（井波→利賀・五箇山方面）で見る：井波・¥1,000で瑞願寺が「火・金のみ1日2便」（2026-12-11、実データで確認）。
+  // 火・金だけの便（井波→利賀・五箇山方面）で見る：坪野（井波・庄川方面）・¥1,000で瑞願寺が「火・金のみ1日2便」（2026-12-11、実データで確認）。
+  // 【81】出発駅の候補を完全一致→前方一致→部分一致の順にしたため、「井波」と打つと停留所「井波」が先頭になる。【80】で
+  // 確かめたときは候補の先頭（「坪野（井波・庄川方面）」）から探していたので、その停留所の名前をそのまま打つ。
   // 応援マークのカードの撮影・検証は富山駅前¥2,000のまま。
-  await searchAt(page, '井波', 1000);
+  await searchAt(page, '坪野（井波・庄川方面）', 1000);
   await showLargeListOnMobile(page);
   const weekdayCard = page.locator('.spot-card.spot-card-supported', { hasText: '瑞願寺' }).first();
   const weekdayNote = (await weekdayCard.locator('.support-badge-note').textContent().catch(() => '')) || '';
-  record(`[${viewportLabel}] 曜日限定: 「火・金のみ」等の曜日限定文言が入っている（井波¥1,000の瑞願寺）`, /[月火水木金]・[月火水木金]のみ/.test(weekdayNote), weekdayNote);
+  record(`[${viewportLabel}] 曜日限定: 「火・金のみ」等の曜日限定文言が入っている（坪野（井波・庄川方面）¥1,000の瑞願寺）`, /[月火水木金]・[月火水木金]のみ/.test(weekdayNote), weekdayNote);
   return screenshotPath;
 }
 
