@@ -81,6 +81,67 @@
           "budgets": { "400": { "reachable": 291, "spots": 9, "transfer": 9 }, "1000": { "reachable": 298, "spots": 0 }, "2000": { "reachable": 298, "spots": 0 } }
         }
       ]
+    },
+    "15": {
+      "pref_name": "新潟県",
+      "generated_at": "2026-12-13",
+      "generated_at_note": "【81】出発地に加えるときに足した。取り込める4フィード（糸魚川バス・上越市営バス・加茂市営バス・村上市コミュニティバス）のうち、事業者が違う駅を1つずつ選んだ",
+      "departures": [
+        {
+          "display_name": "糸魚川駅日本海口",
+          "note": "糸魚川バス。新潟県で¥2,000の到達駅数が多い駅の1つ（糸魚川の中心）",
+          "budgets": { "400": { "reachable": 49, "spots": 0 }, "1000": { "reachable": 159, "spots": 2 }, "2000": { "reachable": 266, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "村上駅前",
+          "note": "村上市コミュニティバス",
+          "budgets": { "400": { "reachable": 154, "spots": 3 }, "1000": { "reachable": 179, "spots": 4 }, "2000": { "reachable": 179, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "加茂駅前",
+          "note": "加茂市営バス かもんバス（均一運賃）",
+          "budgets": { "400": { "reachable": 100, "spots": 13 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "33": {
+      "pref_name": "岡山県",
+      "generated_at": "2026-12-13",
+      "generated_at_note": "【81】出発地に加えるときに足した。乗換で着く場所がある駅（井原駅）と、瀬戸内市の駅（長船駅）を選んだ",
+      "departures": [
+        {
+          "display_name": "井原駅",
+          "note": "井原市。¥2,000の帯の4か所がすべて乗換で着く（乗換の計算の見張り）",
+          "budgets": { "400": { "reachable": 122, "spots": 0 }, "1000": { "reachable": 163, "spots": 1 }, "2000": { "reachable": 227, "spots": 4, "transfer": 4 } }
+        },
+        {
+          "display_name": "長船駅",
+          "note": "瀬戸内市。¥400の帯に29か所",
+          "budgets": { "400": { "reachable": 211, "spots": 29 }, "1000": { "reachable": 214, "spots": 0 }, "2000": { "reachable": 214, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "20": {
+      "pref_name": "長野県",
+      "generated_at": "2026-12-13",
+      "generated_at_note": "【81】出発地に加えるときに足した。県庁所在地の長野駅（乗換あり）と、松本・飯田の中心の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "長野駅",
+          "note": "長野県の県庁所在地。¥2,000の帯16か所のうち12か所が乗換で着く",
+          "budgets": { "400": { "reachable": 23, "spots": 50 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
+        },
+        {
+          "display_name": "松本バスターミナル",
+          "note": "松本の中心。¥400では行ける駅が0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 194, "spots": 8 }, "2000": { "reachable": 500, "spots": 3, "transfer": 0 } }
+        },
+        {
+          "display_name": "飯田駅",
+          "note": "飯田市（南信）",
+          "budgets": { "400": { "reachable": 124, "spots": 15 }, "1000": { "reachable": 431, "spots": 11 }, "2000": { "reachable": 530, "spots": 2, "transfer": 2 } }
+        }
+      ]
     }
   }
 }

@@ -12,7 +12,7 @@
  *    [表示名, 県コード, 県内通し番号]の配列）・隣接県表・スポットランキング設定
  *    （都道府県に依存しないため、ここで一度だけ取得する）を取得する。
  *    出発駅のオートコンプリートはこれだけで動く。
- * 2. loadPrefectures(prefIds) - 出発駅が決まってから。その県＋隣接県の
+ * 2. loadPrefectures(prefIds) - 出発駅が決まってから。その県（【81】から出発駅の県だけ）の
  *    フルデータ（運賃・停留所・路線・経路・スポット）をfetchし、
  *    これまでのloadAll()と同じ形のデータにまとめて返す。
  */
@@ -90,6 +90,26 @@ function prefCodeStr(code) {
   return String(code).padStart(2, '0');
 }
 
+/**
+ * 【81】全国の駅一覧（station-index.json）を、画面で使う形（[表示名, 県コード, 県内通し番号]の配列）に戻す。
+ * 出発地の県が増えると、この一覧の大きさで起動してから駅を選べるまでの時間が延びる（Slow 4Gで6県・9,050駅のとき、
+ * 地図のタイルと回線を分け合って13秒）。そのためgenerate-site-data.jsは、県ごとに表示名だけを並べた形
+ * （{"v":2,"prefs":[[県コード,[表示名,…]],…]}、県内通し番号＝配列の位置）で書き出す（gzipで約3割小さい）。
+ * 県の並び順は配列で持つ（オブジェクトのキーにすると数字の昇順に並び替わり、候補の並び順が変わるため）。
+ * 古い形（[表示名, 県コード, 県内通し番号]の配列）もそのまま受け付ける。
+ */
+export function expandStationIndex(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (raw && raw.v === 2 && Array.isArray(raw.prefs)) {
+    const entries = [];
+    for (const [prefCode, names] of raw.prefs) {
+      names.forEach((name, localIndex) => entries.push([name, prefCode, localIndex]));
+    }
+    return entries;
+  }
+  throw new Error('station-index.json の形が想定と違います');
+}
+
 export class GTFSLoader {
   constructor() {
     this.stationIndex = null; // [[表示名, 県コード, 県内通し番号], ...]（公開中の都道府県分のみ）
@@ -113,7 +133,9 @@ export class GTFSLoader {
    * 警告に留める（spot-finder.jsのloadRankingConfig()がデフォルト値で補う）。
    *
    * 【2026-10-03追記】publishedPrefecturesは、隣接県読み込み時に「公開していない県へは
-   * 404を出しに行かない」フィルタに使う（main.jsのloadPrefecturesForDeparture()参照）。
+   * 404を出しに行かない」フィルタに使っていた。【2026-12-13（【81】）】検索では出発駅の
+   * 県だけを読むようにしたため（main.jsのloadPrefecturesForDeparture()参照）、隣接県表と
+   * 公開中一覧は今は検索に使っていない（県またぎ駅マージを作るときのために取得は残す）。
    * stationIndex自体はgenerate-site-data.jsが公開中の都道府県分しか出力しないため、
    * 出発駅として選べる時点で既に公開中の県に絞られている。
    */
@@ -131,7 +153,7 @@ export class GTFSLoader {
         return null;
       }),
     ]);
-    this.stationIndex = stationIndex;
+    this.stationIndex = expandStationIndex(stationIndex);
     this.prefectureAdjacency = adjacency;
     this.publishedPrefectures = publishedPrefectures;
     if (rankingConfig) {

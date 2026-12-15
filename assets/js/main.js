@@ -108,6 +108,9 @@ function shareIconHtml() {
   return `<span class="icon icon-share">${SHARE_SVG}</span>`;
 }
 
+// 【81】都道府県コード（JIS X 0401）→都道府県名。出発駅の候補で、ほかの県に同じ名前の駅があるときに添える
+const PREFECTURE_NAMES = ["","北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
+
 class ReverseTravel {
   constructor() {
     this.loader = new GTFSLoader();
@@ -965,23 +968,42 @@ class ReverseTravel {
   }
 
   /**
-   * 出発駅の都道府県＋隣接都道府県のフルデータをロードし、FareCalculator等を
-   * 作り直す。既にロード済みの県はGTFSLoader側でスキップされるため、
-   * 同じ県からの再検索では実質何もフェッチしない。
+   * 出発駅の都道府県のフルデータをロードし、FareCalculator等を作り直す。
+   * 既にロード済みの県はGTFSLoader側でスキップされるため、同じ県からの
+   * 再検索では実質何もフェッチしない。
    *
-   * 隣接県表（prefectureAdjacency）は47都道府県すべてを網羅した地理的事実の表で、
-   * 公開状況とは無関係。公開していない隣接県まで律儀にfetchすると、ほぼ確実に
-   * 404になるだけの無駄なリクエストが毎回走るため、公開中都道府県一覧
-   * （publishedPrefectures、generate-site-data.jsが生成）で絞り込む。
+   * 【2026-12-13（【81】）】以前は隣接県（prefectureAdjacency のうち公開中の県）も
+   * 一緒にロードしていたが、出発駅の県だけにした。駅・停留所・運賃・路線のIDは
+   * すべて事業者ID（{organization_id}.{feed_id}）で名前空間化されていて、県が違えば
+   * 1件も重ならない（香川・富山・石川・岐阜で確かめた）。そのため隣接県のデータは
+   * 検索結果に何も足さず、読み込み量だけを増やしていた（富山駅前の検索で石川の分）。
+   * 全国へ広げると富山の検索で岐阜・新潟・長野まで読むことになり、初回の検索が
+   * 何倍も遅くなるため。県境の同じ駅をまとめる処理（県またぎ駅マージ）を作るときは、
+   * ここで隣接県を読む形に戻すこと。
    */
   async loadPrefecturesForDeparture(prefCode) {
-    const allAdjacent = this.loader.prefectureAdjacency?.[String(prefCode).padStart(2, '0')] || [];
-    const published = new Set(this.loader.publishedPrefectures || []);
-    const adjacent = allAdjacent.filter((code) => published.has(code));
-    this.data = await this.loader.loadPrefectures([prefCode, ...adjacent]);
+    this.data = await this.loader.loadPrefectures([prefCode]);
     this.fareCalc = new FareCalculator(this.data);
     this.spotFinder = new SpotFinder(this.data);
     this.routeFormatter = new RouteFormatter(this.data.routeInfo, this.data.routeDetails, this.data.stations, this.data.stopsMetadata);
+  }
+
+  /**
+   * 【81】ほかの県にも同じ表示名の駅がある駅名の集まり（候補に県名を添えるかどうかに使う）。
+   * 駅の一覧（station-index.json）は起動後に変わらないため、初めて使うときに1回だけ作る。
+   */
+  getCrossPrefectureStationNames() {
+    if (this._crossPrefStationNames && this._crossPrefStationNamesSource === this.loader.stationIndex) {
+      return this._crossPrefStationNames;
+    }
+    const prefsByName = new Map();
+    for (const [name, prefCode] of this.loader.stationIndex || []) {
+      if (!prefsByName.has(name)) prefsByName.set(name, new Set());
+      prefsByName.get(name).add(prefCode);
+    }
+    this._crossPrefStationNames = new Set([...prefsByName].filter(([, prefs]) => prefs.size > 1).map(([name]) => name));
+    this._crossPrefStationNamesSource = this.loader.stationIndex;
+    return this._crossPrefStationNames;
   }
 
   showDepartureSuggestions(input) {
@@ -993,15 +1015,32 @@ class ReverseTravel {
     // station-index.jsonは[表示名, 県コード, 県内通し番号]の軽量配列（駅ID・座標は
     // 持たない）。県コード・通し番号はデータ属性に積んでおき、検索実行時
     // （performSearch）に該当県のフルデータをロードしてから実際のstation_idへ解決する。
+    // 【81】出発地が複数の県になったため、(1) 打った文字とぴったり同じ駅→前が同じ駅→含む駅の順に並べてから
+    // 10件に絞る（以前は駅の一覧の順のまま10件で、「大沢」と打っても富山の「大沢野小学校前」などが先に並び、
+    // 新潟の「大沢」が候補に出ないことがあった）。(2) 同じ名前の駅がほかの県にもあるときだけ、県名を小さく添える
+    // （5県で95の駅名が県をまたいで重なる。例：幸町は4県。名前だけでは、どの県の駅か選べなかった）。
     const lower = input.toLowerCase();
+    const rank = (name) => {
+      const n = name.toLowerCase();
+      if (n === lower) return 0;
+      if (n.startsWith(lower)) return 1;
+      return 2;
+    };
     const filtered = this.loader.stationIndex
-      .filter((entry) => entry[0].toLowerCase().includes(lower))
-      .slice(0, 10);
+      .map((entry, order) => ({ entry, order, r: rank(entry[0]) }))
+      .filter(({ entry }) => entry[0].toLowerCase().includes(lower))
+      .sort((a, b) => a.r - b.r || a.order - b.order)
+      .slice(0, 10)
+      .map(({ entry }) => entry);
+    const crossPrefNames = this.getCrossPrefectureStationNames();
 
     const html = filtered
-      .map(([name, prefCode, localIndex]) =>
-        `<div class="suggestion-item" data-pref-code="${prefCode}" data-local-index="${localIndex}" data-station-name="${name}">${name}</div>`
-      )
+      .map(([name, prefCode, localIndex]) => {
+        const prefLabel = crossPrefNames.has(name) && PREFECTURE_NAMES[Number(prefCode)]
+          ? `<span class="suggestion-pref">${PREFECTURE_NAMES[Number(prefCode)]}</span>`
+          : '';
+        return `<div class="suggestion-item" data-pref-code="${prefCode}" data-local-index="${localIndex}" data-station-name="${name}">${name}${prefLabel}</div>`;
+      })
       .join('');
 
     this.elements.departureSuggestions.innerHTML = html;
@@ -1009,10 +1048,11 @@ class ReverseTravel {
 
     // クリックリスナー
     this.elements.departureSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
-      item.addEventListener('click', (e) => {
-        const prefCode = e.target.getAttribute('data-pref-code');
-        const localIndex = e.target.getAttribute('data-local-index');
-        const stationName = e.target.getAttribute('data-station-name');
+      item.addEventListener('click', () => {
+        // 県名の<span>を押したときも候補の行の値を読む（e.targetだとspanになり値が取れない）
+        const prefCode = item.getAttribute('data-pref-code');
+        const localIndex = item.getAttribute('data-local-index');
+        const stationName = item.getAttribute('data-station-name');
         this.elements.departureInput.value = stationName;
         this.elements.departureInput.dataset.prefCode = prefCode;
         this.elements.departureInput.dataset.localIndex = localIndex;

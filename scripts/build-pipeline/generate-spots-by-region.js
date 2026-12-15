@@ -246,7 +246,13 @@ export async function resolveUnresolvedPrefecturesViaFollowUp(items) {
 const BOX_QUERY_TIMEOUT_MS = 70000;
 const BOX_QUERY_MAX_RETRIES = 2; // 分割前に同じ範囲で最大2回リトライ（WDQS側の負荷変動対策）
 const BOX_QUERY_RETRY_BACKOFF_MS = [5000, 15000];
-const MAX_SPLIT_DEPTH = 4; // 4回分割＝最大256分割で打ち切り
+// 【81】4→6。岐阜（名古屋の中心部）と徳島（大阪の中心部）で、深さ4の同じ範囲が2回続けてHTTP 500になった
+// （WDQSの混み具合ではなく、項目が密集した都市の中心部では1/256の範囲でもクエリが重すぎる）。
+// 分けるのは失敗したときと40秒をこえたときだけで、分けても取れる項目の集まりは同じため、今までの県の結果は変わらない。
+const MAX_SPLIT_DEPTH = 6; // 6回分割＝最大4096分割で打ち切り
+// 除外統計（件数をログに出すだけ）は今までどおり深さ4まで。深くすると件数を数えるだけのクエリが大きく増え、
+// ビルドが何時間も延びるため。誤除外チェックは欠落を減らしたいのでMAX_SPLIT_DEPTHまで分ける。
+const STATS_MAX_SPLIT_DEPTH = 4;
 const SIBLING_QUERY_INTERVAL_MS = 800; // 兄弟クエリ間の間隔（WDQSへの配慮）
 // WDQSの応答時間は日によって変動する（同じクエリが1回目504・2回目26秒等）。
 // 成功しても40秒を超えた範囲は「今回はたまたま間に合っただけ」とみなし、
@@ -695,7 +701,7 @@ async function fetchExcludedItemsQueryOnce(bbox, suspiciousOnly) {
  * 上位階層からのフォールバック（itemsWithinBbox）は行わず、諦めた範囲は単に
  * 欠落として警告するだけに留める（本体データには一切影響しない）。
  */
-export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ' } = {}) {
+export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ', gaps = null, maxDepth = MAX_SPLIT_DEPTH } = {}) {
   let result;
   try {
     result = await fetchExcludedItemsQueryOnce(bbox, suspiciousOnly);
@@ -707,10 +713,13 @@ export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspicious
     return result.items;
   }
 
-  if (depth >= MAX_SPLIT_DEPTH) {
+  if (depth >= maxDepth) {
     console.warn(
       `   ⚠️  ${label}: 最大分割深度に到達、この範囲は統計から欠落します（${result.ok ? result.elapsedMs + 'ms' : result.reason}）`
     );
+    // 【81】取れなかった範囲を呼び出し元へ返す（誤除外チェックの欠落を、公開の前に取り直すため）。
+    // 40秒超でも取れた範囲は欠落ではないため数えない。
+    if (!result.ok && gaps) gaps.push({ bbox, reason: result.reason });
     return result.ok ? result.items : [];
   }
 
@@ -722,7 +731,7 @@ export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspicious
   const quads = splitBboxInto4(bbox);
   const merged = new Map();
   for (let i = 0; i < quads.length; i += 1) {
-    const items = await fetchExcludedItemsForLogging(quads[i], { depth: depth + 1, suspiciousOnly, label });
+    const items = await fetchExcludedItemsForLogging(quads[i], { depth: depth + 1, suspiciousOnly, label, gaps, maxDepth });
     for (const item of items) merged.set(item.id, item);
     if (i < quads.length - 1) await sleep(SIBLING_QUERY_INTERVAL_MS);
   }
@@ -805,10 +814,11 @@ function filterOutKnownNoise(items) {
   return items.filter((item) => !item.instanceOfQids.some((qid) => noiseFilterQidSet.has(qid)));
 }
 
-export async function checkSuspiciousExclusions(bbox, label, keptCount) {
+export async function checkSuspiciousExclusions(bbox, label, keptCount, { gaps = null } = {}) {
   const rawSuspiciousItems = await fetchExcludedItemsForLogging(bbox, {
     suspiciousOnly: true,
     label: `${label} 誤除外チェック`,
+    gaps,
   });
   const suspiciousItems = filterOutKnownNoise(rawSuspiciousItems);
 
@@ -897,7 +907,7 @@ export async function fetchRegionItemsAdaptive(bbox, options = {}) {
 
   // 失敗（タイムアウト/5xx、リトライも尽きた）
   if (depth >= MAX_SPLIT_DEPTH) {
-    failLog.push({ bbox, depth, reason: result.reason });
+    failLog.push({ bbox, depth, reason: result.reason, recovered: Boolean(fallbackItems) });
     if (fallbackItems) {
       const recovered = itemsWithinBbox(fallbackItems, bbox);
       console.warn(
@@ -1051,12 +1061,34 @@ export async function generateSpotsForRegion(stops, options = {}) {
   if (failLog.length > 0) {
     console.warn(`   ⚠️  取得を諦めた範囲: ${failLog.length}件（要確認）`);
   }
+  // 【81】代わりのデータが無いまま諦めた範囲があれば止める。その範囲のスポットが丸ごと抜け、
+  // 前回との差分では「原因不明の削除」に見えるだけだった（岐阜：名古屋の中心部の範囲がHTTP 500で抜け、
+  // 名古屋市科学館・久屋大通公園など約200件が消えた）。上位の結果で埋めた範囲は中身がそろうため止めない。
+  const abandoned = failLog.filter((f) => !f.recovered);
+  if (abandoned.length > 0) {
+    const detail = abandoned
+      .map((f) => `lon[${f.bbox.west.toFixed(4)}, ${f.bbox.east.toFixed(4)}] lat[${f.bbox.south.toFixed(4)}, ${f.bbox.north.toFixed(4)}]（${f.reason}）`)
+      .join('、');
+    throw new Error(
+      `${label}: スポットの取得で、代わりのデータが無いまま諦めた範囲が${abandoned.length}件あります: ${detail}。` +
+        `その範囲のスポットが抜けるため止めます。WDQSが空いている時間に作り直してください。`
+    );
+  }
 
   await resolveUnresolvedPrefecturesViaFollowUp(regionItems);
 
-  const excludedItems = await fetchExcludedItemsForLogging(bbox, { label: `${label} 除外統計` });
+  const excludedItems = await fetchExcludedItemsForLogging(bbox, { label: `${label} 除外統計`, maxDepth: STATS_MAX_SPLIT_DEPTH });
   logExclusionStats(regionItems, excludedItems, label);
-  await checkSuspiciousExclusions(bbox, label, regionItems.length);
+  const suspiciousCheckGaps = [];
+  // 【81】誤除外の疑い（記事・画像・sitelinks>=3なのに除外）の一覧を返し、spot-diff-report.jsonに残す。
+  // 以前はログにP31の上位だけを出していて、どの項目かを見るには問い合わせ直すしかなかった
+  const suspiciousItems = await checkSuspiciousExclusions(bbox, label, regionItems.length, { gaps: suspiciousCheckGaps });
+  if (suspiciousCheckGaps.length > 0) {
+    console.warn(
+      `   ⚠️  [${label}] 誤除外チェックで取れなかった範囲: ${suspiciousCheckGaps.length}件。` +
+        `公開の前に node scripts/recheck-suspicious-exclusions.js {コード} で取り直す（spot-diff-report.jsonのsuspiciousCheckGapsに記録）`
+    );
+  }
 
   const spotsByStation = buildStopSpotsFromRegionItems(stops, regionItems, radiusKm);
 
@@ -1096,7 +1128,14 @@ export async function generateSpotsForRegion(stops, options = {}) {
   const normalizedOutput = buildIndexedSpotsOutput(spotsByStation);
   // excludedItemsはビルド間差分レポート（build-prefecture.js）が「消えたQIDの除外原因クラス」を
   // 表示するために使う。ログ専用に取得したものをそのまま返すだけで、追加のクエリは発生しない。
-  return { normalizedOutput, spotsByStation, regionItems, excludedItems, failLog, spotDetailsCache };
+  const suspiciousExclusions = suspiciousItems.map((item) => ({
+    qid: item.id,
+    name: item.name,
+    p31: item.instanceOfQids,
+    matchedExcludedQids: item.matchedExcludedQids,
+    confirmed: suspiciousConfirmedQidSet.has(item.id),
+  }));
+  return { normalizedOutput, spotsByStation, regionItems, excludedItems, failLog, suspiciousCheckGaps, suspiciousExclusions, spotDetailsCache };
 }
 
 /**
