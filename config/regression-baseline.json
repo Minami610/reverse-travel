@@ -129,7 +129,7 @@
         {
           "display_name": "長野駅",
           "note": "長野県の県庁所在地。¥2,000の帯16か所のうち12か所が乗換で着く",
-          "budgets": { "400": { "reachable": 23, "spots": 50 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
+          "budgets": { "400": { "reachable": 23, "spots": 51 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
         },
         {
           "display_name": "松本バスターミナル",
