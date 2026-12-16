@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【81】出発駅の一覧を、地図の部品・地図のタイルより先に読み始める。遅い回線では、同時に読むものが
+       回線を分け合うため、一覧が大きいほど「駅名を入力...」になるのが遅れていた（Slow 4G・8県で7.2→14.6秒。
+       preloadで3.9秒）。crossorigin="anonymous"は、gtfs-loader.jsのfetch()（credentials: same-origin）と
+       同じ読み方にして、二重に読まないため。 -->
+  <link rel="preload" href="data/national/station-index.json" as="fetch" crossorigin="anonymous">
   <!-- 【2026-10-24、51本目、Minami決定】アプリの名前は「みちどころ」（「未知」「道」「見どころ」を合わせた造語）。
        見出し・ブラウザのタブ・共有したときに出る説明文をそろえる。公開URL（reverse-travel）は変えない。 -->
   <title>みちどころ ―近くの未知の場所を探そう―</title>
