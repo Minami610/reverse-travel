@@ -1,6 +1,6 @@
 # 提出物⑨ 使用したオープンデータ
 
-> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15（【81】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・岡山〉を統合したもの。【81】で新潟・岡山を加えたあと 2026-12-15 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
+> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・岡山・徳島〉を統合したもの。【81】で徳島を加えたあと 2026-12-16 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
 > `data/derived/data-sources.json` は 2026-09-30 の香川だけの古いファイルのため使わなかった。
 > フィードの版が変わったら `docs/data/national/data-sources.json` から作り直す。
 
@@ -36,6 +36,19 @@
    - 奈義町「なぎバス」のGTFSデータ
    - 新見市「新見市営バス」のGTFSデータ
    - 瀬戸内市「長船だがし線」「瀬戸内市営バス」のGTFSデータ
+   - 阿佐海岸鉄道株式会社「阿佐海岸鉄道株式会社【DMV】」のGTFSデータ
+   - 東みよし町「東みよし町営バス」のGTFSデータ
+   - 海陽町「海陽町営バス」のGTFSデータ
+   - 北島町「北島町福祉バス」のGTFSデータ
+   - 松茂町「松茂町地域コミュニティバス」のGTFSデータ
+   - 那賀町「那賀町営バス」のGTFSデータ
+   - 鳴門市「鳴門市営渡船」「鳴門市地域バス」のGTFSデータ
+   - 徳島バス株式会社「徳島バス」のGTFSデータ
+   - 三好市「三好市営バス」のGTFSデータ
+   - 徳島市交通局「徳島市営バス」のGTFSデータ
+   - 徳島市「上八万コミュニティバス」のGTFSデータ
+   - つるぎ町「つるぎ町コミュニティーバス」のGTFSデータ
+   - 吉野川市「吉野川市代替バス」のGTFSデータ
  * 高松琴平電気鉄道株式会社（事業者のサイトから直接取得）: https://www.kotoden.co.jp/publichtm/gtfs/index.html
    - 「ことでん電車」「ことでんバス」のGTFSデータ
  * Wikidata: https://www.wikidata.org/
@@ -51,7 +64,7 @@
    - 行政区域データ（N03）〈ビルドのときだけ。同じ名前の駅・停留所を市区町村名で区別するため〉
 ```
 
-## GTFSのフィード（39件）
+## GTFSのフィード（53件）
 
 取得元は、gtfs-data.jp のものは API v2 の `https://api.gtfs-data.jp/v2/organizations/{組織}/feeds/{フィード}/files/feed.zip`（`?uid=` の版指定は省いた）。期間は `feed_info.txt` の `feed_start_date`〜`feed_end_date`。
 
@@ -96,14 +109,29 @@
 | 37 | 岡山 | 新見市 | 新見市営バス | gtfs-data.jp niimicity/niimishieibus | CC BY 4.0 | 2026-06-30〜2027-06-29 |
 | 38 | 岡山 | 瀬戸内市 | 長船だがし線 | gtfs-data.jp setouchicity/setouchicitykankobus | CC0 1.0 | 2026-08-01〜2027-01-31 |
 | 39 | 岡山 | 瀬戸内市 | 瀬戸内市営バス | gtfs-data.jp setouchicity/setouchicitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 40 | 徳島 | 阿佐海岸鉄道株式会社 | 阿佐海岸鉄道株式会社【DMV】 | gtfs-data.jp asatetu/asakaigantetsudo | CC BY 4.0 | 2026-06-11〜2027-06-10 |
+| 41 | 徳島 | 東みよし町 | 東みよし町営バス | gtfs-data.jp higashimiyoshitown/higashimiyoshitownbus | CC BY 4.0 | 2026-03-11〜2027-03-31 |
+| 42 | 徳島 | 海陽町 | 海陽町営バス | gtfs-data.jp kaiyotown/kaiyotownbus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 43 | 徳島 | 北島町 | 北島町福祉バス | gtfs-data.jp kitajimatown/kitajimatownfukushibus | CC BY 4.0 | 2026-02-19〜2027-02-18 |
+| 44 | 徳島 | 松茂町 | 松茂町地域コミュニティバス | gtfs-data.jp matsushigetown/matsushigetownbus | CC BY 4.0 | 2026-06-01〜2027-12-31 |
+| 45 | 徳島 | 那賀町 | 那賀町営バス | gtfs-data.jp nakatown/nakatownbus | CC BY 4.0 | 2026-04-30〜2027-03-31 |
+| 46 | 徳島 | 鳴門市 | 鳴門市営渡船 | gtfs-data.jp narutocity/narutocitytosen | CC BY 4.0 | 2026-04-07〜2027-04-06 |
+| 47 | 徳島 | 鳴門市 | 鳴門市地域バス | gtfs-data.jp narutocity/narutocitychiikibus | CC BY 4.0 | 2026-04-07〜2027-04-06 |
+| 48 | 徳島 | 徳島バス株式会社 | 徳島バス | gtfs-data.jp tokubus/tokushimabus | CC BY 4.0 | 2026-10-14〜2027-12-31 |
+| 49 | 徳島 | 三好市 | 三好市営バス | gtfs-data.jp tokushima-miyoshicity/miyoshicitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 50 | 徳島 | 徳島市交通局 | 徳島市営バス | gtfs-data.jp tokushima-shiei/tokushimacitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 51 | 徳島 | 徳島市 | 上八万コミュニティバス | gtfs-data.jp tokushimacity/kamihachimanbus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 52 | 徳島 | つるぎ町 | つるぎ町コミュニティーバス | gtfs-data.jp tsurugitown/tsurugitownbus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 53 | 徳島 | 吉野川市 | 吉野川市代替バス | gtfs-data.jp yoshinogawacity/yoshinogawacitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
 
 - ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja ／ CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/
 - （※）木場潟線の `feed_publisher_name` は法人番号「3000020172031」（小松市）と書かれている。表では小松市とした。
 - 【80】で富山を作り直し、加越能バス（一般路線）・富山地方鉄道バス・立山町営バス・八尾コミュニティバスが新しい版（2026-12-01〜の改正）になった。
 - 内灘町コミュニティバスは 2026-12-31 で期限。gtfs-data.jp には次の版（2027-01-01〜2027-12-31）が出ている。rid="current" が変わったら石川（17）を作り直し（`docs-dev/feed-expiry.md`）、この表も直す。
 - 【81】（2026-12-15）新潟（15）・岡山（33）を出発地に加え、29〜39を足した。瀬戸内市の長船だがし線は 2027-01-31 で期限。上越市市営バスは CC BY 2.1 JP。北振バスの2フィードの版名（feed_version）にある「その筋屋 1.664」は作成ツールの名前と版で、利用条件の文ではない。
+- 【81】（2026-12-16）徳島（36）を加え、40〜53を足した。徳島バス南部は2026-12-31で期限のため取り込んでいない（次の版が出たら取り込む）。
 
-### 取得したが使っていないフィード（28件、出典画面の「対象外としたデータ」と同じ）
+### 取得したが使っていないフィード（33件、出典画面の「対象外としたデータ」と同じ）
 
 | 提供元・データセット名 | 理由 |
 |---|---|
@@ -135,6 +163,11 @@
 | 鏡野町 鏡野町営バス | 運賃データなし |
 | 真庭市 真庭市コミュニティバス「まにわくん」 | 運賃データなし（解決できる運賃ルールが無い） |
 | 勝央町 勝央町ふれあいバス | 運賃データなし |
+| 上勝町 上勝町営バス | gtfs-data.jpに今の版（rid="current"）が無い |
+| 徳島バス阿南株式会社（2023年10月1日 徳島バス株式会社と合併） | gtfs-data.jp上で廃止済み（2023-09-30） |
+| 美波町 美波病院連絡バス | gtfs-data.jpに今の版（rid="current"）が無い |
+| 徳島市 応神ふれあいバス | gtfs-data.jpに今の版（rid="current"）が無い |
+| 徳島バス南部株式会社 | 運行期間が2026-12-31で終わる（次の版が出たら取り込む） |
 
 ## GTFS以外のデータ
 
