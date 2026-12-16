@@ -1059,6 +1059,17 @@ async function checkBudgetSlider(browser, baseUrl, savedPaths) {
         el.dispatchEvent(new Event('input'));
       }, budget);
       await page.waitForTimeout(150);
+      // 【81】検索した金額（¥1000）より上は、¥2,000分の裏取得が地図へ渡るまで【76】の決まりどおり「読み込み中…」になる。
+      // 渡ると件数に変わる（裏取得の反映がスライダーの今の値で出し直す）ため、最大5秒待ってから読む（合否の決まりは同じ）。
+      // これまで待たずに通っていたのは、1つ前の検索（同じ駅）の裏取得が次の検索の直後に届き、¥2,000まで数えられる
+      // ようになる、という偶然の順番によるもの（2026-12-17、公開中の版・新しい版とも、検索のたびに裏取得が約1.3秒後に
+      // 届くことを確かめた。【74】の「スライダーの件数0」と同じ原因）。searchAtAndWaitPrefetch()で待つ形は、1つ前の検索の
+      // 裏取得が数え直しの間に届くと、待ったことになってしまい足りなかった。
+      await page.waitForFunction(
+        () => !document.getElementById('budget-band-preview').textContent.includes('読み込み中'),
+        null,
+        { timeout: 5000 }
+      ).catch(() => {});
       const previewText = await page.locator('#budget-band-preview').textContent();
       // 【25本目①、不具合修正】末尾に「・最大◯km先まで」が付くようになったため、
       // 件数は文字列の末尾ではなく「件」の前の数字を見る。
