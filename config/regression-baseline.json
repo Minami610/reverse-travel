@@ -142,6 +142,27 @@
           "budgets": { "400": { "reachable": 124, "spots": 15 }, "1000": { "reachable": 431, "spots": 11 }, "2000": { "reachable": 530, "spots": 2, "transfer": 2 } }
         }
       ]
+    },
+    "36": {
+      "pref_name": "徳島県",
+      "generated_at": "2026-12-16",
+      "departures": [
+        {
+          "display_name": "徳島駅前",
+          "note": "徳島県の県庁所在地。徳島市営バスの最低運賃で往復¥400をこえるため¥400は0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 506, "spots": 38 }, "2000": { "reachable": 1007, "spots": 3, "transfer": 2 } }
+        },
+        {
+          "display_name": "鳴門駅前",
+          "note": "鳴門市（鳴門市地域バス・徳島バス）。¥2,000の帯11か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 72, "spots": 19 }, "1000": { "reachable": 215, "spots": 41 }, "2000": { "reachable": 555, "spots": 11, "transfer": 11 } }
+        },
+        {
+          "display_name": "阿波池田バスターミナル",
+          "note": "三好市（県西部）",
+          "budgets": { "400": { "reachable": 9, "spots": 24 }, "1000": { "reachable": 90, "spots": 15 }, "2000": { "reachable": 171, "spots": 3, "transfer": 3 } }
+        }
+      ]
     }
   }
 }
