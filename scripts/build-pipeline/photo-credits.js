@@ -34,7 +34,9 @@ export function parseImageFile(url) {
   if (special) return { source: 'commons', file: safeDecode(special[1]).replace(/_/g, ' ') };
   const thumb = url.match(/^https?:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(commons|ja)\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)\//);
   if (thumb) return { source: thumb[1], file: safeDecode(thumb[2]).replace(/_/g, ' ') };
-  const original = url.match(/^https?:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(commons|ja)\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)$/);
+  // 元の大きさのファイル。Wikipediaの記事の代表画像では「?utm_source=ja.wikipedia.org&…」が付くことがある
+  // （【81】：付いているものを$で弾いていて、岡山・徳島・長野・岐阜の15枚に作者が付いていなかった）。
+  const original = url.match(/^https?:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(commons|ja)\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)(?:[?#].*)?$/);
   if (original) return { source: original[1], file: safeDecode(original[2]).replace(/_/g, ' ') };
   return null;
 }
