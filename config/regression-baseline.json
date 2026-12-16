@@ -143,6 +143,27 @@
         }
       ]
     },
+    "21": {
+      "pref_name": "岐阜県",
+      "generated_at": "2026-12-16",
+      "departures": [
+        {
+          "display_name": "高山濃飛バスセンター",
+          "note": "高山市（飛騨）。¥400で216駅に行けるが帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 216, "spots": 0 }, "1000": { "reachable": 413, "spots": 10 }, "2000": { "reachable": 719, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "大垣駅前",
+          "note": "大垣市（西濃）。¥400では行ける駅が0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 169, "spots": 23 }, "2000": { "reachable": 291, "spots": 14, "transfer": 1 } }
+        },
+        {
+          "display_name": "多治見駅前",
+          "note": "多治見市（東濃）。¥2,000の帯11か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 62, "spots": 6 }, "1000": { "reachable": 150, "spots": 9 }, "2000": { "reachable": 455, "spots": 11, "transfer": 11 } }
+        }
+      ]
+    },
     "36": {
       "pref_name": "徳島県",
       "generated_at": "2026-12-16",
