@@ -228,6 +228,28 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 10 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "19": {
+      "pref_name": "山梨県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。甲斐市（甲府盆地）・南部町（峡南）・小菅村（東部）の町村のバスの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "JR竜王駅南口",
+          "note": "甲斐市（甲斐市民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 90, "spots": 50 }, "1000": { "reachable": 109, "spots": 0 }, "2000": { "reachable": 109, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "十島駅",
+          "note": "南部町（町営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 116, "spots": 5 }, "1000": { "reachable": 116, "spots": 0 }, "2000": { "reachable": 116, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "小菅の湯",
+          "note": "小菅村（村営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 25, "spots": 2 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
