@@ -206,6 +206,28 @@
           "budgets": { "400": { "reachable": 23, "spots": 0 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "25": {
+      "pref_name": "滋賀県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。草津市（湖南）・東近江市（湖東）・高島市（湖西）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "草津駅西口",
+          "note": "草津市（まめバス・くるっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 130, "spots": 34 }, "1000": { "reachable": 143, "spots": 0 }, "2000": { "reachable": 143, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "八日市駅",
+          "note": "東近江市（ちょこっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 151, "spots": 21 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "近江今津駅",
+          "note": "高島市（コミュニティバス）。¥400では行ける駅が0、¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 10 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
