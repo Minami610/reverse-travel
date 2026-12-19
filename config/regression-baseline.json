@@ -184,6 +184,28 @@
           "budgets": { "400": { "reachable": 9, "spots": 24 }, "1000": { "reachable": 90, "spots": 15 }, "2000": { "reachable": 171, "spots": 3, "transfer": 3 } }
         }
       ]
+    },
+    "32": {
+      "pref_name": "島根県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。松江市の東端（美保関）・中ほど（玉造温泉）のコミュニティバスと、益田市の乗合タクシーの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "美保関（万原）ターミナル",
+          "note": "松江市美保関（島根半島の東端）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 55, "spots": 15 }, "1000": { "reachable": 64, "spots": 0 }, "2000": { "reachable": 64, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "玉造温泉駅",
+          "note": "松江市玉湯町（玉造温泉）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 3, "spots": 6 }, "1000": { "reachable": 45, "spots": 0 }, "2000": { "reachable": 45, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "西益田小学校入口",
+          "note": "益田市（乗合タクシー）。どの金額でも帯の場所は0（基準も0）。行ける停留所の数が変わらないことを見る",
+          "budgets": { "400": { "reachable": 23, "spots": 0 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
