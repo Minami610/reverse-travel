@@ -624,6 +624,28 @@
           "budgets": { "400": { "reachable": 36, "spots": 5 }, "1000": { "reachable": 36, "spots": 0 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "01": {
+      "pref_name": "北海道",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。岩内（しおかぜライン）・根室（根室交通）・中標津の停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "岩内ターミナル",
+          "note": "岩内町（しおかぜライン）。¥2,000の帯1か所",
+          "budgets": { "400": { "reachable": 9, "spots": 6 }, "1000": { "reachable": 28, "spots": 0 }, "2000": { "reachable": 51, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "駅前ターミナル",
+          "note": "根室市（根室交通）。¥400では行ける停留所が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 94, "spots": 0 }, "2000": { "reachable": 112, "spots": 2, "transfer": 0 } }
+        },
+        {
+          "display_name": "中標津バスターミナル",
+          "note": "中標津町（根室交通）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 3, "spots": 7 }, "1000": { "reachable": 4, "spots": 0 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
