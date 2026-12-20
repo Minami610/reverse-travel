@@ -580,6 +580,28 @@
           "budgets": { "400": { "reachable": 8, "spots": 40 }, "1000": { "reachable": 20, "spots": 0 }, "2000": { "reachable": 67, "spots": 5, "transfer": 0 } }
         }
       ]
+    },
+    "46": {
+      "pref_name": "鹿児島県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。鹿児島市のあいばす（喜入・広木）と曽於市の思いやりバスの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "喜入駅",
+          "note": "鹿児島市喜入（あいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 58, "spots": 3 }, "1000": { "reachable": 72, "spots": 0 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "広木駅",
+          "note": "鹿児島市（あいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 100, "spots": 6 }, "1000": { "reachable": 211, "spots": 0 }, "2000": { "reachable": 211, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "本町（曽於市）",
+          "note": "曽於市（思いやりバス）",
+          "budgets": { "400": { "reachable": 198, "spots": 6 }, "1000": { "reachable": 391, "spots": 0 }, "2000": { "reachable": 391, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
