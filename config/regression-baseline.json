@@ -685,6 +685,28 @@
           "budgets": { "400": { "reachable": 55, "spots": 6 }, "1000": { "reachable": 84, "spots": 0 }, "2000": { "reachable": 84, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "43": {
+      "pref_name": "熊本県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。熊本市（乗換あり）・阿蘇・山鹿（乗換あり）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "熊本駅前",
+          "note": "熊本市（産交バス・熊本バス・都市バス・電鉄バス）。¥2,000の帯7か所のうち1か所が乗換で着く",
+          "budgets": { "400": { "reachable": 56, "spots": 52 }, "1000": { "reachable": 514, "spots": 20 }, "2000": { "reachable": 1297, "spots": 7, "transfer": 1 } }
+        },
+        {
+          "display_name": "阿蘇駅前",
+          "note": "阿蘇市（産交バス）。¥1,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 4, "spots": 3 }, "1000": { "reachable": 78, "spots": 0 }, "2000": { "reachable": 94, "spots": 9, "transfer": 0 } }
+        },
+        {
+          "display_name": "山鹿バスセンター",
+          "note": "山鹿市。¥2,000の帯32か所のうち1か所が乗換で着く",
+          "budgets": { "400": { "reachable": 16, "spots": 11 }, "1000": { "reachable": 80, "spots": 3 }, "2000": { "reachable": 285, "spots": 32, "transfer": 1 } }
+        }
+      ]
     }
   }
 }
