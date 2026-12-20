@@ -492,6 +492,28 @@
           "budgets": { "400": { "reachable": 37, "spots": 10 }, "1000": { "reachable": 61, "spots": 0 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "08": {
+      "pref_name": "茨城県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。ひたちなか市（スマイルあおぞらバス）・つくば市（つくバス）・行方市（市営バス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "勝田駅東口",
+          "note": "ひたちなか市。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 252, "spots": 25 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "つくばセンター（つくば駅）",
+          "note": "つくば市（つくバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 37, "spots": 27 }, "1000": { "reachable": 199, "spots": 7 }, "2000": { "reachable": 199, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "市役所麻生庁舎",
+          "note": "行方市（市営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 70, "spots": 12 }, "1000": { "reachable": 70, "spots": 0 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
