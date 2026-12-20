@@ -338,6 +338,28 @@
           "budgets": { "400": { "reachable": 1, "spots": 14 }, "1000": { "reachable": 1, "spots": 0 }, "2000": { "reachable": 1, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "28": {
+      "pref_name": "兵庫県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。加古川市（かこバス）・豊岡市（城崎温泉、コバス）・淡路市（津名港、乗換あり）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "加古川駅",
+          "note": "加古川市（かこバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 77, "spots": 22 }, "1000": { "reachable": 111, "spots": 0 }, "2000": { "reachable": 111, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "城崎温泉駅",
+          "note": "豊岡市城崎（コバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 8, "spots": 17 }, "1000": { "reachable": 14, "spots": 0 }, "2000": { "reachable": 14, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "津名港ターミナル",
+          "note": "淡路市（あわ神あわ姫バス・ジェノバライン）。¥2,000の帯35か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 15, "spots": 7 }, "2000": { "reachable": 115, "spots": 35, "transfer": 35 } }
+        }
+      ]
     }
   }
 }
