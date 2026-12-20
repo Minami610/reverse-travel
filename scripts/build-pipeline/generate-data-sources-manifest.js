@@ -42,6 +42,8 @@ function readFeedInfo(rawGtfsDir, operatorId) {
   const records = parse(fs.readFileSync(feedInfoPath, 'utf-8'), {
     bom: true,
     columns: true,
+    // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする
+    skip_empty_lines: true,
   });
   // feed_info.txtは仕様上1行のみ。複数行あっても最初の行を決定的に採用する。
   return records[0] || null;

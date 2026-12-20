@@ -590,6 +590,8 @@ function parseGtfsFile(filePath, label) {
   const records = parse(fs.readFileSync(filePath, 'utf-8'), {
     bom: true,
     columns: true,
+    // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする
+    skip_empty_lines: true,
   });
   console.log(`  - ${label}: 入力 ${records.length} 行`);
 
