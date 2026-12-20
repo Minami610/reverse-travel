@@ -602,6 +602,28 @@
           "budgets": { "400": { "reachable": 198, "spots": 6 }, "1000": { "reachable": 391, "spots": 0 }, "2000": { "reachable": 391, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "12": {
+      "pref_name": "千葉県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。君津市・市川市（京成バス千葉ウエスト）・四街道市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "君津駅南口",
+          "note": "君津市（コミュニティバス・経由路線バス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 46, "spots": 15 }, "1000": { "reachable": 149, "spots": 13 }, "2000": { "reachable": 219, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "市川駅",
+          "note": "市川市（京成バス千葉ウエスト塩浜営業所）。¥400で帯の場所83か所",
+          "budgets": { "400": { "reachable": 3, "spots": 83 }, "1000": { "reachable": 68, "spots": 26 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "四街道駅",
+          "note": "四街道市（ヨッピィ）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 36, "spots": 5 }, "1000": { "reachable": 36, "spots": 0 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
