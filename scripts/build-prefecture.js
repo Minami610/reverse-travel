@@ -79,7 +79,7 @@ function readFeedInfo(operatorId) {
   if (!fs.existsSync(feedInfoPath)) {
     return { operatorId, feedVersion: null, feedStartDate: null, feedEndDate: null };
   }
-  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8'), { bom: true, columns: true, skip_empty_lines: true });
+  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true });
   const row = records[0];
   return {
     operatorId,

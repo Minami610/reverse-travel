@@ -39,7 +39,7 @@ function readFeedInfo(rawGtfsDir, operatorId) {
   const feedInfoPath = path.join(rawGtfsDir, operatorId, 'feed_info.txt');
   if (!fs.existsSync(feedInfoPath)) return null;
 
-  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8'), {
+  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8').replace(/\r+\n/g, '\r\n'), {
     bom: true,
     columns: true,
     // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする
