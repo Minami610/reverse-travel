@@ -386,7 +386,7 @@
     "23": {
       "pref_name": "愛知県",
       "generated_at": "2026-12-20",
-      "generated_at_note": "【82】出発地に加えるときに足した。名古屋駅前（乗換だけで着く）・豊田市・半田市の駅を選んだ",
+      "generated_at_note": "【82】出発地に加えるときに足した。名古屋駅前（乗換だけで着く）・豊田市・半田市（知多半田駅）の駅を選んだ",
       "departures": [
         {
           "display_name": "名古屋駅前",
@@ -399,9 +399,9 @@
           "budgets": { "400": { "reachable": 73, "spots": 6 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
         },
         {
-          "display_name": "半田駅前",
-          "note": "半田市（知多半島）。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 27, "spots": 15 }, "1000": { "reachable": 35, "spots": 5 }, "2000": { "reachable": 45, "spots": 0, "transfer": 0 } }
+          "display_name": "知多半田駅",
+          "note": "半田市（知多バス）。¥2,000の帯の場所は0（基準も0）。半田駅前は徳島（つるぎ町）にも同じ名前の停留所があり、verify-renderが名前で探すと徳島の駅になるため、こちらにした",
+          "budgets": { "400": { "reachable": 40, "spots": 19 }, "1000": { "reachable": 47, "spots": 3 }, "2000": { "reachable": 98, "spots": 0, "transfer": 0 } }
         }
       ]
     }

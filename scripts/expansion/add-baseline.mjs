@@ -29,6 +29,15 @@ const blocks = [];
 for (const dep of spec.departures) {
   const ids = Object.entries(data.stations).filter(([, s]) => s.display_name === dep.display_name);
   if (ids.length !== 1) throw new Error(`${dep.display_name}: 同じ表示名の駅が${ids.length}件（1件でないと基準にできません）`);
+  // 【82】verify-render は駅名で探すため、ほかの県（作った県すべて）に同じ名前の駅があると別の県の駅を検索してしまう
+  // （愛知の半田駅前が徳島〈つるぎ町〉の半田駅前と重なり、verify-render が食い違いで落ちた）。
+  for (const other of fs.readdirSync(R + 'data/derived/pref')) {
+    if (other === spec.code || !fs.existsSync(R + `data/derived/pref/${other}/stations.json`)) continue;
+    const st = JSON.parse(fs.readFileSync(R + `data/derived/pref/${other}/stations.json`, 'utf-8'));
+    if (Object.values(st).some((s) => s.display_name === dep.display_name)) {
+      throw new Error(`${dep.display_name}: 県${other}にも同じ名前の駅があります（verify-render が名前で探すため、基準にできません）`);
+    }
+  }
   const parts = [];
   for (const b of [400, 1000, 2000]) {
     const cum = await fc.calculateReachable(ids[0][0], b);
