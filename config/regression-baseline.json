@@ -360,6 +360,160 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 15, "spots": 7 }, "2000": { "reachable": 115, "spots": 35, "transfer": 35 } }
         }
       ]
+    },
+    "24": {
+      "pref_name": "三重県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。伊勢市（三重交通）・津市（乗換あり）・名張市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "伊勢市駅前",
+          "note": "伊勢市（三重交通）。¥400で帯の場所76か所",
+          "budgets": { "400": { "reachable": 65, "spots": 76 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 384, "spots": 7, "transfer": 0 } }
+        },
+        {
+          "display_name": "津駅西口",
+          "note": "津市。¥400では行ける駅が0、¥2,000の帯4か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 133, "spots": 6 }, "2000": { "reachable": 267, "spots": 4, "transfer": 4 } }
+        },
+        {
+          "display_name": "名張駅前",
+          "note": "名張市（伊賀）。¥400では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 18, "transfer": 0 } }
+        }
+      ]
+    },
+    "23": {
+      "pref_name": "愛知県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。名古屋駅前（乗換だけで着く）・豊田市・半田市（知多半田駅）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "名古屋駅前",
+          "note": "名古屋市（市営バスは入っていない）。¥2,000の帯9か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 9, "transfer": 9 } }
+        },
+        {
+          "display_name": "豊田市",
+          "note": "豊田市（おいでんバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 73, "spots": 6 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "知多半田駅",
+          "note": "半田市（知多バス）。¥2,000の帯の場所は0（基準も0）。半田駅前は徳島（つるぎ町）にも同じ名前の停留所があり、verify-renderが名前で探すと徳島の駅になるため、こちらにした",
+          "budgets": { "400": { "reachable": 40, "spots": 19 }, "1000": { "reachable": 47, "spots": 3 }, "2000": { "reachable": 98, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "39": {
+      "pref_name": "高知県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。高知市（とさでん交通、乗換あり）・四万十市（中村）・安芸市（乗換あり）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "高知駅前",
+          "note": "高知市。¥400では行ける駅が0、¥2,000の帯2か所はどちらも乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 307, "spots": 24 }, "2000": { "reachable": 834, "spots": 2, "transfer": 2 } }
+        },
+        {
+          "display_name": "中村駅",
+          "note": "四万十市（幡多）。¥400では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 61, "spots": 0 }, "1000": { "reachable": 177, "spots": 2 }, "2000": { "reachable": 317, "spots": 3, "transfer": 0 } }
+        },
+        {
+          "display_name": "安芸駅",
+          "note": "安芸市（東部）。¥2,000の帯29か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 68, "spots": 11 }, "1000": { "reachable": 113, "spots": 3 }, "2000": { "reachable": 463, "spots": 29, "transfer": 29 } }
+        }
+      ]
+    },
+    "11": {
+      "pref_name": "埼玉県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。さいたま市の岩槻区・西区（指扇）のコミュニティバスと、三芳町（鶴瀬）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "岩槻駅",
+          "note": "さいたま市岩槻区。¥400で帯の場所60か所",
+          "budgets": { "400": { "reachable": 31, "spots": 60 }, "1000": { "reachable": 42, "spots": 0 }, "2000": { "reachable": 42, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "指扇駅",
+          "note": "さいたま市西区。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 24, "spots": 67 }, "1000": { "reachable": 48, "spots": 29 }, "2000": { "reachable": 66, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "鶴瀬駅",
+          "note": "三芳町（MIYOバス）。¥400では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 17 }, "2000": { "reachable": 59, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "04": {
+      "pref_name": "宮城県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。七ヶ浜町民バスの多賀城駅・本塩釜駅と、タケヤ交通の仙台駅前を選んだ",
+      "departures": [
+        {
+          "display_name": "多賀城駅",
+          "note": "多賀城市（七ヶ浜町民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 76, "spots": 13 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "本塩釜駅",
+          "note": "塩竈市（七ヶ浜町民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 39, "spots": 29 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "仙台駅前",
+          "note": "仙台市（タケヤ交通）。¥400・¥1,000では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 10, "spots": 6, "transfer": 0 } }
+        }
+      ]
+    },
+    "22": {
+      "pref_name": "静岡県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。島田市・藤枝市・静岡市清水区（由比）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "島田駅",
+          "note": "島田市（コミュニティバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 122, "spots": 20 }, "1000": { "reachable": 199, "spots": 1 }, "2000": { "reachable": 218, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "藤枝駅南口",
+          "note": "藤枝市（自主運行バス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 44, "spots": 15 }, "1000": { "reachable": 46, "spots": 3 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "由比駅",
+          "note": "静岡市清水区由比（ゆいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 37, "spots": 10 }, "1000": { "reachable": 61, "spots": 0 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "08": {
+      "pref_name": "茨城県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。ひたちなか市（スマイルあおぞらバス）・つくば市（つくバス）・行方市（市営バス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "勝田駅東口",
+          "note": "ひたちなか市。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 252, "spots": 25 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "つくばセンター（つくば駅）",
+          "note": "つくば市（つくバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 37, "spots": 27 }, "1000": { "reachable": 199, "spots": 7 }, "2000": { "reachable": 199, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "市役所麻生庁舎",
+          "note": "行方市（市営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 70, "spots": 12 }, "1000": { "reachable": 70, "spots": 0 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }

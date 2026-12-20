@@ -10724,7 +10724,9 @@ async function checkRound64(browser, baseUrl, savedPaths) {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
     await open(page);
-    await page.fill('#departure-input', '富山');
+    // 【82】「富山」では愛知（西尾市の六万石くるりんバス）に同じ名前の停留所ができ、Enterで検索まで進むようになったため、
+    // 候補はあるが同じ名前の駅が無い「富山駅」で見る（「富山駅前」「富山駅北」などが候補に出る）。
+    await page.fill('#departure-input', '富山駅');
     await page.waitForTimeout(400);
     await page.keyboard.press('Enter');
     await page.waitForTimeout(400);
