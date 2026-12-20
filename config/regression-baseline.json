@@ -426,6 +426,28 @@
           "budgets": { "400": { "reachable": 68, "spots": 11 }, "1000": { "reachable": 113, "spots": 3 }, "2000": { "reachable": 463, "spots": 29, "transfer": 29 } }
         }
       ]
+    },
+    "11": {
+      "pref_name": "埼玉県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。さいたま市の岩槻区・西区（指扇）のコミュニティバスと、三芳町（鶴瀬）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "岩槻駅",
+          "note": "さいたま市岩槻区。¥400で帯の場所60か所",
+          "budgets": { "400": { "reachable": 31, "spots": 60 }, "1000": { "reachable": 42, "spots": 0 }, "2000": { "reachable": 42, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "指扇駅",
+          "note": "さいたま市西区。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 24, "spots": 67 }, "1000": { "reachable": 48, "spots": 29 }, "2000": { "reachable": 66, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "鶴瀬駅",
+          "note": "三芳町（MIYOバス）。¥400では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 17 }, "2000": { "reachable": 59, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
