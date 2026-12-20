@@ -316,6 +316,28 @@
           "budgets": { "400": { "reachable": 7, "spots": 8 }, "1000": { "reachable": 22, "spots": 1 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "09": {
+      "pref_name": "栃木県",
+      "generated_at": "2026-12-22",
+      "generated_at_note": "【82】出発地に加えるときに足した。足利市（路線バス）・那須地域（乗換あり）・壬生町（コミュニティバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "JR足利駅",
+          "note": "足利市（路線バス）。¥400では行ける駅が0、¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 208, "spots": 14 }, "2000": { "reachable": 208, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "黒磯駅西口",
+          "note": "那須塩原市（地域バス・那須町町民バス）。¥2,000の帯11か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 40, "spots": 2 }, "1000": { "reachable": 147, "spots": 4 }, "2000": { "reachable": 206, "spots": 11, "transfer": 11 } }
+        },
+        {
+          "display_name": "壬生駅東口",
+          "note": "壬生町（みぶーぶ）。どの金額でも行ける停留所は1（基準も1）",
+          "budgets": { "400": { "reachable": 1, "spots": 14 }, "1000": { "reachable": 1, "spots": 0 }, "2000": { "reachable": 1, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
