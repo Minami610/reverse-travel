@@ -448,6 +448,28 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 17 }, "2000": { "reachable": 59, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "04": {
+      "pref_name": "宮城県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。七ヶ浜町民バスの多賀城駅・本塩釜駅と、タケヤ交通の仙台駅前を選んだ",
+      "departures": [
+        {
+          "display_name": "多賀城駅",
+          "note": "多賀城市（七ヶ浜町民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 76, "spots": 13 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "本塩釜駅",
+          "note": "塩竈市（七ヶ浜町民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 39, "spots": 29 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "仙台駅前",
+          "note": "仙台市（タケヤ交通）。¥400・¥1,000では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 10, "spots": 6, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
