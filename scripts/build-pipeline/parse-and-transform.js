@@ -587,7 +587,7 @@ function classifyStopModes(operator, operatorDir, aggregated) {
 }
 
 function parseGtfsFile(filePath, label) {
-  const records = parse(fs.readFileSync(filePath, 'utf-8'), {
+  const records = parse(fs.readFileSync(filePath, 'utf-8').replace(/\r+\n/g, '\r\n'), {
     bom: true,
     columns: true,
     // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする

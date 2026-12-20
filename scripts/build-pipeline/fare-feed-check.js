@@ -24,8 +24,8 @@ export function checkFeedHasFareData(operatorDir) {
     return { hasFareData: false, reason: 'fare_rules.txt または fare_attributes.txt が存在しない' };
   }
 
-  const fareRules = parse(fs.readFileSync(fareRulesPath, 'utf-8'), { bom: true, columns: true, skip_empty_lines: true });
-  const fareAttrs = parse(fs.readFileSync(fareAttributesPath, 'utf-8'), { bom: true, columns: true, skip_empty_lines: true });
+  const fareRules = parse(fs.readFileSync(fareRulesPath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true });
+  const fareAttrs = parse(fs.readFileSync(fareAttributesPath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true });
 
   if (fareRules.length === 0 || fareAttrs.length === 0) {
     return { hasFareData: false, reason: 'fare_rules.txt/fare_attributes.txt の行数が0件' };
