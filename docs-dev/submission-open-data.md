@@ -1,6 +1,6 @@
 # 提出物⑨ 使用したオープンデータ
 
-> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）・2026-12-20（【82】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島・島根・滋賀・山梨・群馬・福島・和歌山・栃木・兵庫・三重・愛知〉を統合したもの。【82】で三重・愛知を加えたあと 2026-12-20 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
+> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）・2026-12-20〜21（【82】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島・島根・滋賀・山梨・群馬・福島・和歌山・栃木・兵庫・三重・愛知・高知・埼玉・宮城・静岡・茨城〉を統合したもの。【82】で高知・埼玉・宮城・静岡・茨城を加えたあと 2026-12-20 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
 > `data/derived/data-sources.json` は 2026-09-30 の香川だけの古いファイルのため使わなかった。
 > フィードの版が変わったら `docs/data/national/data-sources.json` から作り直す。
 
@@ -228,6 +228,52 @@
    - 豊明市「豊明市ひまわりバス」のGTFSデータ
    - 豊田市「豊田市　地域バス」「とよたおいでんバス」のGTFSデータ
    - あおい交通株式会社「とよやまタウンバス」のGTFSデータ
+   - 安芸市「安芸市「元気バス」」のGTFSデータ
+   - 芸西村「芸西村「おでかけバス」」のGTFSデータ
+   - 日高村「日高村「周遊バス」」のGTFSデータ
+   - いの町「いの町営バス「伊野循環線」」「いの町営バス「本川地区」」のGTFSデータ
+   - ジェイアール四国バス株式会社「高知支店 路線バス」のGTFSデータ
+   - 香美市「香美市営バス」「香美市営バス デマンド」のGTFSデータ
+   - 株式会社県交北部交通「路線バス」のGTFSデータ
+   - 北川村「北川村営バス」のGTFSデータ
+   - 株式会社高知駅前観光「空港連絡バス」のGTFSデータ
+   - とさでん交通株式会社「MY遊バス」「路線バス」「路面電車」「空港連絡バス」のGTFSデータ
+   - 香南市「香南市営バス」のGTFSデータ
+   - 高知高陵交通株式会社「路線バス」のGTFSデータ
+   - 高知西南交通株式会社「路線バス」「高速バス」「しまんと・あしずり号」「まちなかぐるっと循環周遊バス」「四万十川バス」のGTFSデータ
+   - 須崎市「須崎市営バス」「須崎市営巡航船」のGTFSデータ
+   - 高知東部交通株式会社「路線バス」のGTFSデータ
+   - 津野町「津野町コミュニティバス「つのバス」」のGTFSデータ
+   - 高知県「高知県営渡船」「高知県航空利用促進協議会「空港乗合タクシー」」のGTFSデータ
+   - 有限会社黒岩観光「路線バス」のGTFSデータ
+   - 三原村「三原村「三原バス」」のGTFSデータ
+   - 本山町「本山町コミュニティバス「さくらバス」」のGTFSデータ
+   - 室戸市「室戸市コミュニティバス「むろはぴ号」」のGTFSデータ
+   - 中土佐町「中土佐町コミュニティバス」のGTFSデータ
+   - 南国市「南国市「空港乗合タクシー」」「南国市コミュニティバス「NACOバス」」のGTFSデータ
+   - 仁淀川町「仁淀川町町民バス」のGTFSデータ
+   - 大月町「大月町「まちなか循環線」」のGTFSデータ
+   - 有限会社嶺北観光自動車「路線バス」のGTFSデータ
+   - 佐川町「佐川町コミュニティバス「さかわぐるぐるバス」」のGTFSデータ
+   - 株式会社四万十交通「路線バス フィーダー線」「路線バス」のGTFSデータ
+   - 四万十市「四万十市営バス」のGTFSデータ
+   - 四万十町「四万十町コミュニティバス」のGTFSデータ
+   - 宿毛市「宿毛市「ゆるりんバス」」「宿毛市営定期船航路「沖の島航路」」「宿毛市コミュニティバス「はなちゃんバス」」のGTFSデータ
+   - 田野町「田野町コミュニティーバス「たのくるバス」」のGTFSデータ
+   - 土佐市「土佐市コミュニティバス「ドラゴンバス」」のGTFSデータ
+   - 土佐清水市「土佐清水市デマンド交通「おでかけ号」」のGTFSデータ
+   - 安田町「安田町コミュニティバス「やすら号」」のGTFSデータ
+   - 三芳町「MIYOバス」のGTFSデータ
+   - さいたま市役所「岩槻区コミュニティバス」「西区コミュニティバス」「南区コミュニティバス」「桜区コミュニティバス」「見沼区コミュニティバス」「北区コミュニティバス」のGTFSデータ
+   - 七ヶ浜町「七ヶ浜町民バス「ぐるりんこ」」のGTFSデータ
+   - 株式会社タケヤ交通「株式会社タケヤ交通」のGTFSデータ
+   - 藤枝市「藤枝市自主運行バス（駅南循環+アクセスバス）」のGTFSデータ
+   - 島田市地域生活部生活安心課「島田市コミュニティバス」のGTFSデータ
+   - 静岡市「葵区井川地区：井川地区自主運行バス」「清水区両河内地区：両河内線但沼系統、大平系統、板井沢系統（ココバス）」「清水区由比地区：ゆいばす」「清水区由比・蒲原地区：由比・蒲原病院線」のGTFSデータ
+   - ひたちなか市「ひたちなか市スマイルあおぞらバス」のGTFSデータ
+   - 行方市「行方市営路線バス」のGTFSデータ
+   - 土浦市「つちまるバス」のGTFSデータ
+   - 株式会社 アチピレーションテクノロジー「つくバス」のGTFSデータ
  * 高松琴平電気鉄道株式会社（事業者のサイトから直接取得）: https://www.kotoden.co.jp/publichtm/gtfs/index.html
    - 「ことでん電車」「ことでんバス」のGTFSデータ
  * Wikidata: https://www.wikidata.org/
@@ -243,7 +289,7 @@
    - 行政区域データ（N03）〈ビルドのときだけ。同じ名前の駅・停留所を市区町村名で区別するため〉
 ```
 
-## GTFSのフィード（265件）
+## GTFSのフィード（334件）
 
 取得元は、gtfs-data.jp のものは API v2 の `https://api.gtfs-data.jp/v2/organizations/{組織}/feeds/{フィード}/files/feed.zip`（`?uid=` の版指定は省いた）。期間は `feed_info.txt` の `feed_start_date`〜`feed_end_date`。
 
@@ -514,6 +560,75 @@
 | 263 | 愛知 | 豊田市 | 豊田市　地域バス | gtfs-data.jp toyotacity/chiikibus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
 | 264 | 愛知 | 豊田市 | とよたおいでんバス | gtfs-data.jp toyotacity/kikanbus | CC BY 4.0 | 2026-12-01〜2027-03-31 |
 | 265 | 愛知 | あおい交通株式会社 | とよやまタウンバス | gtfs-data.jp toyoyamatown/communitybus | CC BY 4.0 | 2026-12-01〜2028-01-31 |
+| 266 | 高知 | 安芸市 | 安芸市「元気バス」 | gtfs-data.jp akicity/GTFS-Akicity_Bus | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 267 | 高知 | 芸西村 | 芸西村「おでかけバス」 | gtfs-data.jp geiseivillage/GTFS-Geiseivill_Bus | CC BY 4.0 | 2026-03-01〜2027-04-01 |
+| 268 | 高知 | 日高村 | 日高村「周遊バス」 | gtfs-data.jp hidakavillage/GTFS-Hidakavill_Bus | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 269 | 高知 | いの町 | いの町営バス「伊野循環線」 | gtfs-data.jp inotown/GTFS-Inotown_Loopbus | CC BY 4.0 | 2026-12-01〜2027-12-31 |
+| 270 | 高知 | いの町 | いの町営バス「本川地区」 | gtfs-data.jp inotown/GTFS-Inotown_HongawaArea | CC BY 4.0 | 2026-12-01〜2027-12-31 |
+| 271 | 高知 | ジェイアール四国バス株式会社 | 高知支店 路線バス | gtfs-data.jp jr-shikoku-bus-kochi/GTFS-JRbus_Otochi | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 272 | 高知 | 香美市 | 香美市営バス | gtfs-data.jp kamicity/GTFS-Kamicity_Bus | CC BY 4.0 | 2026-10-01〜2027-10-01 |
+| 273 | 高知 | 香美市 | 香美市営バス デマンド | gtfs-data.jp kamicity/GTFS-Kamicity_Demandbus | CC BY 4.0 | 2026-10-01〜2027-10-01 |
+| 274 | 高知 | 株式会社県交北部交通 | 路線バス | gtfs-data.jp khkhokubu-kotsu/GTFS-Hokubutraffic_Localbus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 275 | 高知 | 北川村 | 北川村営バス | gtfs-data.jp kitagawavillage/GTFS-Kitagawavill_Bus | CC BY 4.0 | 2026-11-01〜2027-09-30 |
+| 276 | 高知 | 株式会社高知駅前観光 | 空港連絡バス | gtfs-data.jp kochi-ekimae-kanko/GTFS-Ekimae_Airportbus | CC BY 4.0 | 2026-12-01〜2027-01-15 |
+| 277 | 高知 | とさでん交通株式会社 | MY遊バス | gtfs-data.jp kochi-kanko-convention/GTFS-KVCA_MY-YUbus | CC BY 4.0 | 2026-11-03〜2027-03-31 |
+| 278 | 高知 | 香南市 | 香南市営バス | gtfs-data.jp kochi-konancity/GTFS-Konancity_Bus | CC BY 4.0 | 2026-11-01〜2027-10-01 |
+| 279 | 高知 | 高知高陵交通株式会社 | 路線バス | gtfs-data.jp kochi-koryo-kotsu/GTFS-Koryotraffic_Localbus | CC BY 4.0 | 2026-12-01〜2027-03-20 |
+| 280 | 高知 | 高知西南交通株式会社 | 路線バス | gtfs-data.jp kochi-seinan-kotsu/GTFS-Seinantraffic_Localbus | CC BY 4.0 | 2026-11-01〜2027-03-31 |
+| 281 | 高知 | 高知西南交通株式会社 | 高速バス | gtfs-data.jp kochi-seinan-kotsu/GTFS-Seinan_Expressbus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 282 | 高知 | 高知西南交通株式会社 | しまんと・あしずり号 | gtfs-data.jp kochi-seinan-kotsu/GTFS-Seinantraffic_Shimaashi | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 283 | 高知 | 高知西南交通株式会社 | まちなかぐるっと循環周遊バス | gtfs-data.jp kochi-seinan-kotsu/GTFS-Seinantraffic_Akamego | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 284 | 高知 | 高知西南交通株式会社 | 四万十川バス | gtfs-data.jp kochi-seinan-kotsu/GTFS-Seinantraffic_Riverbus | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 285 | 高知 | 須崎市 | 須崎市営バス | gtfs-data.jp kochi-suzakicity/GTFS-Susakicity_Bus | CC BY 4.0 | 2026-12-01〜2027-03-31 |
+| 286 | 高知 | 須崎市 | 須崎市営巡航船 | gtfs-data.jp kochi-suzakicity/GTFS-Susakicity_Ferry | CC BY 4.0 | 2026-12-01〜2028-01-04 |
+| 287 | 高知 | 高知東部交通株式会社 | 路線バス | gtfs-data.jp kochi-tobu-kotsu/GTFS-Tobutraffic_Localbus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 288 | 高知 | 津野町 | 津野町コミュニティバス「つのバス」 | gtfs-data.jp kochi-tsunotown/GTFS-Tsunotown_Bus | CC BY 4.0 | 2026-12-01〜2027-02-28 |
+| 289 | 高知 | 高知県 | 高知県営渡船 | gtfs-data.jp kochi_pref/GTFS-Kochipref_Ferry | CC BY 4.0 | 2026-12-01〜2027-04-01 |
+| 290 | 高知 | 高知県 | 高知県航空利用促進協議会「空港乗合タクシー」 | gtfs-data.jp kochiap/GTFS-KochIAP_AirportShare | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 291 | 高知 | 有限会社黒岩観光 | 路線バス | gtfs-data.jp kuroiwa-kanko/GTFS-Kuroiwakanko_Localbus | CC BY 4.0 | 2026-12-01〜2027-03-26 |
+| 292 | 高知 | 三原村 | 三原村「三原バス」 | gtfs-data.jp miharavillage/GTFS-Miharavill_Bus | CC BY 4.0 | 2026-11-03〜2027-11-01 |
+| 293 | 高知 | 本山町 | 本山町コミュニティバス「さくらバス」 | gtfs-data.jp motoyamatown/GTFS-Motoyamatown_Bus | CC BY 4.0 | 2026-12-01〜2027-10-01 |
+| 294 | 高知 | 室戸市 | 室戸市コミュニティバス「むろはぴ号」 | gtfs-data.jp murotocity/GTFS-Murotocity_Bus | CC BY 4.0 | 2026-12-01〜2027-09-30 |
+| 295 | 高知 | 中土佐町 | 中土佐町コミュニティバス | gtfs-data.jp nakatosatown/GTFS-Nakatosatown_Bus | CC BY 4.0 | 2026-04-01〜2027-04-01 |
+| 296 | 高知 | 南国市 | 南国市「空港乗合タクシー」 | gtfs-data.jp nangokucity/GTFS-Nankokucity_AirportShare | CC BY 4.0 | 2025-10-01〜2027-03-31 |
+| 297 | 高知 | 南国市 | 南国市コミュニティバス「NACOバス」 | gtfs-data.jp nangokucity/GTFS-Nankokucity_Bus | CC BY 4.0 | 2026-10-01〜2027-02-20 |
+| 298 | 高知 | 仁淀川町 | 仁淀川町町民バス | gtfs-data.jp niyodogawatown/GTFS-Niyodogawatown_Townsbus | CC BY 4.0 | 2026-12-01〜2027-03-25 |
+| 299 | 高知 | 大月町 | 大月町「まちなか循環線」 | gtfs-data.jp otsukitown/GTFS-Otsukitown_Bus | CC BY 4.0 | 2026-02-20〜2027-04-01 |
+| 300 | 高知 | 有限会社嶺北観光自動車 | 路線バス | gtfs-data.jp reihoku-kanko/GTFS-Reihokukanko_Localbus | CC BY 4.0 | 2026-12-01〜2027-03-25 |
+| 301 | 高知 | 佐川町 | 佐川町コミュニティバス「さかわぐるぐるバス」 | gtfs-data.jp sakawatown/GTFS-Sakawatown_Bus | CC BY 4.0 | 2026-03-16〜2027-03-31 |
+| 302 | 高知 | 株式会社四万十交通 | 路線バス フィーダー線 | gtfs-data.jp shimanto-kotsu/GTFS-Shimantotraffic_Feederbus | CC BY 4.0 | 2026-10-01〜2027-10-01 |
+| 303 | 高知 | 株式会社四万十交通 | 路線バス | gtfs-data.jp shimanto-kotsu/GTFS-Shimantotraffic_Localbus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 304 | 高知 | 四万十市 | 四万十市営バス | gtfs-data.jp shimantocity/GTFS-Shimantocity_Bus | CC BY 4.0 | 2026-12-01〜2027-04-01 |
+| 305 | 高知 | 四万十町 | 四万十町コミュニティバス | gtfs-data.jp shimantotown/GTFS-Shimantotown_Bus | CC BY 4.0 | 2026-12-01〜2027-04-01 |
+| 306 | 高知 | 宿毛市 | 宿毛市「ゆるりんバス」 | gtfs-data.jp sukumocity/GTFS-Sukumocity_Yururinbus | CC BY 4.0 | 2026-04-01〜2027-04-30 |
+| 307 | 高知 | 宿毛市 | 宿毛市営定期船航路「沖の島航路」 | gtfs-data.jp sukumocity/GTFS-Sukumocity_Ferry | CC BY 4.0 | 2026-08-01〜2027-08-10 |
+| 308 | 高知 | 宿毛市 | 宿毛市コミュニティバス「はなちゃんバス」 | gtfs-data.jp sukumocity/GTFS-Sukumocity_Hanabus | CC BY 4.0 | 2026-10-01〜2027-04-10 |
+| 309 | 高知 | 田野町 | 田野町コミュニティーバス「たのくるバス」 | gtfs-data.jp tanotown/GTFS-Tanotown_Bus | CC BY 4.0 | 2026-12-01〜2027-10-01 |
+| 310 | 高知 | 土佐市 | 土佐市コミュニティバス「ドラゴンバス」 | gtfs-data.jp tosacity/GTFS-Tosacity_Bus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 311 | 高知 | とさでん交通株式会社 | 路線バス | gtfs-data.jp tosaden-kotsu/GTFS-Tosadentraffic_Regularbus | CC BY 4.0 | 2026-12-01〜2027-10-03 |
+| 312 | 高知 | とさでん交通株式会社 | 路面電車 | gtfs-data.jp tosaden-kotsu/GTFS-Tosadentraffic_Streetcar | CC BY 4.0 | 2026-08-01〜2027-04-30 |
+| 313 | 高知 | とさでん交通株式会社 | 空港連絡バス | gtfs-data.jp tosaden-kotsu/GTFS-Tosadentraffic_Airportbus | CC BY 4.0 | 2026-12-01〜2027-01-15 |
+| 314 | 高知 | 土佐清水市 | 土佐清水市デマンド交通「おでかけ号」 | gtfs-data.jp tosashimizucity/GTFS-Tosashimizucity_Bus | CC BY 4.0 | 2026-12-01〜2027-10-01 |
+| 315 | 高知 | 安田町 | 安田町コミュニティバス「やすら号」 | gtfs-data.jp yasudatown/GTFS-Yasudatown_Bus | CC BY 4.0 | 2026-12-01〜2027-10-02 |
+| 316 | 埼玉 | 三芳町 | MIYOバス | gtfs-data.jp miyoshitown/miyo-bus | CC0 1.0 | 2026-12-01〜2027-09-30 |
+| 317 | 埼玉 | さいたま市役所 | 岩槻区コミュニティバス | gtfs-data.jp saitamacity/iwatsukikucommunitybus | CC BY 4.0 | 2025-05-01〜2027-03-31 |
+| 318 | 埼玉 | さいたま市役所 | 西区コミュニティバス | gtfs-data.jp saitamacity/nisikucommunitybus | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 319 | 埼玉 | さいたま市役所 | 南区コミュニティバス | gtfs-data.jp saitamacity/minamikucommunitybus | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 320 | 埼玉 | さいたま市役所 | 桜区コミュニティバス | gtfs-data.jp saitamacity/sakurakucommunitybus | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 321 | 埼玉 | さいたま市役所 | 見沼区コミュニティバス | gtfs-data.jp saitamacity/minumakucommunitybus | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 322 | 埼玉 | さいたま市役所 | 北区コミュニティバス | gtfs-data.jp saitamacity/kitakucommunitybus | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 323 | 宮城 | 七ヶ浜町 | 七ヶ浜町民バス「ぐるりんこ」 | gtfs-data.jp shichigahamatown/Gururinko | CC BY 4.0 | 2026-08-19〜2027-03-31 |
+| 324 | 宮城 | 株式会社タケヤ交通 | 株式会社タケヤ交通 | gtfs-data.jp takeyakoutu/takeyakotsu | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 325 | 静岡 | 藤枝市 | 藤枝市自主運行バス（駅南循環+アクセスバス） | gtfs-data.jp fujiedacity/gtfsfjed | CC BY 4.0 | 2026-10-25〜2027-03-27 |
+| 326 | 静岡 | 島田市地域生活部生活安心課 | 島田市コミュニティバス | gtfs-data.jp shimadacity/shimada_combus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 327 | 静岡 | 静岡市 | 葵区井川地区：井川地区自主運行バス | gtfs-data.jp shizuokacity/ikawa | CC BY 4.0 | 2026-04-01〜2027-06-30 |
+| 328 | 静岡 | 静岡市 | 清水区両河内地区：両河内線但沼系統、大平系統、板井沢系統（ココバス） | gtfs-data.jp shizuokacity/ryougouchi | CC BY 4.0 | 2026-04-01〜2027-06-30 |
+| 329 | 静岡 | 静岡市 | 清水区由比地区：ゆいばす | gtfs-data.jp shizuokacity/yui | CC BY 4.0 | 2026-04-01〜2027-06-30 |
+| 330 | 静岡 | 静岡市 | 清水区由比・蒲原地区：由比・蒲原病院線 | gtfs-data.jp shizuokacity/yui-kanbara | CC BY 4.0 | 2026-04-01〜2027-06-30 |
+| 331 | 茨城 | ひたちなか市 | ひたちなか市スマイルあおぞらバス | gtfs-data.jp hitachinakacity/Hitachinaka-smileaozorabus | CC BY 4.0 | 2026-11-05〜2027-03-31 |
+| 332 | 茨城 | 行方市 | 行方市営路線バス | gtfs-data.jp namegatacity/bus-namegata-ibaraki-jp | CC BY 4.0 | 2026-02-26〜2027-02-25 |
+| 333 | 茨城 | 土浦市 | つちまるバス | gtfs-data.jp tsuchiuracity/tsuchimarubus | CC BY 4.0 | 2026-03-04〜2027-03-31 |
+| 334 | 茨城 | 株式会社 アチピレーションテクノロジー | つくバス | gtfs-data.jp tsukubacity/TSUKUBUS | CC BY 4.0 | 2026-04-01〜2027-12-31 |
 
 - ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja ／ CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/
 - （※）木場潟線の `feed_publisher_name` は法人番号「3000020172031」（小松市）と書かれている。表では小松市とした。
@@ -525,8 +640,9 @@
 - 【82】（2026-12-20）島根（32）・滋賀（25）・山梨（19）・群馬（10）を加え、129〜157を足した。どれも市町村のコミュニティバスなど一部のデータだけ。山梨の北杜市民バスは2027-01-03で期限のため取り込んでいない（次の版が出たら取り込む）。群馬の永井バスの版名（feed_version）の「その筋屋 1.722」は作成ツールの名前と版で、利用条件の文ではない。滋賀のくるっとバス・くりちゃんバスの公開元は近江鉄道。
 - 【82】（2026-12-20）福島（07）・和歌山（30）・栃木（09）・兵庫（28）を加え、158〜199を足した。栃木の日光市営バスは feed_info に「禁止」を含む利用条件の文があるため取り込んでいない（判断待ち）。那須塩原市地域バスの版名の「その筋屋 1.705」は作成ツールの名前と版。兵庫は運賃データの無い市町のバスが多く（13件）取り込んでいない。
 - 【82】（2026-12-20）三重（24）・愛知（23）を加え、200〜265を足した。期限が近い4件（津のぐるっと・つーバス〈2027-01-05〉、伊勢市の沼木バス〈2027-01-10〉、知立市ミニバス〈2026-12-31〉、日進市くるりんばす〈2027-01-10〉）は取り込んでいない（次の版が出たら取り込む）。
+- 【82】（2026-12-21）高知（39）・埼玉（11）・宮城（04）・静岡（22）・茨城（08）を加え、266〜334を足した。茨城の大利根交通は feed_info に「禁止」を含む利用条件の文があるため、静岡の掛川市の2件はライセンスの書き方が「CC-BY」（版なし）のため取り込んでいない（どちらも判断待ち）。
 
-### 取得したが使っていないフィード（81件、出典画面の「対象外としたデータ」と同じ）
+### 取得したが使っていないフィード（106件、出典画面の「対象外としたデータ」と同じ）
 
 | 提供元・データセット名 | 理由 |
 |---|---|
@@ -611,6 +727,31 @@
 | 知立市 知立市「ミニバス」（コミュニティバス） | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
 | 日進市 くるりんばす（日進市巡回バス） | 運行期間がまもなく終わる（2027-01-10まで。次の版が出たら取り込む） | |
 | 南知多町 南知多町海っ子バス | 運賃データなし |
+| 四万十市 四万十市デマンド交通 | gtfs-data.jp上で廃止済み |
+| 株式会社高知駅前観光 高速バス | 運賃データなし |
+| 飯能市 飯能市乗合ワゴン　南高麗 | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 飯能市 飯能市乗合ワゴン　原市場 | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 和光市 和光市内循環バス（わこば） | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 飯能市 飯能市乗合ワゴン　精明・加治 | 運賃データなし |
+| 熊谷市 熊谷市ゆうゆうバス | 運賃データなし |
+| さいたま市 岩槻区並木・加倉地区乗合タクシーらくらく号 | 運賃データなし |
+| さいたま市 西区指扇地区乗合タクシーあじさい号 | 運賃データなし |
+| さいたま市 見沼区片柳西地区乗合タクシーカワセミ号 | 運賃データなし |
+| さいたま市 北区吉野町乗合タクシー宮原なかよし号 | 運賃データなし |
+| さいたま市 桜区大久保・中央区西与野地区乗合タクシーむさし号 | 運賃データなし |
+| さいたま市 岩槻区河合地区乗合タクシーおりづる号 | 運賃データなし |
+| さいたま市 見沼区大砂土東地区乗合タクシーみぬま号 | 運賃データなし |
+| さいたま市 岩槻区和土地区乗合タクシーレインボー号 | 運賃データなし |
+| 浜松バス株式会社 磐田市生活バス路線 | gtfs-data.jp上で廃止済み（2026-08-23） |
+| 静岡市 葵区中心市街地：医療・福祉施設路線 | gtfs-data.jp上で廃止済み（2026-09-30） |
+| 静岡市 葵区中心市街地：駿府浪漫バス | gtfs-data.jp上で廃止済み（2025-09-30） |
+| 静岡市 清水区小島地区：両河内線宍原系統 | gtfs-data.jp上で廃止済み（2026-03-31） |
+| 掛川市 桜木、居尻、倉真、東山、粟本線、市街地循環線南回り、市街地循環線北回り | ライセンスの書き方が「CC-BY」（版なし）で許可リスト外（判断待ち） |
+| 掛川市 掛川大須賀線 | ライセンスの書き方が「CC-BY」（版なし）で許可リスト外（判断待ち） |
+| 大利根交通自動車株式会社 大利根交通バス | feed_infoに利用条件の文がある（「禁止」を含む。取り込むかは判断待ち） |
+| 龍ケ崎市 龍ケ崎市コミュニティバス | 運賃データなし |
+| つくば市 つくばね号 | 運賃データなし |
+| 結城市 結城市巡回バス | 運賃データなし |
 
 ## GTFS以外のデータ
 

@@ -514,6 +514,138 @@
           "budgets": { "400": { "reachable": 70, "spots": 12 }, "1000": { "reachable": 70, "spots": 0 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "06": {
+      "pref_name": "山形県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。山形市（乗換あり）・鶴岡市（庄内交通）・米沢市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "山形駅前",
+          "note": "山形市。¥2,000の帯25か所のうち6か所が乗換で着く",
+          "budgets": { "400": { "reachable": 44, "spots": 31 }, "1000": { "reachable": 365, "spots": 7 }, "2000": { "reachable": 840, "spots": 25, "transfer": 6 } }
+        },
+        {
+          "display_name": "鶴岡駅",
+          "note": "鶴岡市（庄内交通）。¥2,000の帯4か所",
+          "budgets": { "400": { "reachable": 8, "spots": 13 }, "1000": { "reachable": 157, "spots": 6 }, "2000": { "reachable": 299, "spots": 4, "transfer": 0 } }
+        },
+        {
+          "display_name": "米沢駅前",
+          "note": "米沢市（市民バス）。¥2,000の帯3か所",
+          "budgets": { "400": { "reachable": 18, "spots": 24 }, "1000": { "reachable": 118, "spots": 2 }, "2000": { "reachable": 137, "spots": 3, "transfer": 0 } }
+        }
+      ]
+    },
+    "03": {
+      "pref_name": "岩手県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。花巻市・奥州市（水沢）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "花巻駅前",
+          "note": "花巻市。¥400・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 35, "spots": 0 }, "1000": { "reachable": 89, "spots": 6 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "新花巻駅前",
+          "note": "花巻市（新幹線の駅）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 6, "spots": 7 }, "1000": { "reachable": 72, "spots": 3 }, "2000": { "reachable": 101, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "水沢駅前",
+          "note": "奥州市。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 52, "spots": 14 }, "1000": { "reachable": 125, "spots": 1 }, "2000": { "reachable": 125, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "05": {
+      "pref_name": "秋田県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。羽後交通の本荘地区（由利本荘市）・田沢湖地区（仙北市）と秋田駅前を選んだ",
+      "departures": [
+        {
+          "display_name": "本荘駅前（羽後本荘駅）",
+          "note": "由利本荘市（羽後交通本荘地区）。¥2,000の帯47か所",
+          "budgets": { "400": { "reachable": 75, "spots": 5 }, "1000": { "reachable": 157, "spots": 0 }, "2000": { "reachable": 306, "spots": 47, "transfer": 0 } }
+        },
+        {
+          "display_name": "田沢湖駅前",
+          "note": "仙北市（羽後交通田沢湖地区）",
+          "budgets": { "400": { "reachable": 2, "spots": 1 }, "1000": { "reachable": 28, "spots": 3 }, "2000": { "reachable": 54, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "秋田駅前",
+          "note": "秋田市（羽後交通本荘地区の路線の終点）",
+          "budgets": { "400": { "reachable": 8, "spots": 40 }, "1000": { "reachable": 20, "spots": 0 }, "2000": { "reachable": 67, "spots": 5, "transfer": 0 } }
+        }
+      ]
+    },
+    "46": {
+      "pref_name": "鹿児島県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。鹿児島市のあいばす（喜入・広木）と曽於市の思いやりバスの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "喜入駅",
+          "note": "鹿児島市喜入（あいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 58, "spots": 3 }, "1000": { "reachable": 72, "spots": 0 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "広木駅",
+          "note": "鹿児島市（あいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 100, "spots": 6 }, "1000": { "reachable": 211, "spots": 0 }, "2000": { "reachable": 211, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "本町（曽於市）",
+          "note": "曽於市（思いやりバス）",
+          "budgets": { "400": { "reachable": 198, "spots": 6 }, "1000": { "reachable": 391, "spots": 0 }, "2000": { "reachable": 391, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "12": {
+      "pref_name": "千葉県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。君津市・市川市（京成バス千葉ウエスト）・四街道市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "君津駅南口",
+          "note": "君津市（コミュニティバス・経由路線バス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 46, "spots": 15 }, "1000": { "reachable": 149, "spots": 13 }, "2000": { "reachable": 219, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "市川駅",
+          "note": "市川市（京成バス千葉ウエスト塩浜営業所）。¥400で帯の場所83か所",
+          "budgets": { "400": { "reachable": 3, "spots": 83 }, "1000": { "reachable": 68, "spots": 26 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "四街道駅",
+          "note": "四街道市（ヨッピィ）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 36, "spots": 5 }, "1000": { "reachable": 36, "spots": 0 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "01": {
+      "pref_name": "北海道",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。岩内（しおかぜライン）・根室（根室交通）・中標津の停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "岩内ターミナル",
+          "note": "岩内町（しおかぜライン）。¥2,000の帯1か所",
+          "budgets": { "400": { "reachable": 9, "spots": 6 }, "1000": { "reachable": 28, "spots": 0 }, "2000": { "reachable": 51, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "駅前ターミナル",
+          "note": "根室市（根室交通）。¥400では行ける停留所が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 94, "spots": 0 }, "2000": { "reachable": 112, "spots": 2, "transfer": 0 } }
+        },
+        {
+          "display_name": "中標津バスターミナル",
+          "note": "中標津町（根室交通）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 3, "spots": 7 }, "1000": { "reachable": 4, "spots": 0 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
