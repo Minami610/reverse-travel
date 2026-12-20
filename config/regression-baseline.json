@@ -746,6 +746,28 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 13, "spots": 2 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "40": {
+      "pref_name": "福岡県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。福岡市西区（姪浜）・苅田町・朝倉市（甘木）の市町のバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "姪浜駅北口",
+          "note": "福岡市（市のバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 11, "spots": 26 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "苅田駅",
+          "note": "苅田町。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 103, "spots": 15 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "西鉄甘木駅",
+          "note": "朝倉市（甘木観光バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 8, "spots": 6 }, "1000": { "reachable": 29, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
