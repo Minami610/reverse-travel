@@ -250,6 +250,28 @@
           "budgets": { "400": { "reachable": 25, "spots": 2 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "10": {
+      "pref_name": "群馬県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。前橋市（永井バス、乗換あり）・太田市（市営バス）・安中市（あんバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "前橋駅",
+          "note": "前橋市（永井バス）。¥2,000の帯2か所はどちらも乗換で着く",
+          "budgets": { "400": { "reachable": 117, "spots": 55 }, "1000": { "reachable": 162, "spots": 21 }, "2000": { "reachable": 194, "spots": 2, "transfer": 2 } }
+        },
+        {
+          "display_name": "太田駅北口",
+          "note": "太田市（市営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 101, "spots": 65 }, "1000": { "reachable": 130, "spots": 0 }, "2000": { "reachable": 130, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "安中駅",
+          "note": "安中市（あんバス）。¥400では行ける駅が0、どの金額でも帯の場所は0（基準も0）。行ける停留所の数が変わらないことを見る",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 88, "spots": 0 }, "2000": { "reachable": 88, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
