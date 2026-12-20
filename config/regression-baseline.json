@@ -536,6 +536,28 @@
           "budgets": { "400": { "reachable": 18, "spots": 24 }, "1000": { "reachable": 118, "spots": 2 }, "2000": { "reachable": 137, "spots": 3, "transfer": 0 } }
         }
       ]
+    },
+    "03": {
+      "pref_name": "岩手県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。花巻市・奥州市（水沢）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "花巻駅前",
+          "note": "花巻市。¥400・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 35, "spots": 0 }, "1000": { "reachable": 89, "spots": 6 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "新花巻駅前",
+          "note": "花巻市（新幹線の駅）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 6, "spots": 7 }, "1000": { "reachable": 72, "spots": 3 }, "2000": { "reachable": 101, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "水沢駅前",
+          "note": "奥州市。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 52, "spots": 14 }, "1000": { "reachable": 125, "spots": 1 }, "2000": { "reachable": 125, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
