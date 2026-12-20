@@ -470,6 +470,28 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 10, "spots": 6, "transfer": 0 } }
         }
       ]
+    },
+    "22": {
+      "pref_name": "静岡県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。島田市・藤枝市・静岡市清水区（由比）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "島田駅",
+          "note": "島田市（コミュニティバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 122, "spots": 20 }, "1000": { "reachable": 199, "spots": 1 }, "2000": { "reachable": 218, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "藤枝駅南口",
+          "note": "藤枝市（自主運行バス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 44, "spots": 15 }, "1000": { "reachable": 46, "spots": 3 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "由比駅",
+          "note": "静岡市清水区由比（ゆいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 37, "spots": 10 }, "1000": { "reachable": 61, "spots": 0 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
