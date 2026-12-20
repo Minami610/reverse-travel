@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 const R = fileURLToPath(new URL('../../', import.meta.url)).replace(/\\/g, '/'); // リポジトリの根（このファイルは scripts/expansion/）
 const require = createRequire(R + 'package.json');
 const { chromium } = require('playwright');
-const URL = 'https://minami610.github.io/reverse-travel/?t=' + Date.now();
+const PAGE_URL = 'https://minami610.github.io/reverse-travel/?t=' + Date.now();
 // 使い方: node scripts/expansion/pubcheck.mjs <駅名:予算,駅名:予算,...> <撮影の保存先（data/screenshots/の下の名前）>
 const CASES = process.argv[2].split(',').map((x) => { const [st, b] = x.split(':'); return [st, Number(b)]; });
 const OUT = R + 'data/screenshots/' + process.argv[3] + '/';
@@ -17,7 +17,7 @@ for (const [vl, opt] of Object.entries(VPS)) {
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 160)); });
   page.on('pageerror', (e) => errs.push('pageerror ' + e.message));
   page.on('response', (r) => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url().slice(0, 110)); });
-  await page.goto(URL, { waitUntil: 'networkidle', timeout: 120000 });
+  await page.goto(PAGE_URL, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('departure-input')?.placeholder === '駅名を入力...', null, { timeout: 120000 });
   for (const [st, bud] of CASES) {
     if (!(await page.isVisible('#departure-input'))) { await page.click('#search-summary-toggle').catch(() => {}); await page.waitForTimeout(500); }
