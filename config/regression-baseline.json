@@ -724,6 +724,28 @@
           "budgets": { "400": { "reachable": 23, "spots": 4 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "02": {
+      "pref_name": "青森県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。青森市（乗換あり）・三沢市（乗換あり）・弘前市（弘南鉄道）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "青森駅前",
+          "note": "青森市。¥2,000の帯4か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 4, "spots": 20 }, "1000": { "reachable": 20, "spots": 1 }, "2000": { "reachable": 70, "spots": 4, "transfer": 4 } }
+        },
+        {
+          "display_name": "三沢駅",
+          "note": "三沢市。¥2,000の帯2か所のうち1か所が乗換で着く",
+          "budgets": { "400": { "reachable": 41, "spots": 3 }, "1000": { "reachable": 111, "spots": 1 }, "2000": { "reachable": 189, "spots": 2, "transfer": 1 } }
+        },
+        {
+          "display_name": "中央弘前",
+          "note": "弘前市（弘南鉄道大鰐線）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 13, "spots": 2 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
