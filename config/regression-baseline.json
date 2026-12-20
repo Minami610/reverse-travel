@@ -404,6 +404,28 @@
           "budgets": { "400": { "reachable": 40, "spots": 19 }, "1000": { "reachable": 47, "spots": 3 }, "2000": { "reachable": 98, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "39": {
+      "pref_name": "高知県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。高知市（とさでん交通、乗換あり）・四万十市（中村）・安芸市（乗換あり）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "高知駅前",
+          "note": "高知市。¥400では行ける駅が0、¥2,000の帯2か所はどちらも乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 307, "spots": 24 }, "2000": { "reachable": 834, "spots": 2, "transfer": 2 } }
+        },
+        {
+          "display_name": "中村駅",
+          "note": "四万十市（幡多）。¥400では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 61, "spots": 0 }, "1000": { "reachable": 177, "spots": 2 }, "2000": { "reachable": 317, "spots": 3, "transfer": 0 } }
+        },
+        {
+          "display_name": "安芸駅",
+          "note": "安芸市（東部）。¥2,000の帯29か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 68, "spots": 11 }, "1000": { "reachable": 113, "spots": 3 }, "2000": { "reachable": 463, "spots": 29, "transfer": 29 } }
+        }
+      ]
     }
   }
 }
