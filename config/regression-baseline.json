@@ -360,6 +360,50 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 15, "spots": 7 }, "2000": { "reachable": 115, "spots": 35, "transfer": 35 } }
         }
       ]
+    },
+    "24": {
+      "pref_name": "三重県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。伊勢市（三重交通）・津市（乗換あり）・名張市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "伊勢市駅前",
+          "note": "伊勢市（三重交通）。¥400で帯の場所76か所",
+          "budgets": { "400": { "reachable": 65, "spots": 76 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 384, "spots": 7, "transfer": 0 } }
+        },
+        {
+          "display_name": "津駅西口",
+          "note": "津市。¥400では行ける駅が0、¥2,000の帯4か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 133, "spots": 6 }, "2000": { "reachable": 267, "spots": 4, "transfer": 4 } }
+        },
+        {
+          "display_name": "名張駅前",
+          "note": "名張市（伊賀）。¥400では行ける駅が0",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 18, "transfer": 0 } }
+        }
+      ]
+    },
+    "23": {
+      "pref_name": "愛知県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。名古屋駅前（乗換だけで着く）・豊田市・半田市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "名古屋駅前",
+          "note": "名古屋市（市営バスは入っていない）。¥2,000の帯9か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 9, "transfer": 9 } }
+        },
+        {
+          "display_name": "豊田市",
+          "note": "豊田市（おいでんバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 73, "spots": 6 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "半田駅前",
+          "note": "半田市（知多半島）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 27, "spots": 15 }, "1000": { "reachable": 35, "spots": 5 }, "2000": { "reachable": 45, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
