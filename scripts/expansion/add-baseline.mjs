@@ -2,7 +2,7 @@
 // 値は verify-regression.js と同じ計算で data/derived/pref/{コード}/ から出す（baseline.mjs と同じ）。
 // 書き方はファイルの今の形（駅ごとに budgets を1行）に合わせ、県の節を prefectures の最後に足す。
 // 使い方: node scripts/expansion/add-baseline.mjs <追加するもの.json>
-//   { "code": "32", "pref_name": "島根県", "generated_at": "2026-12-21", "note": "選んだ理由",
+//   { "code": "32", "pref_name": "島根県", "generated_at": "2026-12-20", "note": "選んだ理由",
 //     "departures": [{ "display_name": "駅名", "note": "…" }, …] }
 import fs from 'fs';
 import path from 'path';
