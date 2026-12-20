@@ -272,6 +272,28 @@
           "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 88, "spots": 0 }, "2000": { "reachable": 88, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "07": {
+      "pref_name": "福島県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。いわき市（新常磐交通、乗換あり）・双葉郡（富岡）・本宮市（コミュニティバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "いわき駅前",
+          "note": "いわき市（新常磐交通）。¥2,000の帯1か所は乗換で着く",
+          "budgets": { "400": { "reachable": 59, "spots": 20 }, "1000": { "reachable": 298, "spots": 8 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
+        },
+        {
+          "display_name": "富岡駅前",
+          "note": "富岡町（双葉郡、新常磐交通）。¥2,000の帯16か所",
+          "budgets": { "400": { "reachable": 14, "spots": 2 }, "1000": { "reachable": 23, "spots": 2 }, "2000": { "reachable": 49, "spots": 16, "transfer": 0 } }
+        },
+        {
+          "display_name": "本宮駅前",
+          "note": "本宮市（コミュニティバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 19, "spots": 7 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
