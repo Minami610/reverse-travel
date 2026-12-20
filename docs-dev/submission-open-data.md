@@ -1,6 +1,6 @@
 # 提出物⑨ 使用したオープンデータ
 
-> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島〉を統合したもの。【81】で長野・岐阜を加えたあと 2026-12-16 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
+> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）・2026-12-21（【82】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島・島根・滋賀・山梨・群馬〉を統合したもの。【82】で島根・滋賀・山梨・群馬を加えたあと 2026-12-21 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
 > `data/derived/data-sources.json` は 2026-09-30 の香川だけの古いファイルのため使わなかった。
 > フィードの版が変わったら `docs/data/national/data-sources.json` から作り直す。
 
@@ -110,6 +110,26 @@
    - 東濃鉄道株式会社「東濃鉄道（東鉄バス）恵那営業所管内」「東濃鉄道（東鉄バス）多治見営業所管内」「東濃鉄道（東鉄バス）可児営業所管内」のGTFSデータ
    - 土岐市「土岐市民バス」のGTFSデータ
    - 八百津町「八百津町コミュニティバス」「YAOバス」のGTFSデータ
+   - 益田市「益田市乗合タクシー」のGTFSデータ
+   - 松江市「鹿島コミュニティバス」「古江コミュニティバス」「御津コミュニティバス」「玉湯コミュニティバス」「八雲コミュニティバス」「東出雲コミュニティバス」「本庄・持田コミュニティバス」「島根コミュニティバス」「美保関コミュニティバス」のGTFSデータ
+   - 東近江市「東近江市ちょこっとバス」のGTFSデータ
+   - 甲賀市建設部公共交通推進課「甲賀市コミュニティバス」のGTFSデータ
+   - 草津市「草津市コミュニティバス　まめバス」のGTFSデータ
+   - 近江鉄道「草津市、守山市、栗東市　くるっとバス」「栗東市　くりちゃんバス」のGTFSデータ
+   - 長浜市「長浜市コミュニティバス　西浅井おでかけワゴン　」のGTFSデータ
+   - 近江八幡市「近江八幡市　あかこんバス　」のGTFSデータ
+   - 日野町「日野町営バス」のGTFSデータ
+   - 湖南市「湖南市コミバスめぐるくん」のGTFSデータ
+   - 高島市「高島市コミュニティバス」のGTFSデータ
+   - 野洲市「野洲市コミバスおのりやす」のGTFSデータ
+   - 市川三郷町「市川三郷町コミュニティバス」のGTFSデータ
+   - 甲斐市「甲斐市民バス」のGTFSデータ
+   - 小菅村「小菅村営バス」のGTFSデータ
+   - 南部町「南部町営バス」のGTFSデータ
+   - 安中市「安中市路線バス（あんバス）」のGTFSデータ
+   - 太田市「太田市営バス」のGTFSデータ
+   - 永井運輸株式会社「永井バス」のGTFSデータ
+   - 大泉町「広域公共バス「あおぞら」」のGTFSデータ
  * 高松琴平電気鉄道株式会社（事業者のサイトから直接取得）: https://www.kotoden.co.jp/publichtm/gtfs/index.html
    - 「ことでん電車」「ことでんバス」のGTFSデータ
  * Wikidata: https://www.wikidata.org/
@@ -125,7 +145,7 @@
    - 行政区域データ（N03）〈ビルドのときだけ。同じ名前の駅・停留所を市区町村名で区別するため〉
 ```
 
-## GTFSのフィード（128件）
+## GTFSのフィード（157件）
 
 取得元は、gtfs-data.jp のものは API v2 の `https://api.gtfs-data.jp/v2/organizations/{組織}/feeds/{フィード}/files/feed.zip`（`?uid=` の版指定は省いた）。期間は `feed_info.txt` の `feed_start_date`〜`feed_end_date`。
 
@@ -259,6 +279,35 @@
 | 126 | 岐阜 | 土岐市 | 土岐市民バス | gtfs-data.jp tokicity/communitybus | CC BY 4.0 | 2026-12-14〜2027-12-31 |
 | 127 | 岐阜 | 八百津町 | 八百津町コミュニティバス | gtfs-data.jp yaotsutown/communitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
 | 128 | 岐阜 | 八百津町 | YAOバス | gtfs-data.jp yaotsutown/yaobus | CC BY 4.0 | 2026-07-22〜2027-07-21 |
+| 129 | 島根 | 益田市 | 益田市乗合タクシー | gtfs-data.jp masudacity/noriai | CC BY 4.0 | 2026-01-01〜2027-03-31 |
+| 130 | 島根 | 松江市 | 鹿島コミュニティバス | gtfs-data.jp matsuecity/Kashima-Community-Bus | CC0 1.0 | 2026-04-01〜2027-04-30 |
+| 131 | 島根 | 松江市 | 古江コミュニティバス | gtfs-data.jp matsuecity/Furue-Community-Bus | CC0 1.0 | 2026-04-01〜2027-04-30 |
+| 132 | 島根 | 松江市 | 御津コミュニティバス | gtfs-data.jp matsuecity/Mitsu-Community-Bus | CC0 1.0 | 2026-04-24〜2027-04-30 |
+| 133 | 島根 | 松江市 | 玉湯コミュニティバス | gtfs-data.jp matsuecity/Tamayu-Community-Bus | CC0 1.0 | 2026-03-27〜2027-04-30 |
+| 134 | 島根 | 松江市 | 八雲コミュニティバス | gtfs-data.jp matsuecity/Yakumo-Community-Bus | CC0 1.0 | 2026-04-01〜2027-04-30 |
+| 135 | 島根 | 松江市 | 東出雲コミュニティバス | gtfs-data.jp matsuecity/Higashiizumo-Community-Bus | CC0 1.0 | 2026-04-23〜2027-04-30 |
+| 136 | 島根 | 松江市 | 本庄・持田コミュニティバス | gtfs-data.jp matsuecity/Honjo-Mochida-Community-Bus | CC0 1.0 | 2026-03-27〜2027-04-30 |
+| 137 | 島根 | 松江市 | 島根コミュニティバス | gtfs-data.jp matsuecity/Shimane-Community-Bus | CC0 1.0 | 2026-12-15〜2027-04-30 |
+| 138 | 島根 | 松江市 | 美保関コミュニティバス | gtfs-data.jp matsuecity/Mihonoseki-Community-Bus | CC0 1.0 | 2026-12-15〜2027-04-30 |
+| 139 | 滋賀 | 東近江市 | 東近江市ちょこっとバス | gtfs-data.jp higashiomicity/higasiohmisicommunitybus | CC BY 4.0 | 2026-12-08〜2027-09-30 |
+| 140 | 滋賀 | 甲賀市建設部公共交通推進課 | 甲賀市コミュニティバス | gtfs-data.jp kokacity/sinaicommunitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 141 | 滋賀 | 草津市 | 草津市コミュニティバス　まめバス | gtfs-data.jp kusatsucity/kusatsusimamebus | CC BY 4.0 | 2026-03-01〜2027-03-31 |
+| 142 | 滋賀 | 近江鉄道 | 草津市、守山市、栗東市　くるっとバス | gtfs-data.jp moriyamacity/kuruttobus | CC BY 4.0 | 2026-06-04〜2027-03-31 |
+| 143 | 滋賀 | 長浜市 | 長浜市コミュニティバス　西浅井おでかけワゴン　 | gtfs-data.jp nagahamacity/nishiazaiodekakewagon | CC BY 4.0 | 2026-05-21〜2027-03-31 |
+| 144 | 滋賀 | 近江八幡市 | 近江八幡市　あかこんバス　 | gtfs-data.jp omihachimancity/akakonbus | CC BY 4.0 | 2025-08-28〜2027-05-31 |
+| 145 | 滋賀 | 近江鉄道 | 栗東市　くりちゃんバス | gtfs-data.jp rittocity/rittoukurichanbus | CC BY 4.0 | 2026-06-04〜2027-03-31 |
+| 146 | 滋賀 | 日野町 | 日野町営バス | gtfs-data.jp shiga-hinotown/choueibus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 147 | 滋賀 | 湖南市 | 湖南市コミバスめぐるくん | gtfs-data.jp shiga-konancity/konansimegurukun | CC BY 4.0 | 2026-11-01〜2027-03-31 |
+| 148 | 滋賀 | 高島市 | 高島市コミュニティバス | gtfs-data.jp takashimacity/takasimasicommunitybus | CC BY 4.0 | 2026-03-30〜2027-03-31 |
+| 149 | 滋賀 | 野洲市 | 野洲市コミバスおのりやす | gtfs-data.jp yasucity/onoriyasu | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 150 | 山梨 | 市川三郷町 | 市川三郷町コミュニティバス | gtfs-data.jp ichikawamisatotown/ichikawamisatobus | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 151 | 山梨 | 甲斐市 | 甲斐市民バス | gtfs-data.jp kaicity/kaicitybus | CC0 1.0 | 2025-04-01〜2027-03-31 |
+| 152 | 山梨 | 小菅村 | 小菅村営バス | gtfs-data.jp kosugevillage/kosugesoneibus | CC0 1.0 | 2026-04-01〜2027-03-31 |
+| 153 | 山梨 | 南部町 | 南部町営バス | gtfs-data.jp yamanashi-nanbutown/nanbucyoueibasu | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 154 | 群馬 | 安中市 | 安中市路線バス（あんバス） | gtfs-data.jp annakacity/annakashi-rosenbus | CC BY 4.0 | 2026-05-15〜2027-03-31 |
+| 155 | 群馬 | 太田市 | 太田市営バス | gtfs-data.jp gunma-otacity/ootacitybus | CC BY 4.0 | 2026-06-05〜2027-06-04 |
+| 156 | 群馬 | 永井運輸株式会社 | 永井バス | gtfs-data.jp nagai-unyu/Nagaibus | CC BY 4.0 | 2026-10-01〜2027-09-30 |
+| 157 | 群馬 | 大泉町 | 広域公共バス「あおぞら」 | gtfs-data.jp oizumitown/kouikikoukyoubasuaozora | CC BY 4.0 | 2026-05-07〜2027-03-31 |
 
 - ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja ／ CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/
 - （※）木場潟線の `feed_publisher_name` は法人番号「3000020172031」（小松市）と書かれている。表では小松市とした。
@@ -267,8 +316,9 @@
 - 【81】（2026-12-15）新潟（15）・岡山（33）を出発地に加え、29〜39を足した。瀬戸内市の長船だがし線は 2027-01-31 で期限。上越市市営バスは CC BY 2.1 JP。北振バスの2フィードの版名（feed_version）にある「その筋屋 1.664」は作成ツールの名前と版で、利用条件の文ではない。
 - 【81】（2026-12-16）徳島（36）を加え、40〜53を足した。徳島バス南部は2026-12-31で期限のため取り込んでいない（次の版が出たら取り込む）。
 - 【81】（2026-12-16）長野（20）・岐阜（21）を加え、54〜128を足した。長野の千曲バス・東信観光バス・上田バスは feed_info に利用条件の文（「禁止」を含む）があるため取り込んでいない（判断待ち）。喬木村のフィード（78）は 2027-01-29 で期限。岐阜の土岐市民バスは今の版（2026-12-14〜2027-12-31）を取り込んだ。
+- 【82】（2026-12-21）島根（32）・滋賀（25）・山梨（19）・群馬（10）を加え、129〜157を足した。どれも市町村のコミュニティバスなど一部のデータだけ。山梨の北杜市民バスは2027-01-03で期限のため取り込んでいない（次の版が出たら取り込む）。群馬の永井バスの版名（feed_version）の「その筋屋 1.722」は作成ツールの名前と版で、利用条件の文ではない。滋賀のくるっとバス・くりちゃんバスの公開元は近江鉄道。
 
-### 取得したが使っていないフィード（45件、出典画面の「対象外としたデータ」と同じ）
+### 取得したが使っていないフィード（52件、出典画面の「対象外としたデータ」と同じ）
 
 | 提供元・データセット名 | 理由 |
 |---|---|
@@ -317,6 +367,13 @@
 | 上田バス株式会社 路線バス | feed_infoに利用条件の文がある（「禁止」を含む。取り込むかは判断待ち） |
 | 長電バス株式会社 長電バス急行 | 運賃データなし |
 | 塩尻市 塩尻市地域振興バス「すてっぷくん」 | 運賃データなし |
+| NPO法人清里観光振興会 清里ピクニックバス | gtfs-data.jpに今の版（rid="current"）が無い |
+| 身延町 飯富本栖湖線 | gtfs-data.jpに今の版（rid="current"）が無い |
+| 身延町 古関循環線 | gtfs-data.jpに今の版（rid="current"）が無い |
+| 身延町 古関甲斐岩間線 | gtfs-data.jpに今の版（rid="current"）が無い |
+| 韮崎市 韮崎市民バス | gtfs-data.jpに今の版（rid="current"）が無い |
+| 北杜市 北杜市民バス | 運行期間がまもなく終わる（2027-01-03まで。次の版が出たら取り込む） | |
+| 永井運輸株式会社 （2024年10月1日廃止）玉村町乗合タクシー「たまりん」 | gtfs-data.jp上で廃止済み（2024-09-30） |
 
 ## GTFS以外のデータ
 
