@@ -558,6 +558,28 @@
           "budgets": { "400": { "reachable": 52, "spots": 14 }, "1000": { "reachable": 125, "spots": 1 }, "2000": { "reachable": 125, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "05": {
+      "pref_name": "秋田県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。羽後交通の本荘地区（由利本荘市）・田沢湖地区（仙北市）と秋田駅前を選んだ",
+      "departures": [
+        {
+          "display_name": "本荘駅前（羽後本荘駅）",
+          "note": "由利本荘市（羽後交通本荘地区）。¥2,000の帯47か所",
+          "budgets": { "400": { "reachable": 75, "spots": 5 }, "1000": { "reachable": 157, "spots": 0 }, "2000": { "reachable": 306, "spots": 47, "transfer": 0 } }
+        },
+        {
+          "display_name": "田沢湖駅前",
+          "note": "仙北市（羽後交通田沢湖地区）",
+          "budgets": { "400": { "reachable": 2, "spots": 1 }, "1000": { "reachable": 28, "spots": 3 }, "2000": { "reachable": 54, "spots": 1, "transfer": 0 } }
+        },
+        {
+          "display_name": "秋田駅前",
+          "note": "秋田市（羽後交通本荘地区の路線の終点）",
+          "budgets": { "400": { "reachable": 8, "spots": 40 }, "1000": { "reachable": 20, "spots": 0 }, "2000": { "reachable": 67, "spots": 5, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
