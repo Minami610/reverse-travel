@@ -646,6 +646,28 @@
           "budgets": { "400": { "reachable": 3, "spots": 7 }, "1000": { "reachable": 4, "spots": 0 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "14": {
+      "pref_name": "神奈川県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。茅ヶ崎市（えぼし号）・寒川町（もくせい号）・横浜市金沢区（レイディアントシティ横濱）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "茅ヶ崎駅南口",
+          "note": "茅ヶ崎市（えぼし号）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 48, "spots": 40 }, "1000": { "reachable": 150, "spots": 0 }, "2000": { "reachable": 150, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "寒川駅",
+          "note": "寒川町（もくせい号）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 35, "spots": 40 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "金沢文庫駅西口",
+          "note": "横浜市金沢区（大新東のレイディアントシティ横濱）。¥400で帯の場所46か所",
+          "budgets": { "400": { "reachable": 6, "spots": 46 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
