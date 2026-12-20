@@ -514,6 +514,28 @@
           "budgets": { "400": { "reachable": 70, "spots": 12 }, "1000": { "reachable": 70, "spots": 0 }, "2000": { "reachable": 70, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "06": {
+      "pref_name": "山形県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。山形市（乗換あり）・鶴岡市（庄内交通）・米沢市の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "山形駅前",
+          "note": "山形市。¥2,000の帯25か所のうち6か所が乗換で着く",
+          "budgets": { "400": { "reachable": 44, "spots": 31 }, "1000": { "reachable": 365, "spots": 7 }, "2000": { "reachable": 840, "spots": 25, "transfer": 6 } }
+        },
+        {
+          "display_name": "鶴岡駅",
+          "note": "鶴岡市（庄内交通）。¥2,000の帯4か所",
+          "budgets": { "400": { "reachable": 8, "spots": 13 }, "1000": { "reachable": 157, "spots": 6 }, "2000": { "reachable": 299, "spots": 4, "transfer": 0 } }
+        },
+        {
+          "display_name": "米沢駅前",
+          "note": "米沢市（市民バス）。¥2,000の帯3か所",
+          "budgets": { "400": { "reachable": 18, "spots": 24 }, "1000": { "reachable": 118, "spots": 2 }, "2000": { "reachable": 137, "spots": 3, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
