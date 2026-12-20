@@ -1,7 +1,8 @@
 // 県のどこかの駅から往復¥2,000以内で行けるスポットのQIDを書き出す（見直しの対象を絞るため）
 import { fileURLToPath, pathToFileURL } from 'url';
 import fs from 'fs';import path from 'path';
-const R = fileURLToPath(new URL('../../', import.meta.url)).replace(/\\/g, '/'); // リポジトリの根（このファイルは scripts/expansion/）const u=(p)=>pathToFileURL(path.join(R,p)).href;
+const R = fileURLToPath(new URL('../../', import.meta.url)).replace(/\\/g, '/'); // リポジトリの根（このファイルは scripts/expansion/）
+const u=(p)=>pathToFileURL(path.join(R,p)).href;
 global.window={EMBEDDED_SPOT_RANKING_CONFIG:JSON.parse(fs.readFileSync(R+'config/spot-ranking-config.json','utf-8'))};
 const {FareCalculator}=await import(u('assets/js/fare-calculator.js'));const {SpotFinder}=await import(u('assets/js/spot-finder.js'));const {mergeIndexedSpotRegions}=await import(u('assets/js/gtfs-loader.js'));
 const code=process.argv[2];const rj=(f)=>JSON.parse(fs.readFileSync(R+`data/derived/pref/${code}/${f}`,'utf-8'));

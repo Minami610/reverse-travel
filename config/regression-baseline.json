@@ -294,6 +294,28 @@
           "budgets": { "400": { "reachable": 19, "spots": 7 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "30": {
+      "pref_name": "和歌山県",
+      "generated_at": "2026-12-21",
+      "generated_at_note": "【82】出発地に加えるときに足した。田辺（龍神自動車・明光バス、乗換あり）・新宮（熊野御坊南海バス）・橋本（南海りんかんバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "紀伊田辺駅",
+          "note": "田辺市。¥2,000の帯3か所のうち2か所が乗換で着く",
+          "budgets": { "400": { "reachable": 53, "spots": 24 }, "1000": { "reachable": 153, "spots": 4 }, "2000": { "reachable": 243, "spots": 3, "transfer": 2 } }
+        },
+        {
+          "display_name": "新宮駅",
+          "note": "新宮市（熊野エリア）。¥2,000の帯1か所は乗換で着く",
+          "budgets": { "400": { "reachable": 59, "spots": 16 }, "1000": { "reachable": 99, "spots": 7 }, "2000": { "reachable": 124, "spots": 1, "transfer": 1 } }
+        },
+        {
+          "display_name": "橋本駅前",
+          "note": "橋本市（南海りんかんバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 7, "spots": 8 }, "1000": { "reachable": 22, "spots": 1 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
