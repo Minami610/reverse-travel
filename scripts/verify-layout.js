@@ -5433,20 +5433,34 @@ async function checkRefitOnlyWhenNeededAndWave(browser, baseUrl, savedPaths) {
       await setBudgetSlider(page, 500);
       await waitForCircleSettled(page, dim);
       if (dim === '3d') await waitForTerrainTilesLoaded(page);
-      const rapid = await page.evaluate((dim) => new Promise((resolve) => {
-        const view = dim === '3d' ? window.__terrainViewForDebug : window.__mapViewForDebug;
-        let waves = 0; let had = false; let maxPaths = 0; let lastWave = null;
-        document.getElementById('budget-increment').click();
-        setTimeout(() => document.getElementById('budget-increment').click(), 120);
-        const t0 = performance.now();
-        const tick = () => {
-          const w = view._circleWave;
-          if (w) { if (!had) waves++; had = true; lastWave = { fromKm: w.fromKm, toKm: w.toKm }; } else had = false;
-          if (dim !== '3d') maxPaths = Math.max(maxPaths, document.querySelectorAll('#spots-map .leaflet-overlay-pane path[stroke-width="3"]').length);
-          if (performance.now() - t0 < 2500) requestAnimationFrame(tick); else resolve({ waves, maxPaths, lastWave, target: view._reachCircleTargetKm });
-        };
-        requestAnimationFrame(tick);
-      }), dim);
+      // 【82】2回目の＋は120ms後に押すが、機械が混んでいるとタイマーが遅れ、1回目の地図合わせが終わって波が出たあとに
+      // 押されることがある（そのときは「続けて押す」の前提が成り立たず、波が2本数えられる）。2回目を押したときに
+      // もう波が出ていたら、その回は数えずに最大3回まで流し直す（合否の決まりは同じ）。島根・滋賀・山梨・群馬の公開の
+      // 通しで、裏で3県のビルドを動かしている間に、単独でも4回中2回この形で落ちた。
+      let rapid = null;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        if (attempt > 1) {
+          await setBudgetSlider(page, 500);
+          await waitForCircleSettled(page, dim);
+          if (dim === '3d') await waitForTerrainTilesLoaded(page);
+        }
+        rapid = await page.evaluate((dim) => new Promise((resolve) => {
+          const view = dim === '3d' ? window.__terrainViewForDebug : window.__mapViewForDebug;
+          let waves = 0; let had = false; let maxPaths = 0; let lastWave = null; let waveBeforeSecondClick = false;
+          document.getElementById('budget-increment').click();
+          setTimeout(() => { waveBeforeSecondClick = waves > 0; document.getElementById('budget-increment').click(); }, 120);
+          const t0 = performance.now();
+          const tick = () => {
+            const w = view._circleWave;
+            if (w) { if (!had) waves++; had = true; lastWave = { fromKm: w.fromKm, toKm: w.toKm }; } else had = false;
+            if (dim !== '3d') maxPaths = Math.max(maxPaths, document.querySelectorAll('#spots-map .leaflet-overlay-pane path[stroke-width="3"]').length);
+            if (performance.now() - t0 < 2500) requestAnimationFrame(tick); else resolve({ waves, maxPaths, lastWave, target: view._reachCircleTargetKm, waveBeforeSecondClick });
+          };
+          requestAnimationFrame(tick);
+        }), dim);
+        rapid.attempt = attempt;
+        if (!rapid.waveBeforeSecondClick) break;
+      }
       record(
         `${label} ＋を続けて押すと、波は最後の地図合わせのあとに出発駅から新しい縁へ1本だけ出る（同時に出ている波は1本だけ、64本目）`,
         rapid.waves === 1 && !!rapid.lastWave && rapid.lastWave.fromKm === 0 && Math.abs(rapid.lastWave.toKm - rapid.target) < 0.01 && (dim === '3d' || rapid.maxPaths <= 1),

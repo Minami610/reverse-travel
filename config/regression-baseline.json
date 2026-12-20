@@ -184,6 +184,160 @@
           "budgets": { "400": { "reachable": 9, "spots": 24 }, "1000": { "reachable": 90, "spots": 15 }, "2000": { "reachable": 171, "spots": 3, "transfer": 3 } }
         }
       ]
+    },
+    "32": {
+      "pref_name": "島根県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。松江市の東端（美保関）・中ほど（玉造温泉）のコミュニティバスと、益田市の乗合タクシーの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "美保関（万原）ターミナル",
+          "note": "松江市美保関（島根半島の東端）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 55, "spots": 15 }, "1000": { "reachable": 64, "spots": 0 }, "2000": { "reachable": 64, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "玉造温泉駅",
+          "note": "松江市玉湯町（玉造温泉）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 3, "spots": 6 }, "1000": { "reachable": 45, "spots": 0 }, "2000": { "reachable": 45, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "西益田小学校入口",
+          "note": "益田市（乗合タクシー）。どの金額でも帯の場所は0（基準も0）。行ける停留所の数が変わらないことを見る",
+          "budgets": { "400": { "reachable": 23, "spots": 0 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "25": {
+      "pref_name": "滋賀県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。草津市（湖南）・東近江市（湖東）・高島市（湖西）のコミュニティバスの駅を選んだ",
+      "departures": [
+        {
+          "display_name": "草津駅西口",
+          "note": "草津市（まめバス・くるっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 130, "spots": 34 }, "1000": { "reachable": 143, "spots": 0 }, "2000": { "reachable": 143, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "八日市駅",
+          "note": "東近江市（ちょこっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 151, "spots": 21 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "近江今津駅",
+          "note": "高島市（コミュニティバス）。¥400では行ける駅が0、¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 59, "spots": 10 }, "2000": { "reachable": 72, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "19": {
+      "pref_name": "山梨県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。甲斐市（甲府盆地）・南部町（峡南）・小菅村（東部）の町村のバスの停留所を選んだ",
+      "departures": [
+        {
+          "display_name": "JR竜王駅南口",
+          "note": "甲斐市（甲斐市民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 90, "spots": 50 }, "1000": { "reachable": 109, "spots": 0 }, "2000": { "reachable": 109, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "十島駅",
+          "note": "南部町（町営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 116, "spots": 5 }, "1000": { "reachable": 116, "spots": 0 }, "2000": { "reachable": 116, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "小菅の湯",
+          "note": "小菅村（村営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 25, "spots": 2 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "10": {
+      "pref_name": "群馬県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。前橋市（永井バス、乗換あり）・太田市（市営バス）・安中市（あんバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "前橋駅",
+          "note": "前橋市（永井バス）。¥2,000の帯2か所はどちらも乗換で着く",
+          "budgets": { "400": { "reachable": 117, "spots": 55 }, "1000": { "reachable": 162, "spots": 21 }, "2000": { "reachable": 194, "spots": 2, "transfer": 2 } }
+        },
+        {
+          "display_name": "太田駅北口",
+          "note": "太田市（市営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 101, "spots": 65 }, "1000": { "reachable": 130, "spots": 0 }, "2000": { "reachable": 130, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "安中駅",
+          "note": "安中市（あんバス）。¥400では行ける駅が0、どの金額でも帯の場所は0（基準も0）。行ける停留所の数が変わらないことを見る",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 88, "spots": 0 }, "2000": { "reachable": 88, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "07": {
+      "pref_name": "福島県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。いわき市（新常磐交通、乗換あり）・双葉郡（富岡）・本宮市（コミュニティバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "いわき駅前",
+          "note": "いわき市（新常磐交通）。¥2,000の帯1か所は乗換で着く",
+          "budgets": { "400": { "reachable": 59, "spots": 20 }, "1000": { "reachable": 298, "spots": 8 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
+        },
+        {
+          "display_name": "富岡駅前",
+          "note": "富岡町（双葉郡、新常磐交通）。¥2,000の帯16か所",
+          "budgets": { "400": { "reachable": 14, "spots": 2 }, "1000": { "reachable": 23, "spots": 2 }, "2000": { "reachable": 49, "spots": 16, "transfer": 0 } }
+        },
+        {
+          "display_name": "本宮駅前",
+          "note": "本宮市（コミュニティバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 19, "spots": 7 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "30": {
+      "pref_name": "和歌山県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。田辺（龍神自動車・明光バス、乗換あり）・新宮（熊野御坊南海バス）・橋本（南海りんかんバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "紀伊田辺駅",
+          "note": "田辺市。¥2,000の帯3か所のうち2か所が乗換で着く",
+          "budgets": { "400": { "reachable": 53, "spots": 24 }, "1000": { "reachable": 153, "spots": 4 }, "2000": { "reachable": 243, "spots": 3, "transfer": 2 } }
+        },
+        {
+          "display_name": "新宮駅",
+          "note": "新宮市（熊野エリア）。¥2,000の帯1か所は乗換で着く",
+          "budgets": { "400": { "reachable": 59, "spots": 16 }, "1000": { "reachable": 99, "spots": 7 }, "2000": { "reachable": 124, "spots": 1, "transfer": 1 } }
+        },
+        {
+          "display_name": "橋本駅前",
+          "note": "橋本市（南海りんかんバス）。¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 7, "spots": 8 }, "1000": { "reachable": 22, "spots": 1 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "09": {
+      "pref_name": "栃木県",
+      "generated_at": "2026-12-20",
+      "generated_at_note": "【82】出発地に加えるときに足した。足利市（路線バス）・那須地域（乗換あり）・壬生町（コミュニティバス）の駅を選んだ",
+      "departures": [
+        {
+          "display_name": "JR足利駅",
+          "note": "足利市（路線バス）。¥400では行ける駅が0、¥2,000の帯の場所は0（基準も0）",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 208, "spots": 14 }, "2000": { "reachable": 208, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "黒磯駅西口",
+          "note": "那須塩原市（地域バス・那須町町民バス）。¥2,000の帯11か所はすべて乗換で着く",
+          "budgets": { "400": { "reachable": 40, "spots": 2 }, "1000": { "reachable": 147, "spots": 4 }, "2000": { "reachable": 206, "spots": 11, "transfer": 11 } }
+        },
+        {
+          "display_name": "壬生駅東口",
+          "note": "壬生町（みぶーぶ）。どの金額でも行ける停留所は1（基準も1）",
+          "budgets": { "400": { "reachable": 1, "spots": 14 }, "1000": { "reachable": 1, "spots": 0 }, "2000": { "reachable": 1, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }

@@ -33,7 +33,7 @@ import { namespacedId } from './gtfs-id.js';
 
 function parseGtfsFile(filePath) {
   if (!fs.existsSync(filePath)) return [];
-  return parse(fs.readFileSync(filePath, 'utf-8'), { bom: true, columns: true });
+  return parse(fs.readFileSync(filePath, 'utf-8'), { bom: true, columns: true, skip_empty_lines: true });
 }
 
 /**
