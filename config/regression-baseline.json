@@ -46,7 +46,7 @@
         {
           "display_name": "富山駅前",
           "note": "富山県の中心駅。地鉄バス（OD運賃表型）＋旧均一運賃路線（まいどはやバス等）が乗り入れる",
-          "budgets": { "400": { "reachable": 35, "spots": 48 }, "1000": { "reachable": 229, "spots": 15 }, "2000": { "reachable": 699, "spots": 21, "transfer": 12 } }
+          "budgets": { "400": { "reachable": 35, "spots": 49 }, "1000": { "reachable": 229, "spots": 15 }, "2000": { "reachable": 699, "spots": 21, "transfer": 12 } }
         },
         {
           "display_name": "高岡駅",
@@ -56,7 +56,7 @@
         {
           "display_name": "新高岡駅",
           "note": "北陸新幹線の駅",
-          "budgets": { "400": { "reachable": 12, "spots": 31 }, "1000": { "reachable": 131, "spots": 33, "transfer": 22 }, "2000": { "reachable": 514, "spots": 42, "transfer": 42 } }
+          "budgets": { "400": { "reachable": 12, "spots": 31 }, "1000": { "reachable": 131, "spots": 33, "transfer": 22 }, "2000": { "reachable": 514, "spots": 43, "transfer": 43 } }
         },
         {
           "display_name": "魚津駅前",
@@ -100,7 +100,7 @@
         {
           "display_name": "加茂駅前",
           "note": "加茂市営バス かもんバス（均一運賃）",
-          "budgets": { "400": { "reachable": 100, "spots": 11 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 100, "spots": 12 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -379,7 +379,7 @@
         {
           "display_name": "名張駅前",
           "note": "名張市（伊賀）。¥400では行ける駅が0",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 15, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 16, "transfer": 0 } }
         }
       ]
     },
@@ -391,7 +391,7 @@
         {
           "display_name": "名古屋駅前",
           "note": "名古屋市（市営バスは入っていない）。¥2,000の帯9か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 8, "transfer": 8 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 9, "transfer": 9 } }
         },
         {
           "display_name": "豊田市",
@@ -501,7 +501,7 @@
         {
           "display_name": "勝田駅東口",
           "note": "ひたちなか市。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 252, "spots": 23 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 252, "spots": 24 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "つくばセンター（つくば駅）",
@@ -616,7 +616,7 @@
         {
           "display_name": "市川駅",
           "note": "市川市（京成バス千葉ウエスト塩浜営業所）。¥400で帯の場所83か所",
-          "budgets": { "400": { "reachable": 3, "spots": 81 }, "1000": { "reachable": 68, "spots": 23 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 3, "spots": 81 }, "1000": { "reachable": 68, "spots": 22 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "四街道駅",
