@@ -1,6 +1,6 @@
 # 提出物⑨ 使用したオープンデータ
 
-> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）・2026-12-20〜21（【82】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島・島根・滋賀・山梨・群馬・福島・和歌山・栃木・兵庫・三重・愛知・高知・埼玉・宮城・静岡・茨城・山形・岩手・秋田・鹿児島・千葉・北海道・神奈川・長崎・熊本〉を統合したもの。【82】で神奈川・長崎・熊本を加えたあと 2026-12-20 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
+> 2026-11-27（【79】）作成、2026-12-11（【80】）・2026-12-15〜16（【81】）・2026-12-20〜21（【82】）更新。もとは `docs/data/national/data-sources.json`（公開中の県〈香川・富山・石川・新潟・長野・岐阜・岡山・徳島・島根・滋賀・山梨・群馬・福島・和歌山・栃木・兵庫・三重・愛知・高知・埼玉・宮城・静岡・茨城・山形・岩手・秋田・鹿児島・千葉・北海道・神奈川・長崎・熊本・大分・青森・福岡〉を統合したもの。【82】で大分・青森・福岡を加えたあと 2026-12-20 に生成）と、アプリの出典画面（`index.html` の「1. データの出典」）。
 > `data/derived/data-sources.json` は 2026-09-30 の香川だけの古いファイルのため使わなかった。
 > フィードの版が変わったら `docs/data/national/data-sources.json` から作り直す。
 
@@ -331,6 +331,47 @@
    - 熊本電鉄バス「熊本電鉄バス」のGTFSデータ
    - 熊本電鉄「熊本電鉄電車」のGTFSデータ
    - 九州産交バス「産交バス」のGTFSデータ
+   - 玖珠町「玖珠町コミュニティバス」のGTFSデータ
+   - 中津市「屋形線」「豊前・中津線」「東谷線」「西谷線」のGTFSデータ
+   - 深浦町「深浦町コミュニティバス」のGTFSデータ
+   - 五所川原市「五所川原市コミュニティバス」のGTFSデータ
+   - 八戸市「八戸市南郷コミュニティバス」のGTFSデータ
+   - 平川市「予約型乗り合いタクシー東部・平賀線」「平川市碇ヶ関・平賀線バス」のGTFSデータ
+   - 平内町「平内町民バス」のGTFSデータ
+   - 弘南鉄道株式会社「弘南鉄道」のGTFSデータ
+   - 北星交通株式会社「弘前市乗合タクシー（北星交通）」のGTFSデータ
+   - 東日本旅客鉄道株式会社「わんタク定時便」「JR津軽線代行バス（蟹田駅～三厩体育館）」のGTFSデータ
+   - 黒石市「ぷらっと号」のGTFSデータ
+   - 三沢市「三沢市コミュニティバス「みーばす」」のGTFSデータ
+   - 下北交通「下北交通」のGTFSデータ
+   - 十和田観光電鉄「十和田観光電鉄（一般路線）」のGTFSデータ
+   - つがる市「つがる市地域内交通」のGTFSデータ
+   - 鶴田町「鶴田町地域巡回バス」のGTFSデータ
+   - 蓬田村「蓬田村コミュニティバス」のGTFSデータ
+   - 株式会社甘木観光バス「株式会社甘木観光バス」のGTFSデータ
+   - 福岡県遠賀郡芦屋町「芦屋町コミュニティバス 芦屋タウンバス」のGTFSデータ
+   - 福岡県豊前市「豊前市バス」のGTFSデータ
+   - 築上町「築上町コミュニティバス」のGTFSデータ
+   - 福岡県田川郡川崎町「川崎町ふれあいバス」のGTFSデータ
+   - 福岡県古賀市「コガバス」のGTFSデータ
+   - 福岡市「今宿姪浜線乗合バス」のGTFSデータ
+   - 福津市「ふくつミニバス・ふくつ乗合タクシー」のGTFSデータ
+   - 福岡県糟屋郡久山町「久山町コミュニティバス イコバス」のGTFSデータ
+   - 福岡県嘉麻市「嘉麻市バス」のGTFSデータ
+   - 福岡県京都郡苅田町「苅田町コミュニティバス」のGTFSデータ
+   - 春日市「春日市コミュニティバスやよい」のGTFSデータ
+   - 北九州市「門司区恒見・喜多久地区」「八幡東区大蔵地区」「小倉南区合馬・道原地区」「小倉南区東谷地区」「八幡東区枝光地区」「小倉南区平尾台地区」「八幡東区田代・河内地区」のGTFSデータ
+   - 福岡県鞍手郡鞍手町「すまいるバスみやわか線」のGTFSデータ
+   - みやま市「みやま市コミュニティバス」のGTFSデータ
+   - 福岡県宮若市「宮田・百合野線」のGTFSデータ
+   - 福岡県遠賀郡水巻町「町内巡回バス・通勤通学バス」のGTFSデータ
+   - 福岡県宗像市「宗像市コミュニティバス」「宗像市ふれあいバス」「宮若・宗像線」「宗像市営渡船地島航路」のGTFSデータ
+   - 福岡県遠賀郡遠賀町「遠賀町コミュニティバス」のGTFSデータ
+   - 福岡県糟屋郡新宮町「町営渡船しんぐう」「新宮町コミュニティバス マリンクス」のGTFSデータ
+   - 福岡県添田町「添田町バス」のGTFSデータ
+   - 福岡県糟屋郡須恵町「須恵町コミュニティバス」のGTFSデータ
+   - 福岡県田川市「田川市コミュニティバス」のGTFSデータ
+   - 太陽交通株式会社「太陽交通株式会社」のGTFSデータ
  * 高松琴平電気鉄道株式会社（事業者のサイトから直接取得）: https://www.kotoden.co.jp/publichtm/gtfs/index.html
    - 「ことでん電車」「ことでんバス」のGTFSデータ
  * Wikidata: https://www.wikidata.org/
@@ -346,7 +387,7 @@
    - 行政区域データ（N03）〈ビルドのときだけ。同じ名前の駅・停留所を市区町村名で区別するため〉
 ```
 
-## GTFSのフィード（395件）
+## GTFSのフィード（451件）
 
 取得元は、gtfs-data.jp のものは API v2 の `https://api.gtfs-data.jp/v2/organizations/{組織}/feeds/{フィード}/files/feed.zip`（`?uid=` の版指定は省いた）。期間は `feed_info.txt` の `feed_start_date`〜`feed_end_date`。
 
@@ -747,6 +788,62 @@
 | 393 | 熊本 | 熊本電鉄バス | 熊本電鉄バス | gtfs-data.jp kumamotodentetsu/kumamotodentetsu-bus | CC BY 4.0 | 2026-12-02〜2027-03-23 |
 | 394 | 熊本 | 熊本電鉄 | 熊本電鉄電車 | gtfs-data.jp kumamotodentetsu/kumamotodentetsu | CC0 1.0 | 2026-05-11〜2027-03-31 |
 | 395 | 熊本 | 九州産交バス | 産交バス | gtfs-data.jp sankobus/sankobus | CC BY 4.0 | 2026-12-04〜2027-03-23 |
+| 396 | 大分 | 玖珠町 | 玖珠町コミュニティバス | gtfs-data.jp kusutown/kusucommunity-bus | CC0 1.0 | 2026-07-03〜2027-03-31 |
+| 397 | 大分 | 中津市 | 屋形線 | gtfs-data.jp nakatsucity/Yakata | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 398 | 大分 | 中津市 | 豊前・中津線 | gtfs-data.jp nakatsucity/BuzenNakatsu | CC BY 4.0 | 2023-04-01〜2027-03-31 |
+| 399 | 大分 | 中津市 | 東谷線 | gtfs-data.jp nakatsucity/Higashitani | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 400 | 大分 | 中津市 | 西谷線 | gtfs-data.jp nakatsucity/Nishitani | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 401 | 青森 | 深浦町 | 深浦町コミュニティバス | gtfs-data.jp fukauratown/fukaura-town-communitybus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 402 | 青森 | 五所川原市 | 五所川原市コミュニティバス | gtfs-data.jp goshogawaracity/goshogawara-communitybus | CC BY 4.0 | 2026-07-01〜2027-03-31 |
+| 403 | 青森 | 八戸市 | 八戸市南郷コミュニティバス | gtfs-data.jp hachinohecity/hachinohe-nango | CC BY 4.0 | 2026-03-10〜2027-03-31 |
+| 404 | 青森 | 平川市 | 予約型乗り合いタクシー東部・平賀線 | gtfs-data.jp hirakawacity/hirakawa-sharedtaxi | CC BY 4.0 | 2026-10-22〜2027-03-31 |
+| 405 | 青森 | 平川市 | 平川市碇ヶ関・平賀線バス | gtfs-data.jp hirakawacity/hirakwacitybus | CC BY 4.0 | 2026-03-09〜2027-03-31 |
+| 406 | 青森 | 平内町 | 平内町民バス | gtfs-data.jp hiranaitown/hiranaitownbus | CC BY 4.0 | 2026-03-14〜2027-03-31 |
+| 407 | 青森 | 弘南鉄道株式会社 | 弘南鉄道 | gtfs-data.jp hirosakicity/kounan-tetsudou | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 408 | 青森 | 北星交通株式会社 | 弘前市乗合タクシー（北星交通） | gtfs-data.jp hirosakicity/hokusei-noriai | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 409 | 青森 | 東日本旅客鉄道株式会社 | わんタク定時便 | gtfs-data.jp jr-east-morioka/JReast_wandotaxi | CC BY 4.0 | 2026-12-14〜2027-04-01 |
+| 410 | 青森 | 東日本旅客鉄道株式会社 | JR津軽線代行バス（蟹田駅～三厩体育館） | gtfs-data.jp jr-east-morioka/JR-east_tsugaruline | CC BY 4.0 | 2026-05-01〜2027-04-30 |
+| 411 | 青森 | 黒石市 | ぷらっと号 | gtfs-data.jp kuroishicity/kuroishi | CC BY 4.0 | 2026-06-13〜2027-03-31 |
+| 412 | 青森 | 三沢市 | 三沢市コミュニティバス「みーばす」 | gtfs-data.jp misawacity/misawacity-mebus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 413 | 青森 | 下北交通 | 下北交通 | gtfs-data.jp shimoko/shimokitakotsu | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 414 | 青森 | 十和田観光電鉄 | 十和田観光電鉄（一般路線） | gtfs-data.jp towadakankodentetsu/toutetsu | CC BY 4.0 | 2026-10-01〜2027-03-31 |
+| 415 | 青森 | つがる市 | つがる市地域内交通 | gtfs-data.jp tsugarucity/tsugarucity_localtransportation | CC BY 4.0 | 2026-12-11〜2028-03-31 |
+| 416 | 青森 | 鶴田町 | 鶴田町地域巡回バス | gtfs-data.jp tsurutatown/tsuruta-townbus | CC BY 4.0 | 2026-11-26〜2027-03-31 |
+| 417 | 青森 | 蓬田村 | 蓬田村コミュニティバス | gtfs-data.jp yomogitavillage/yomogita-communitybus | CC BY 4.0 | 2026-03-17〜2027-03-31 |
+| 418 | 福岡 | 株式会社甘木観光バス | 株式会社甘木観光バス | gtfs-data.jp amagikankobus/AmagiKankoBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 419 | 福岡 | 福岡県遠賀郡芦屋町 | 芦屋町コミュニティバス 芦屋タウンバス | gtfs-data.jp ashiyatown/AshiyaTownBus | CC BY 4.0 | 2026-03-28〜2027-03-31 |
+| 420 | 福岡 | 福岡県豊前市 | 豊前市バス | gtfs-data.jp buzencity/BuzenCityBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 421 | 福岡 | 築上町 | 築上町コミュニティバス | gtfs-data.jp chikujotown/ChikujoTownCommunityBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 422 | 福岡 | 福岡県田川郡川崎町 | 川崎町ふれあいバス | gtfs-data.jp fukuoka-kawasakitown/KawasakiTownFureaiBus | CC BY 4.0 | 2025-10-01〜2027-03-31 |
+| 423 | 福岡 | 福岡県古賀市 | コガバス | gtfs-data.jp fukuoka-kogacity/KogaBus | CC BY 4.0 | 2026-06-01〜2027-03-31 |
+| 424 | 福岡 | 福岡市 | 今宿姪浜線乗合バス | gtfs-data.jp fukuokacity/ImajukuMeinohamaLine | CC BY 4.0 | 2025-04-01〜2027-03-31 |
+| 425 | 福岡 | 福津市 | ふくつミニバス・ふくつ乗合タクシー | gtfs-data.jp fukutsucity/minibus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 426 | 福岡 | 福岡県糟屋郡久山町 | 久山町コミュニティバス イコバス | gtfs-data.jp hisayamatown/HisayamaIkoBus | CC BY 4.0 | 2026-03-21〜2027-03-31 |
+| 427 | 福岡 | 福岡県嘉麻市 | 嘉麻市バス | gtfs-data.jp kamacity/KamaCityBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 428 | 福岡 | 福岡県京都郡苅田町 | 苅田町コミュニティバス | gtfs-data.jp kandatown/KandaTownCommunityBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 429 | 福岡 | 春日市 | 春日市コミュニティバスやよい | gtfs-data.jp kasugacity/yayoi_kasuga | CC BY 4.0 | 2026-04-14〜2027-03-31 |
+| 430 | 福岡 | 北九州市 | 門司区恒見・喜多久地区 | gtfs-data.jp kitakyushucity/tsunemi-kitaku | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 431 | 福岡 | 北九州市 | 八幡東区大蔵地区 | gtfs-data.jp kitakyushucity/okura | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 432 | 福岡 | 北九州市 | 小倉南区合馬・道原地区 | gtfs-data.jp kitakyushucity/oma-dobaru | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 433 | 福岡 | 北九州市 | 小倉南区東谷地区 | gtfs-data.jp kitakyushucity/higashitani | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 434 | 福岡 | 北九州市 | 八幡東区枝光地区 | gtfs-data.jp kitakyushucity/edamitsu | CC BY 4.0 | 2026-12-15〜2027-03-31 |
+| 435 | 福岡 | 北九州市 | 小倉南区平尾台地区 | gtfs-data.jp kitakyushucity/hiraodai | CC BY 4.0 | 2026-03-20〜2027-03-31 |
+| 436 | 福岡 | 北九州市 | 八幡東区田代・河内地区 | gtfs-data.jp kitakyushucity/tashiro-kawachi | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 437 | 福岡 | 福岡県鞍手郡鞍手町 | すまいるバスみやわか線 | gtfs-data.jp kuratetown/KurateTownSmileBusMiyawakaLine | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 438 | 福岡 | みやま市 | みやま市コミュニティバス | gtfs-data.jp miyamacity/MiyamaCityCommunityBus | CC BY 4.0 | 2026-03-02〜2027-03-31 |
+| 439 | 福岡 | 福岡県宮若市 | 宮田・百合野線 | gtfs-data.jp miyawakacity/MiyawakaMunakataLine | CC BY 4.0 | 2025-04-01〜2027-03-31 |
+| 440 | 福岡 | 福岡県遠賀郡水巻町 | 町内巡回バス・通勤通学バス | gtfs-data.jp mizumakitown/MizumakiTownBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 441 | 福岡 | 福岡県宗像市 | 宗像市コミュニティバス | gtfs-data.jp munakatacity/MunakataCityCommunityBus | CC BY 4.0 | 2026-04-06〜2027-03-31 |
+| 442 | 福岡 | 福岡県宗像市 | 宗像市ふれあいバス | gtfs-data.jp munakatacity/MunakataCityFureaiBus | CC BY 4.0 | 2026-10-05〜2027-03-31 |
+| 443 | 福岡 | 福岡県宗像市 | 宮若・宗像線 | gtfs-data.jp munakatacity/MiyawakaMunakataLine | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 444 | 福岡 | 福岡県宗像市 | 宗像市営渡船地島航路 | gtfs-data.jp munakatacity/MunakataCityJinoshimaFerry | CC BY 4.0 | 2022-04-01〜2027-03-31 |
+| 445 | 福岡 | 福岡県遠賀郡遠賀町 | 遠賀町コミュニティバス | gtfs-data.jp ongatown/OngaTownCommunityBus | CC BY 4.0 | 2026-03-14〜2027-03-31 |
+| 446 | 福岡 | 福岡県糟屋郡新宮町 | 町営渡船しんぐう | gtfs-data.jp shingutown/TownFerryShingu | CC BY 4.0 | 2026-11-01〜2027-10-31 |
+| 447 | 福岡 | 福岡県糟屋郡新宮町 | 新宮町コミュニティバス マリンクス | gtfs-data.jp shingutown/ShinguTownCommunityBus | CC BY 4.0 | 2026-11-01〜2027-10-31 |
+| 448 | 福岡 | 福岡県添田町 | 添田町バス | gtfs-data.jp soedatown/soedamachibus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 449 | 福岡 | 福岡県糟屋郡須恵町 | 須恵町コミュニティバス | gtfs-data.jp suetown/SueTownCommunityBus | CC BY 4.0 | 2026-04-01〜2027-03-31 |
+| 450 | 福岡 | 福岡県田川市 | 田川市コミュニティバス | gtfs-data.jp tagawacity/TagawaCityCommunityBus | CC BY 4.0 | 2026-12-01〜2027-09-30 |
+| 451 | 福岡 | 太陽交通株式会社 | 太陽交通株式会社 | gtfs-data.jp taiyo-koutu/taiyo-koutu | CC BY 4.0 | 2026-04-01〜2027-03-31 |
 
 - ライセンスのURL：CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/deed.ja ／ CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja ／ CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/
 - （※）木場潟線の `feed_publisher_name` は法人番号「3000020172031」（小松市）と書かれている。表では小松市とした。
@@ -761,8 +858,9 @@
 - 【82】（2026-12-21）高知（39）・埼玉（11）・宮城（04）・静岡（22）・茨城（08）を加え、266〜334を足した。茨城の大利根交通は feed_info に「禁止」を含む利用条件の文があるため、静岡の掛川市の2件はライセンスの書き方が「CC-BY」（版なし）のため取り込んでいない（どちらも判断待ち）。
 - 【82】（2026-12-21）山形（06）・岩手（03）・秋田（05）・鹿児島（46）・千葉（12）・北海道（01）を加え、335〜383を足した。山形の山交バスはジョルダン株式会社が公開している。
 - 【82】（2026-12-21）神奈川（14）・長崎（42）・熊本（43）を加え、384〜395を足した。長崎県営バスは2027-01-04で期限のため取り込んでいない（次の版が出たら取り込む）。熊本市電は解決できる運賃ルールが無い。
+- 【82】（2026-12-21）大分（44）・青森（02）・福岡（40）を加え、396〜451を足した。青森は期限が近い7件（八戸市営バス〈2026-12-30〉・中泊町・大鰐町・新郷村・外ヶ浜町・十和田市・十和田観光電鉄の八戸〜三沢空港線〈2026-12-31〉）を取り込んでいない。大分は中津市の10路線が2026-10-31で廃止。福岡の宗像市コミュニティバスは calendar_dates.txt の行の終わりの CR が重なっていたため、読む前にそろえるようにした。
 
-### 取得したが使っていないフィード（117件、出典画面の「対象外としたデータ」と同じ）
+### 取得したが使っていないフィード（150件、出典画面の「対象外としたデータ」と同じ）
 
 | 提供元・データセット名 | 理由 |
 |---|---|
@@ -883,6 +981,39 @@
 | 二宮町 二宮町コミュニティバス | 運賃データなし |
 | 長崎県営バス 長崎県営バス | 運行期間がまもなく終わる（2027-01-04まで。次の版が出たら取り込む） | |
 | 熊本市交通局 熊本市電 | 運賃データなし |
+| 中津市 大島伊福線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 城井線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 深耶馬西線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 大島台金吉線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 上ノ川内柾木線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 樋山路鎌城線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 山移北線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 川原口線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 深耶馬東線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 山移南線 | gtfs-data.jp上で廃止済み（2026-10-31） |
+| 中津市 裏耶馬溪線 | 運賃データなし |
+| 中津市 津民線 | 運賃データなし |
+| 中津市 三保線 | 運賃データなし |
+| 中津市 西秣線 | 運賃データなし |
+| JR東日本盛岡支社 わんタク定時便（JR津軽線実証実験） | gtfs-data.jp上で廃止済み（2025-03-31） |
+| 六ヶ所村 六ヶ所村乗合タクシー | gtfs-data.jpに今の版（rid="current"）が無い |
+| 八戸市交通部 八戸市営バス | 運行期間がまもなく終わる（2026-12-30まで。次の版が出たら取り込む） | |
+| 中泊町 中泊町コミュニティバス | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 大鰐町 大鰐町スネカラバス | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 新郷村 新郷村営バス | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 外ヶ浜町 外ヶ浜町営バス | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 十和田市 十和田市コミュニティバス | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 十和田観光電鉄株式会社 十和田観光電鉄（八戸～三沢空港線） | 運行期間がまもなく終わる（2026-12-31まで。次の版が出たら取り込む） | |
+| 階上町 階上町コミュニティバス | 運賃データなし |
+| 七戸町 七戸町コミュニティバス・シャトルバス | 運賃データなし |
+| 東北町 東北町町民バス | 運賃データなし |
+| 北九州市 八幡西区木屋瀬・楠橋・星ヶ丘地区 | gtfs-data.jp上で廃止済み（2026-11-30） |
+| 宗像市 宗像満喫周遊バス | gtfs-data.jp上で廃止済み |
+| 筑後市 羽犬塚駅周辺循環バス（はねバス） | 運賃データなし |
+| 太宰府市 太宰府市コミュニティバスまほろば号 | 運賃データなし |
+| 宗像市 宗像市営渡船大島航路 | 運賃データなし |
+| 直方市 直方市コミュニティバス | 運賃データなし |
+| 柳川市 柳川市コミュニティバス | 運賃データなし |
 
 ## GTFS以外のデータ
 
