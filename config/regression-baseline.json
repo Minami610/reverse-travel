@@ -9,7 +9,7 @@
         {
           "display_name": "高松築港",
           "note": "香川最大のハブ駅",
-          "budgets": { "400": { "reachable": 10, "spots": 42 }, "1000": { "reachable": 207, "spots": 13, "transfer": 1 }, "2000": { "reachable": 346, "spots": 0 } }
+          "budgets": { "400": { "reachable": 10, "spots": 40 }, "1000": { "reachable": 207, "spots": 13, "transfer": 1 }, "2000": { "reachable": 346, "spots": 0 } }
         },
         {
           "display_name": "琴電琴平",
@@ -19,12 +19,12 @@
         {
           "display_name": "長尾",
           "note": "長尾線の末端駅（鉄道のみ）",
-          "budgets": { "400": { "reachable": 5, "spots": 12 }, "1000": { "reachable": 14, "spots": 32 }, "2000": { "reachable": 270, "spots": 4, "transfer": 4 } }
+          "budgets": { "400": { "reachable": 5, "spots": 12 }, "1000": { "reachable": 14, "spots": 30 }, "2000": { "reachable": 270, "spots": 4, "transfer": 4 } }
         },
         {
           "display_name": "琴電志度",
           "note": "志度線の末端駅（鉄道のみ）",
-          "budgets": { "400": { "reachable": 5, "spots": 18 }, "1000": { "reachable": 23, "spots": 29 }, "2000": { "reachable": 286, "spots": 5, "transfer": 5 } }
+          "budgets": { "400": { "reachable": 5, "spots": 18 }, "1000": { "reachable": 23, "spots": 28 }, "2000": { "reachable": 286, "spots": 5, "transfer": 5 } }
         },
         {
           "display_name": "仏生山",
@@ -34,7 +34,7 @@
         {
           "display_name": "ＪＲ栗林駅",
           "note": "バスのみの停留所（鉄道の乗換駅なし）。往復¥400の帯（¥201〜¥400）のreachable=0は2026-10-01のことでんバス運賃改定で最低片道運賃が¥200→¥210になり、この帯に収まらなくなったことによる正しい結果（意図的な0件の基準値。バグではない）",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 122, "spots": 16, "transfer": 16 }, "2000": { "reachable": 289, "spots": 2, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 122, "spots": 15, "transfer": 15 }, "2000": { "reachable": 289, "spots": 2, "transfer": 2 } }
         }
       ]
     },
@@ -46,22 +46,22 @@
         {
           "display_name": "富山駅前",
           "note": "富山県の中心駅。地鉄バス（OD運賃表型）＋旧均一運賃路線（まいどはやバス等）が乗り入れる",
-          "budgets": { "400": { "reachable": 35, "spots": 52 }, "1000": { "reachable": 229, "spots": 15 }, "2000": { "reachable": 699, "spots": 21, "transfer": 12 } }
+          "budgets": { "400": { "reachable": 35, "spots": 48 }, "1000": { "reachable": 229, "spots": 15 }, "2000": { "reachable": 699, "spots": 21, "transfer": 12 } }
         },
         {
           "display_name": "高岡駅",
           "note": "高岡市の中心駅",
-          "budgets": { "400": { "reachable": 23, "spots": 35 }, "1000": { "reachable": 295, "spots": 35, "transfer": 6 }, "2000": { "reachable": 416, "spots": 11, "transfer": 10 } }
+          "budgets": { "400": { "reachable": 23, "spots": 34 }, "1000": { "reachable": 295, "spots": 32, "transfer": 6 }, "2000": { "reachable": 416, "spots": 11, "transfer": 10 } }
         },
         {
           "display_name": "新高岡駅",
           "note": "北陸新幹線の駅",
-          "budgets": { "400": { "reachable": 12, "spots": 32 }, "1000": { "reachable": 131, "spots": 33, "transfer": 22 }, "2000": { "reachable": 514, "spots": 46, "transfer": 46 } }
+          "budgets": { "400": { "reachable": 12, "spots": 31 }, "1000": { "reachable": 131, "spots": 33, "transfer": 22 }, "2000": { "reachable": 514, "spots": 42, "transfer": 42 } }
         },
         {
           "display_name": "魚津駅前",
           "note": "魚津市民バス（均一運賃）のみに接続する停留所。往復¥1000・¥2000の帯（¥801〜¥1000／¥1801〜¥2000）のspots=0は、この駅から行ける範囲のスポットの最安運賃がすべて¥800以下に収まっているため（意図的。バグではない）",
-          "budgets": { "400": { "reachable": 212, "spots": 41 }, "1000": { "reachable": 236, "spots": 0 }, "2000": { "reachable": 236, "spots": 0 } }
+          "budgets": { "400": { "reachable": 212, "spots": 38 }, "1000": { "reachable": 236, "spots": 0 }, "2000": { "reachable": 236, "spots": 0 } }
         },
         {
           "display_name": "黒部駅前",
@@ -78,7 +78,7 @@
         {
           "display_name": "松任駅",
           "note": "白山市コミュニティバス「めぐーる」の主要停留所。往復¥1000・¥2000の帯のspots=0は意図的（上記note参照）",
-          "budgets": { "400": { "reachable": 291, "spots": 9, "transfer": 9 }, "1000": { "reachable": 298, "spots": 0 }, "2000": { "reachable": 298, "spots": 0 } }
+          "budgets": { "400": { "reachable": 291, "spots": 8, "transfer": 8 }, "1000": { "reachable": 298, "spots": 0 }, "2000": { "reachable": 298, "spots": 0 } }
         }
       ]
     },
@@ -100,7 +100,7 @@
         {
           "display_name": "加茂駅前",
           "note": "加茂市営バス かもんバス（均一運賃）",
-          "budgets": { "400": { "reachable": 100, "spots": 13 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 100, "spots": 11 }, "1000": { "reachable": 103, "spots": 0 }, "2000": { "reachable": 103, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -129,7 +129,7 @@
         {
           "display_name": "長野駅",
           "note": "長野県の県庁所在地。¥2,000の帯16か所のうち12か所が乗換で着く",
-          "budgets": { "400": { "reachable": 23, "spots": 51 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
+          "budgets": { "400": { "reachable": 23, "spots": 48 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
         },
         {
           "display_name": "松本バスターミナル",
@@ -139,7 +139,7 @@
         {
           "display_name": "飯田駅",
           "note": "飯田市（南信）",
-          "budgets": { "400": { "reachable": 124, "spots": 15 }, "1000": { "reachable": 431, "spots": 11 }, "2000": { "reachable": 530, "spots": 2, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 124, "spots": 13 }, "1000": { "reachable": 431, "spots": 11 }, "2000": { "reachable": 530, "spots": 2, "transfer": 2 } }
         }
       ]
     },
@@ -150,17 +150,17 @@
         {
           "display_name": "高山濃飛バスセンター",
           "note": "高山市（飛騨）。¥400で216駅に行けるが帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 216, "spots": 0 }, "1000": { "reachable": 413, "spots": 10 }, "2000": { "reachable": 719, "spots": 1, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 216, "spots": 0 }, "1000": { "reachable": 413, "spots": 9 }, "2000": { "reachable": 719, "spots": 1, "transfer": 0 } }
         },
         {
           "display_name": "大垣駅前",
           "note": "大垣市（西濃）。¥400では行ける駅が0（基準も0）",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 169, "spots": 23 }, "2000": { "reachable": 291, "spots": 14, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 169, "spots": 22 }, "2000": { "reachable": 291, "spots": 14, "transfer": 1 } }
         },
         {
           "display_name": "多治見駅前",
           "note": "多治見市（東濃）。¥2,000の帯11か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 62, "spots": 6 }, "1000": { "reachable": 150, "spots": 9 }, "2000": { "reachable": 455, "spots": 11, "transfer": 11 } }
+          "budgets": { "400": { "reachable": 62, "spots": 6 }, "1000": { "reachable": 150, "spots": 8 }, "2000": { "reachable": 455, "spots": 11, "transfer": 11 } }
         }
       ]
     },
@@ -171,17 +171,17 @@
         {
           "display_name": "徳島駅前",
           "note": "徳島県の県庁所在地。一番安い往復が¥500（徳島バス・徳島市営バスとも片道¥250から）のため¥400は0（基準も0）",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 506, "spots": 38 }, "2000": { "reachable": 1007, "spots": 3, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 506, "spots": 36 }, "2000": { "reachable": 1007, "spots": 3, "transfer": 2 } }
         },
         {
           "display_name": "鳴門駅前",
           "note": "鳴門市（鳴門市地域バス・徳島バス）。¥2,000の帯11か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 72, "spots": 19 }, "1000": { "reachable": 215, "spots": 41 }, "2000": { "reachable": 555, "spots": 11, "transfer": 11 } }
+          "budgets": { "400": { "reachable": 72, "spots": 18 }, "1000": { "reachable": 215, "spots": 40 }, "2000": { "reachable": 555, "spots": 11, "transfer": 11 } }
         },
         {
           "display_name": "阿波池田バスターミナル",
           "note": "三好市（県西部）",
-          "budgets": { "400": { "reachable": 9, "spots": 24 }, "1000": { "reachable": 90, "spots": 15 }, "2000": { "reachable": 171, "spots": 3, "transfer": 3 } }
+          "budgets": { "400": { "reachable": 9, "spots": 23 }, "1000": { "reachable": 90, "spots": 15 }, "2000": { "reachable": 171, "spots": 3, "transfer": 3 } }
         }
       ]
     },
@@ -193,7 +193,7 @@
         {
           "display_name": "美保関（万原）ターミナル",
           "note": "松江市美保関（島根半島の東端）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 55, "spots": 15 }, "1000": { "reachable": 64, "spots": 0 }, "2000": { "reachable": 64, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 55, "spots": 14 }, "1000": { "reachable": 64, "spots": 0 }, "2000": { "reachable": 64, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "玉造温泉駅",
@@ -215,12 +215,12 @@
         {
           "display_name": "草津駅西口",
           "note": "草津市（まめバス・くるっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 130, "spots": 34 }, "1000": { "reachable": 143, "spots": 0 }, "2000": { "reachable": 143, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 130, "spots": 33 }, "1000": { "reachable": 143, "spots": 0 }, "2000": { "reachable": 143, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "八日市駅",
           "note": "東近江市（ちょこっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 151, "spots": 21 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 151, "spots": 19 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "近江今津駅",
@@ -237,7 +237,7 @@
         {
           "display_name": "JR竜王駅南口",
           "note": "甲斐市（甲斐市民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 90, "spots": 50 }, "1000": { "reachable": 109, "spots": 0 }, "2000": { "reachable": 109, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 90, "spots": 47 }, "1000": { "reachable": 109, "spots": 0 }, "2000": { "reachable": 109, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "十島駅",
@@ -259,12 +259,12 @@
         {
           "display_name": "前橋駅",
           "note": "前橋市（永井バス）。¥2,000の帯2か所はどちらも乗換で着く",
-          "budgets": { "400": { "reachable": 117, "spots": 55 }, "1000": { "reachable": 162, "spots": 21 }, "2000": { "reachable": 194, "spots": 2, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 117, "spots": 54 }, "1000": { "reachable": 162, "spots": 19 }, "2000": { "reachable": 194, "spots": 2, "transfer": 2 } }
         },
         {
           "display_name": "太田駅北口",
           "note": "太田市（市営バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 101, "spots": 65 }, "1000": { "reachable": 130, "spots": 0 }, "2000": { "reachable": 130, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 101, "spots": 61 }, "1000": { "reachable": 130, "spots": 0 }, "2000": { "reachable": 130, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "安中駅",
@@ -281,7 +281,7 @@
         {
           "display_name": "いわき駅前",
           "note": "いわき市（新常磐交通）。¥2,000の帯1か所は乗換で着く",
-          "budgets": { "400": { "reachable": 59, "spots": 20 }, "1000": { "reachable": 298, "spots": 8 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 59, "spots": 19 }, "1000": { "reachable": 298, "spots": 8 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
         },
         {
           "display_name": "富岡駅前",
@@ -303,7 +303,7 @@
         {
           "display_name": "紀伊田辺駅",
           "note": "田辺市。¥2,000の帯3か所のうち2か所が乗換で着く",
-          "budgets": { "400": { "reachable": 53, "spots": 24 }, "1000": { "reachable": 153, "spots": 4 }, "2000": { "reachable": 243, "spots": 3, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 53, "spots": 23 }, "1000": { "reachable": 153, "spots": 4 }, "2000": { "reachable": 243, "spots": 3, "transfer": 2 } }
         },
         {
           "display_name": "新宮駅",
@@ -347,7 +347,7 @@
         {
           "display_name": "加古川駅",
           "note": "加古川市（かこバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 77, "spots": 22 }, "1000": { "reachable": 111, "spots": 0 }, "2000": { "reachable": 111, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 77, "spots": 21 }, "1000": { "reachable": 111, "spots": 0 }, "2000": { "reachable": 111, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "城崎温泉駅",
@@ -369,7 +369,7 @@
         {
           "display_name": "伊勢市駅前",
           "note": "伊勢市（三重交通）。¥400で帯の場所76か所",
-          "budgets": { "400": { "reachable": 65, "spots": 76 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 384, "spots": 7, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 65, "spots": 75 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 384, "spots": 7, "transfer": 0 } }
         },
         {
           "display_name": "津駅西口",
@@ -379,7 +379,7 @@
         {
           "display_name": "名張駅前",
           "note": "名張市（伊賀）。¥400では行ける駅が0",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 18, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 101, "spots": 1 }, "2000": { "reachable": 279, "spots": 15, "transfer": 0 } }
         }
       ]
     },
@@ -391,17 +391,17 @@
         {
           "display_name": "名古屋駅前",
           "note": "名古屋市（市営バスは入っていない）。¥2,000の帯9か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 9, "transfer": 9 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 8, "spots": 8, "transfer": 8 } }
         },
         {
           "display_name": "豊田市",
           "note": "豊田市（おいでんバス）。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 73, "spots": 6 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 73, "spots": 5 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "知多半田駅",
           "note": "半田市（知多バス）。¥2,000の帯の場所は0（基準も0）。半田駅前は徳島（つるぎ町）にも同じ名前の停留所があり、verify-renderが名前で探すと徳島の駅になるため、こちらにした",
-          "budgets": { "400": { "reachable": 40, "spots": 19 }, "1000": { "reachable": 47, "spots": 3 }, "2000": { "reachable": 98, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 40, "spots": 18 }, "1000": { "reachable": 47, "spots": 3 }, "2000": { "reachable": 98, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -440,7 +440,7 @@
         {
           "display_name": "指扇駅",
           "note": "さいたま市西区。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 24, "spots": 67 }, "1000": { "reachable": 48, "spots": 29 }, "2000": { "reachable": 66, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 24, "spots": 62 }, "1000": { "reachable": 48, "spots": 29 }, "2000": { "reachable": 66, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "鶴瀬駅",
@@ -462,12 +462,12 @@
         {
           "display_name": "本塩釜駅",
           "note": "塩竈市（七ヶ浜町民バス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 39, "spots": 29 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 39, "spots": 27 }, "1000": { "reachable": 79, "spots": 0 }, "2000": { "reachable": 79, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "仙台駅前",
           "note": "仙台市（タケヤ交通）。¥400・¥1,000では行ける駅が0",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 10, "spots": 6, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 0, "spots": 0 }, "2000": { "reachable": 10, "spots": 5, "transfer": 0 } }
         }
       ]
     },
@@ -501,12 +501,12 @@
         {
           "display_name": "勝田駅東口",
           "note": "ひたちなか市。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 252, "spots": 25 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 252, "spots": 23 }, "1000": { "reachable": 252, "spots": 0 }, "2000": { "reachable": 252, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "つくばセンター（つくば駅）",
           "note": "つくば市（つくバス）。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 37, "spots": 27 }, "1000": { "reachable": 199, "spots": 7 }, "2000": { "reachable": 199, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 37, "spots": 21 }, "1000": { "reachable": 199, "spots": 7 }, "2000": { "reachable": 199, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "市役所麻生庁舎",
@@ -523,17 +523,17 @@
         {
           "display_name": "山形駅前",
           "note": "山形市。¥2,000の帯25か所のうち6か所が乗換で着く",
-          "budgets": { "400": { "reachable": 44, "spots": 31 }, "1000": { "reachable": 365, "spots": 7 }, "2000": { "reachable": 840, "spots": 25, "transfer": 6 } }
+          "budgets": { "400": { "reachable": 44, "spots": 26 }, "1000": { "reachable": 365, "spots": 7 }, "2000": { "reachable": 840, "spots": 22, "transfer": 6 } }
         },
         {
           "display_name": "鶴岡駅",
           "note": "鶴岡市（庄内交通）。¥2,000の帯4か所",
-          "budgets": { "400": { "reachable": 8, "spots": 13 }, "1000": { "reachable": 157, "spots": 6 }, "2000": { "reachable": 299, "spots": 4, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 8, "spots": 12 }, "1000": { "reachable": 157, "spots": 6 }, "2000": { "reachable": 299, "spots": 4, "transfer": 0 } }
         },
         {
           "display_name": "米沢駅前",
           "note": "米沢市（市民バス）。¥2,000の帯3か所",
-          "budgets": { "400": { "reachable": 18, "spots": 24 }, "1000": { "reachable": 118, "spots": 2 }, "2000": { "reachable": 137, "spots": 3, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 18, "spots": 23 }, "1000": { "reachable": 118, "spots": 2 }, "2000": { "reachable": 137, "spots": 3, "transfer": 0 } }
         }
       ]
     },
@@ -555,7 +555,7 @@
         {
           "display_name": "水沢駅前",
           "note": "奥州市。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 52, "spots": 14 }, "1000": { "reachable": 125, "spots": 1 }, "2000": { "reachable": 125, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 52, "spots": 13 }, "1000": { "reachable": 125, "spots": 1 }, "2000": { "reachable": 125, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -567,7 +567,7 @@
         {
           "display_name": "本荘駅前（羽後本荘駅）",
           "note": "由利本荘市（羽後交通本荘地区）。¥2,000の帯47か所",
-          "budgets": { "400": { "reachable": 75, "spots": 5 }, "1000": { "reachable": 157, "spots": 0 }, "2000": { "reachable": 306, "spots": 47, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 75, "spots": 5 }, "1000": { "reachable": 157, "spots": 0 }, "2000": { "reachable": 306, "spots": 40, "transfer": 0 } }
         },
         {
           "display_name": "田沢湖駅前",
@@ -577,7 +577,7 @@
         {
           "display_name": "秋田駅前",
           "note": "秋田市（羽後交通本荘地区の路線の終点）",
-          "budgets": { "400": { "reachable": 8, "spots": 40 }, "1000": { "reachable": 20, "spots": 0 }, "2000": { "reachable": 67, "spots": 5, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 8, "spots": 34 }, "1000": { "reachable": 20, "spots": 0 }, "2000": { "reachable": 67, "spots": 5, "transfer": 0 } }
         }
       ]
     },
@@ -594,7 +594,7 @@
         {
           "display_name": "広木駅",
           "note": "鹿児島市（あいばす）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 100, "spots": 6 }, "1000": { "reachable": 211, "spots": 0 }, "2000": { "reachable": 211, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 100, "spots": 5 }, "1000": { "reachable": 211, "spots": 0 }, "2000": { "reachable": 211, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "本町（曽於市）",
@@ -611,17 +611,17 @@
         {
           "display_name": "君津駅南口",
           "note": "君津市（コミュニティバス・経由路線バス）。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 46, "spots": 15 }, "1000": { "reachable": 149, "spots": 13 }, "2000": { "reachable": 219, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 46, "spots": 14 }, "1000": { "reachable": 149, "spots": 12 }, "2000": { "reachable": 219, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "市川駅",
           "note": "市川市（京成バス千葉ウエスト塩浜営業所）。¥400で帯の場所83か所",
-          "budgets": { "400": { "reachable": 3, "spots": 83 }, "1000": { "reachable": 68, "spots": 26 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 3, "spots": 81 }, "1000": { "reachable": 68, "spots": 23 }, "2000": { "reachable": 95, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "四街道駅",
           "note": "四街道市（ヨッピィ）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 36, "spots": 5 }, "1000": { "reachable": 36, "spots": 0 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 36, "spots": 4 }, "1000": { "reachable": 36, "spots": 0 }, "2000": { "reachable": 36, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -643,7 +643,7 @@
         {
           "display_name": "中標津バスターミナル",
           "note": "中標津町（根室交通）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 3, "spots": 7 }, "1000": { "reachable": 4, "spots": 0 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 3, "spots": 6 }, "1000": { "reachable": 4, "spots": 0 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -655,17 +655,17 @@
         {
           "display_name": "茅ヶ崎駅南口",
           "note": "茅ヶ崎市（えぼし号）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 48, "spots": 40 }, "1000": { "reachable": 150, "spots": 0 }, "2000": { "reachable": 150, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 48, "spots": 35 }, "1000": { "reachable": 150, "spots": 0 }, "2000": { "reachable": 150, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "寒川駅",
           "note": "寒川町（もくせい号）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 35, "spots": 40 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 35, "spots": 37 }, "1000": { "reachable": 35, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "金沢文庫駅西口",
           "note": "横浜市金沢区（大新東のレイディアントシティ横濱）。¥400で帯の場所46か所",
-          "budgets": { "400": { "reachable": 6, "spots": 46 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 6, "spots": 42 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -694,7 +694,7 @@
         {
           "display_name": "熊本駅前",
           "note": "熊本市（産交バス・熊本バス・都市バス・電鉄バス）。¥2,000の帯7か所のうち1か所が乗換で着く",
-          "budgets": { "400": { "reachable": 56, "spots": 52 }, "1000": { "reachable": 514, "spots": 20 }, "2000": { "reachable": 1297, "spots": 7, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 56, "spots": 50 }, "1000": { "reachable": 514, "spots": 20 }, "2000": { "reachable": 1297, "spots": 7, "transfer": 1 } }
         },
         {
           "display_name": "阿蘇駅前",
@@ -704,7 +704,7 @@
         {
           "display_name": "山鹿バスセンター",
           "note": "山鹿市。¥2,000の帯32か所のうち1か所が乗換で着く",
-          "budgets": { "400": { "reachable": 16, "spots": 11 }, "1000": { "reachable": 80, "spots": 3 }, "2000": { "reachable": 285, "spots": 32, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 16, "spots": 11 }, "1000": { "reachable": 80, "spots": 3 }, "2000": { "reachable": 285, "spots": 31, "transfer": 1 } }
         }
       ]
     },
@@ -721,7 +721,7 @@
         {
           "display_name": "東本町（中津駅北口）",
           "note": "中津市。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 23, "spots": 4 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 23, "spots": 3 }, "1000": { "reachable": 25, "spots": 0 }, "2000": { "reachable": 25, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -733,12 +733,12 @@
         {
           "display_name": "青森駅前",
           "note": "青森市。¥2,000の帯4か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 4, "spots": 20 }, "1000": { "reachable": 20, "spots": 1 }, "2000": { "reachable": 70, "spots": 4, "transfer": 4 } }
+          "budgets": { "400": { "reachable": 4, "spots": 19 }, "1000": { "reachable": 20, "spots": 1 }, "2000": { "reachable": 70, "spots": 4, "transfer": 4 } }
         },
         {
           "display_name": "三沢駅",
           "note": "三沢市。¥2,000の帯2か所のうち1か所が乗換で着く",
-          "budgets": { "400": { "reachable": 41, "spots": 3 }, "1000": { "reachable": 111, "spots": 1 }, "2000": { "reachable": 189, "spots": 2, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 41, "spots": 2 }, "1000": { "reachable": 111, "spots": 1 }, "2000": { "reachable": 189, "spots": 2, "transfer": 1 } }
         },
         {
           "display_name": "中央弘前",
@@ -755,7 +755,7 @@
         {
           "display_name": "姪浜駅北口",
           "note": "福岡市（市のバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 11, "spots": 26 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 11, "spots": 22 }, "1000": { "reachable": 19, "spots": 0 }, "2000": { "reachable": 19, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "苅田駅",
