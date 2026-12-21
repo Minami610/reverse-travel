@@ -37,7 +37,7 @@ import { fetchGTFS } from './build-pipeline/fetch-gtfs.js';
 import { parseAndTransform } from './build-pipeline/parse-and-transform.js';
 import { generateRouteDetails } from './build-pipeline/generate-route-details.js';
 import { generateDataSourcesManifest } from './build-pipeline/generate-data-sources-manifest.js';
-import { generateSpotsForRegion } from './build-pipeline/generate-spots-by-region.js';
+import { generateSpotsForRegion, setMaxSplitDepth } from './build-pipeline/generate-spots-by-region.js';
 import { loadOrBuildCatalogSnapshot, recordFetchedFeedVersions } from './build-pipeline/catalog-snapshot.js';
 import { checkLicenseAllowed, checkUsageConditionText } from './build-pipeline/license-check.js';
 import { checkFeedHasFareData } from './build-pipeline/fare-feed-check.js';
@@ -60,6 +60,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const rawGtfsDir = path.join(rootDir, 'data/raw-gtfs');
 const prefBaseDir = path.join(rootDir, 'data/derived/pref');
+
+// 【84】スポットの範囲の分け方の上限を深くする県（Coworkの指示で東京・大阪だけ）
+const DEEP_SPLIT_PREFS = { 13: 8, 27: 8 };
 
 function prefCodeStr(code) {
   return String(code).padStart(2, '0');
@@ -343,6 +346,9 @@ async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }
 
   console.log('\n【ステップ3】観光スポット情報を生成（Wikidata bbox一括取得）');
   const stopsMeta = JSON.parse(fs.readFileSync(path.join(outputDir, 'stops-metadata.json'), 'utf-8'));
+  // 【84】東京（13）・大阪（27）だけ、スポットの範囲の分け方の上限を深さ8にする（中心部が深さ6でもHTTP 500だったため）。
+  // ほかの県は深さ6のまま（設定を変えない）。
+  setMaxSplitDepth(DEEP_SPLIT_PREFS[prefCodeStr(code)] ?? 6);
   const { normalizedOutput, excludedItems, regionItems, suspiciousCheckGaps, suspiciousExclusions } = await generateSpotsForRegion(stopsMeta, { label: prefName });
   if (normalizedOutput.spotsIndex.length === 0) {
     throw new Error(`${prefName}: スポット件数が0件です`);
