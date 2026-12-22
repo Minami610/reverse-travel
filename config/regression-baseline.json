@@ -369,12 +369,12 @@
         {
           "display_name": "伊勢市駅前",
           "note": "伊勢市（三重交通）。¥400で帯の場所76か所",
-          "budgets": { "400": { "reachable": 65, "spots": 75 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 384, "spots": 7, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 65, "spots": 75 }, "1000": { "reachable": 258, "spots": 4 }, "2000": { "reachable": 405, "spots": 7, "transfer": 0 } }
         },
         {
           "display_name": "津駅西口",
           "note": "津市。¥400では行ける駅が0、¥2,000の帯4か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 133, "spots": 6 }, "2000": { "reachable": 267, "spots": 4, "transfer": 4 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 149, "spots": 6 }, "2000": { "reachable": 283, "spots": 4, "transfer": 4 } }
         },
         {
           "display_name": "名張駅前",
