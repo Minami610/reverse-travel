@@ -253,6 +253,13 @@ const MAX_SPLIT_DEPTH = 6; // 6回分割＝最大4096分割で打ち切り
 // 除外統計（件数をログに出すだけ）は今までどおり深さ4まで。深くすると件数を数えるだけのクエリが大きく増え、
 // ビルドが何時間も延びるため。誤除外チェックは欠落を減らしたいのでMAX_SPLIT_DEPTHまで分ける。
 const STATS_MAX_SPLIT_DEPTH = 4;
+// 【84】東京・大阪だけ深さ8まで分ける（Cowork了承）。東京・大阪の中心部は深さ6の範囲（1/4096）でも
+// HTTP 500 が続き、作れなかった。ほかの県は深さ6のまま（setMaxSplitDepth() を呼ぶのは build-prefecture.js の
+// 東京・大阪のときだけ）。分けるのは失敗したときと40秒をこえたときだけなので、取れる項目の集まりは変わらない。
+let maxSplitDepth = MAX_SPLIT_DEPTH;
+export function setMaxSplitDepth(depth) {
+  maxSplitDepth = depth;
+}
 const SIBLING_QUERY_INTERVAL_MS = 800; // 兄弟クエリ間の間隔（WDQSへの配慮）
 // WDQSの応答時間は日によって変動する（同じクエリが1回目504・2回目26秒等）。
 // 成功しても40秒を超えた範囲は「今回はたまたま間に合っただけ」とみなし、
@@ -701,7 +708,7 @@ async function fetchExcludedItemsQueryOnce(bbox, suspiciousOnly) {
  * 上位階層からのフォールバック（itemsWithinBbox）は行わず、諦めた範囲は単に
  * 欠落として警告するだけに留める（本体データには一切影響しない）。
  */
-export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ', gaps = null, maxDepth = MAX_SPLIT_DEPTH } = {}) {
+export async function fetchExcludedItemsForLogging(bbox, { depth = 0, suspiciousOnly = false, label = '除外ログ用クエリ', gaps = null, maxDepth = maxSplitDepth } = {}) {
   let result;
   try {
     result = await fetchExcludedItemsQueryOnce(bbox, suspiciousOnly);
@@ -893,7 +900,7 @@ export async function fetchRegionItemsAdaptive(bbox, options = {}) {
 
   if (result.ok) {
     // 成功はしたが40秒超 → 安定性優先で予防的に分割（この結果は子の失敗時のフォールバックとして温存）
-    if (depth >= MAX_SPLIT_DEPTH) {
+    if (depth >= maxSplitDepth) {
       console.warn(
         `  ⚠️  ${label}（深さ${depth}）: ${result.elapsedMs}ms（40秒超）だが最大分割深度のためこのまま採用`
       );
@@ -906,7 +913,7 @@ export async function fetchRegionItemsAdaptive(bbox, options = {}) {
   }
 
   // 失敗（タイムアウト/5xx、リトライも尽きた）
-  if (depth >= MAX_SPLIT_DEPTH) {
+  if (depth >= maxSplitDepth) {
     failLog.push({ bbox, depth, reason: result.reason, recovered: Boolean(fallbackItems) });
     if (fallbackItems) {
       const recovered = itemsWithinBbox(fallbackItems, bbox);
