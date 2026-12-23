@@ -39,6 +39,12 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const snapshotPath = path.join(__dirname, '../../data/derived/national/gtfs-catalog-snapshot.json');
 const targetOperatorsPath = path.join(__dirname, '../../config/target-operators.json');
+// 【85】gtfs-data.jp に無い（または足りない）県の、直接取得するフィードの一覧
+const directFeedsPath = path.join(__dirname, '../../config/direct-feeds.json');
+function loadDirectFeedsConfig() {
+  if (!fs.existsSync(directFeedsPath)) return {};
+  return JSON.parse(fs.readFileSync(directFeedsPath, 'utf-8')).prefectures || {};
+}
 
 const GTFS_DATA_JP_API_BASE = 'https://api.gtfs-data.jp/v2';
 const GTFS_DATA_JP_USER_AGENT = 'reverse-travel/0.1.0 (contact: reverse-travel-maintainer)';
@@ -215,7 +221,25 @@ export async function loadOrBuildCatalogSnapshot(prefCode, { force = false } = {
 
   const numericCode = Number(prefCode);
   let entry;
-  if (numericCode in DIRECT_FETCH_PREFECTURES) {
+  const directFeeds = loadDirectFeedsConfig()[String(numericCode)];
+  if (directFeeds && !(numericCode in DIRECT_FETCH_PREFECTURES)) {
+    // 【85】config/direct-feeds.json の県。include_gtfs_data_jp なら gtfs-data.jp のフィードもあわせて候補にする
+    const directOperators = directFeeds.operators.map((op) => ({ ...op, source: 'direct' }));
+    if (directOperators.length === 0) throw new Error(`config/direct-feeds.json の県${key}に事業者が1件もありません`);
+    let base = { operators: [], excluded_operators: [] };
+    if (directFeeds.include_gtfs_data_jp) base = await buildGtfsDataJpEntry(numericCode);
+    entry = {
+      pref_code: key,
+      pref_name: PREF_NAMES_BY_CODE[numericCode],
+      snapshot_date: new Date().toISOString().slice(0, 10),
+      operators: [...base.operators, ...directOperators],
+      // 人が見て取り込まないと決めた直接取得のフィード（理由付きで出典画面の「対象外としたデータ」に出す）
+      excluded_operators: [...(base.excluded_operators || []), ...(directFeeds.excluded_operators || [])],
+    };
+    console.log(
+      `✅ カタログスナップショット: 都道府県コード${key}（${entry.pref_name}）を新規取得（直接取得${directOperators.length}件、gtfs-data.jp ${base.operators.length}件、除外${entry.excluded_operators.length}件）`
+    );
+  } else if (numericCode in DIRECT_FETCH_PREFECTURES) {
     entry = buildDirectFetchEntry(numericCode);
     console.log(
       `✅ カタログスナップショット: 都道府県コード${key}（${entry.pref_name}）を新規取得（事業者${entry.operators.length}件、取得元: direct）`

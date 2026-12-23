@@ -44,6 +44,8 @@ function readFeedInfo(rawGtfsDir, operatorId) {
     columns: true,
     // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする
     skip_empty_lines: true,
+    // 【85】見出しの行末に余分なカンマ（空の列）がある（大東市のfare_attributes.txt）ときも止まらないようにする
+    relax_column_count: true,
   });
   // feed_info.txtは仕様上1行のみ。複数行あっても最初の行を決定的に採用する。
   return records[0] || null;

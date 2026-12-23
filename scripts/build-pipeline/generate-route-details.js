@@ -92,7 +92,7 @@ const defaultDerivedDir = path.join(dataDir, 'derived');
 const configPath = path.join(__dirname, '../../config/target-operators.json');
 
 function parseGtfsFile(filePath) {
-  return parse(fs.readFileSync(filePath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true });
+  return parse(fs.readFileSync(filePath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true, relax_column_count: true });
 }
 
 /** "HH:MM:SS" を分に変換（GTFSは24時を超える表記（例: 25:10:00）を許容するため単純加算） */

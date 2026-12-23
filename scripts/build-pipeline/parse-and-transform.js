@@ -592,6 +592,8 @@ function parseGtfsFile(filePath, label) {
     columns: true,
     // 【82】途中の空行（田野町のroutes.txtの4行目）で止まらないようにする
     skip_empty_lines: true,
+    // 【85】見出しの行末に余分なカンマ（空の列）がある（大東市のfare_attributes.txt）ときも止まらないようにする
+    relax_column_count: true,
   });
   console.log(`  - ${label}: 入力 ${records.length} 行`);
 
