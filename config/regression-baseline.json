@@ -768,6 +768,154 @@
           "budgets": { "400": { "reachable": 8, "spots": 6 }, "1000": { "reachable": 29, "spots": 0 }, "2000": { "reachable": 35, "spots": 0, "transfer": 0 } }
         }
       ]
+    },
+    "13": {
+      "pref_name": "東京都",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "立川駅北口",
+          "note": "",
+          "budgets": { "400": { "reachable": 6, "spots": 25 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "神津島港",
+          "note": "",
+          "budgets": { "400": { "reachable": 16, "spots": 4 }, "1000": { "reachable": 17, "spots": 0 }, "2000": { "reachable": 17, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "31": {
+      "pref_name": "鳥取県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "鳥取駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 75, "spots": 37 }, "1000": { "reachable": 399, "spots": 9 }, "2000": { "reachable": 938, "spots": 3, "transfer": 3 } }
+        },
+        {
+          "display_name": "米子駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 39, "spots": 17 }, "1000": { "reachable": 266, "spots": 8 }, "2000": { "reachable": 593, "spots": 7, "transfer": 7 } }
+        },
+        {
+          "display_name": "倉吉駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 33, "spots": 31 }, "1000": { "reachable": 226, "spots": 6 }, "2000": { "reachable": 519, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "34": {
+      "pref_name": "広島県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "広島駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 600, "spots": 9 }, "2000": { "reachable": 1262, "spots": 26, "transfer": 24 } }
+        },
+        {
+          "display_name": "尾道駅前",
+          "note": "",
+          "budgets": { "400": { "reachable": 76, "spots": 37 }, "1000": { "reachable": 243, "spots": 3 }, "2000": { "reachable": 467, "spots": 21, "transfer": 9 } }
+        },
+        {
+          "display_name": "呉駅前",
+          "note": "",
+          "budgets": { "400": { "reachable": 77, "spots": 21 }, "1000": { "reachable": 183, "spots": 2 }, "2000": { "reachable": 500, "spots": 1, "transfer": 0 } }
+        }
+      ]
+    },
+    "41": {
+      "pref_name": "佐賀県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "佐賀駅北口(1)",
+          "note": "",
+          "budgets": { "400": { "reachable": 30, "spots": 31 }, "1000": { "reachable": 567, "spots": 15 }, "2000": { "reachable": 868, "spots": 2, "transfer": 2 } }
+        }
+      ]
+    },
+    "18": {
+      "pref_name": "福井県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "敦賀駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 213, "spots": 61 }, "1000": { "reachable": 214, "spots": 0 }, "2000": { "reachable": 214, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "越前大野駅",
+          "note": "",
+          "budgets": { "400": { "reachable": 46, "spots": 0 }, "1000": { "reachable": 54, "spots": 5 }, "2000": { "reachable": 56, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "29": {
+      "pref_name": "奈良県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "大和八木駅（南）",
+          "note": "",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 18, "spots": 0 }, "2000": { "reachable": 18, "spots": 0, "transfer": 0 } }
+        },
+        {
+          "display_name": "生駒駅南口",
+          "note": "",
+          "budgets": { "400": { "reachable": 34, "spots": 23 }, "1000": { "reachable": 39, "spots": 0 }, "2000": { "reachable": 39, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "27": {
+      "pref_name": "大阪府",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "住道駅中央",
+          "note": "",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 16, "spots": 0 }, "2000": { "reachable": 23, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "45": {
+      "pref_name": "宮崎県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（県の中心の駅と、別の地域の駅）",
+      "departures": [
+        {
+          "display_name": "延岡駅東口",
+          "note": "",
+          "budgets": { "400": { "reachable": 12, "spots": 9 }, "1000": { "reachable": 60, "spots": 5 }, "2000": { "reachable": 60, "spots": 0, "transfer": 0 } }
+        }
+      ]
+    },
+    "47": {
+      "pref_name": "沖縄県",
+      "generated_at": "2026-12-24",
+      "generated_at_note": "【85】で加えた県の代表駅（那覇と、宮古島の駅）",
+      "departures": [
+        {
+          "display_name": "那覇バスターミナル",
+          "note": "",
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 57, "spots": 10 }, "2000": { "reachable": 249, "spots": 2, "transfer": 1 } }
+        },
+        {
+          "display_name": "与那覇（宮古島市）",
+          "note": "",
+          "budgets": { "400": { "reachable": 10, "spots": 6 }, "1000": { "reachable": 69, "spots": 2 }, "2000": { "reachable": 128, "spots": 0, "transfer": 0 } }
+        }
+      ]
     }
   }
 }
