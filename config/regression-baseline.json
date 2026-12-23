@@ -743,7 +743,7 @@
         {
           "display_name": "中央弘前",
           "note": "弘前市（弘南鉄道大鰐線）",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 13, "spots": 2 }, "2000": { "reachable": 13, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 13, "spots": 2 }, "2000": { "reachable": 75, "spots": 0, "transfer": 0 } }
         }
       ]
     },
