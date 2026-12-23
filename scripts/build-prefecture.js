@@ -37,7 +37,8 @@ import { fetchGTFS } from './build-pipeline/fetch-gtfs.js';
 import { parseAndTransform } from './build-pipeline/parse-and-transform.js';
 import { generateRouteDetails } from './build-pipeline/generate-route-details.js';
 import { generateDataSourcesManifest } from './build-pipeline/generate-data-sources-manifest.js';
-import { generateSpotsForRegion, setMaxSplitDepth } from './build-pipeline/generate-spots-by-region.js';
+import { generateSpotsForRegion, setMaxSplitDepth, setSparqlBackend } from './build-pipeline/generate-spots-by-region.js';
+import { fetchQleverDataTimestamp, QLEVER_WIKIDATA_SPARQL } from './build-pipeline/qlever-wikidata.js';
 import { loadOrBuildCatalogSnapshot, recordFetchedFeedVersions } from './build-pipeline/catalog-snapshot.js';
 import { checkLicenseAllowed, checkUsageConditionText } from './build-pipeline/license-check.js';
 import { checkFeedHasFareData } from './build-pipeline/fare-feed-check.js';
@@ -63,6 +64,12 @@ const prefBaseDir = path.join(rootDir, 'data/derived/pref');
 
 // 【84】スポットの範囲の分け方の上限を深くする県（Coworkの指示で東京・大阪だけ）
 const DEEP_SPLIT_PREFS = { 13: 8, 27: 8 };
+// 【85】行き先の取得を WDQS ではなく QLever（Wikidata の写し）で行う県。東京の中心部は WDQS で深さ8まで分けても
+// HTTP 500 が続いた。1/4 の石川の作り直しで WDQS を使うため、東京のために WDQS へ重い問い合わせを送らない（Coworkの指示）。
+// 【85】で新しく作る県（gtfs-data.jp 以外のデータ源の県：福井・大阪・奈良・鳥取・広島・愛媛・佐賀・宮崎・沖縄）も、
+// 同じ理由で QLever にする（迷ったら控えめ。QLever の結果が WDQS と同じになることは香川・富山で確かめた）。
+// 公開中のほかの県は今までどおり WDQS（作り直すときに結果を変えないため）。
+const QLEVER_PREFS = new Set(['13', '18', '27', '29', '31', '34', '38', '41', '45', '47']);
 
 function prefCodeStr(code) {
   return String(code).padStart(2, '0');
@@ -82,7 +89,7 @@ function readFeedInfo(operatorId) {
   if (!fs.existsSync(feedInfoPath)) {
     return { operatorId, feedVersion: null, feedStartDate: null, feedEndDate: null };
   }
-  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true });
+  const records = parse(fs.readFileSync(feedInfoPath, 'utf-8').replace(/\r+\n/g, '\r\n'), { bom: true, columns: true, skip_empty_lines: true, relax_column_count: true });
   const row = records[0];
   return {
     operatorId,
@@ -349,6 +356,15 @@ async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }
   // 【84】東京（13）・大阪（27）だけ、スポットの範囲の分け方の上限を深さ8にする（中心部が深さ6でもHTTP 500だったため）。
   // ほかの県は深さ6のまま（設定を変えない）。
   setMaxSplitDepth(DEEP_SPLIT_PREFS[prefCodeStr(code)] ?? 6);
+  let qleverDataTimestamp = null;
+  if (QLEVER_PREFS.has(prefCodeStr(code))) {
+    setSparqlBackend('qlever');
+    qleverDataTimestamp = await fetchQleverDataTimestamp();
+    console.log(`  🔁 行き先の取得は QLever（${QLEVER_WIKIDATA_SPARQL}）。WDQS には送らない`);
+    console.log(`     データ: ${qleverDataTimestamp.indexName}／足された編集の一番新しい時刻: ${qleverDataTimestamp.latestEdit}`);
+  } else {
+    setSparqlBackend('wdqs');
+  }
   const { normalizedOutput, excludedItems, regionItems, suspiciousCheckGaps, suspiciousExclusions } = await generateSpotsForRegion(stopsMeta, { label: prefName });
   if (normalizedOutput.spotsIndex.length === 0) {
     throw new Error(`${prefName}: スポット件数が0件です`);
@@ -367,6 +383,7 @@ async function buildOnePrefecture(code, { force, acceptDiff, minFeedEnd = null }
   // 取り直せたら空にする（取り直しても残る県は、範囲と件数を報告に書く）
   spotDiff.suspiciousCheckGaps = suspiciousCheckGaps || [];
   spotDiff.suspiciousExclusions = suspiciousExclusions || [];
+  if (qleverDataTimestamp) spotDiff.sparqlSource = { endpoint: QLEVER_WIKIDATA_SPARQL, ...qleverDataTimestamp };
   fs.writeFileSync(path.join(outputDir, 'spot-diff-report.json'), JSON.stringify(spotDiff, null, 2));
 
   if (spotDiff.hasPrevious && spotDiff.removalRatio > SPOT_REMOVAL_RATIO_THRESHOLD && !acceptDiff) {

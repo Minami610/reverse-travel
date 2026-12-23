@@ -1,0 +1,742 @@
+{
+  "description": "【85】gtfs-data.jpに無い県で、事業者・自治体・県のサイトなどが公開しているGTFS-JPを直接取得するための一覧（catalog-snapshot.js が読む）。トークンやアカウントの要らないものだけ。ライセンスはそれぞれのlicense_source_urlのページで人が確かめた。include_gtfs_data_jp が true の県は、gtfs-data.jp のフィード（rid=current）もあわせて候補にする（運賃が無いものは今までどおり理由付きで除外される）。取り込まなかったもの（チャレンジ2026限定・ODPTのトークンが要るもの・ライセンスが許可リストに無いもの・今の版がまだ始まっていないもの）は docs-dev/expansion-plan.md の【85】に書く。",
+  "prefectures": {
+    "18": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "fukuipref.tsuruga_bus",
+          "name": "敦賀市 コミュニティバス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/tsuruga_bus.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.onoshiei_bus",
+          "name": "大野市 市営バス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/onoshiei_bus.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.gtfs_katsuyamashi",
+          "name": "勝山市 コミュニティバス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/gtfs_katsuyamashi.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.echizensi_bus",
+          "name": "越前市 市民バス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/echizensi_bus.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.sakaisi_bus",
+          "name": "坂井市 コミュニティバス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/sakaisi_bus.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.gtfs_fukui_ikedacho_com",
+          "name": "池田町 町営バス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/gtfs_fukui_ikedacho_com.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.gtfs_echizenchou_com",
+          "name": "越前町 コミュニティバス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/gtfs_echizenchou_com.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "fukuipref.wakasa_bus",
+          "name": "若狭町 町営バス",
+          "gtfs_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp_d/fil/wakasa_bus.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "福井県のオープンデータ（GTFS-JP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/gtfs_jp.html",
+          "license_source_note": "福井県のページに「注のあるものを除いて、クリエイティブ・コモンズ表示4.0国際ライセンス」とある（2026-12-24確認）"
+        },
+        {
+          "id": "odpt.keifukubus",
+          "name": "京福バス 路線バス",
+          "gtfs_url": "https://api-public.odpt.org/api/v4/files/odpt/KeifukuBus/keifuku_rosen.zip?date=20261201",
+          "source_category": "operator-direct",
+          "source_category_label": "公共交通オープンデータセンター（トークン不要の公開ファイル）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://ckan.odpt.org/dataset/keifuku_bus_keifuku_rosen",
+          "license_source_note": "公共交通オープンデータセンターのデータセットのページにCC BY 4.0とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "27": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "daitocity.communitybus",
+          "name": "大東市 コミュニティバス",
+          "gtfs_url": "https://www.city.daito.lg.jp/uploaded/attachment/41955.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "大東市のサイトから直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.city.daito.lg.jp/site/kokyokotsu/68741.html",
+          "license_source_note": "大東市のページのライセンスの表示がCC BY 4.0（2026-12-24確認）"
+        }
+      ],
+      "note": "gtfs-data.jpの2フィード（神姫観光 LIMONのGOLDEN ROUTE・かにバス）は片道¥5,000以上の長距離の観光バスで往復¥2,000で行ける所が無く、停留所（金沢駅・高山駅など）が大阪府の出発地として出てしまうため候補にしない（【84】の見送りと同じ判断）"
+    },
+    "29": {
+      "include_gtfs_data_jp": true,
+      "operators": [
+        {
+          "id": "bodik.kashiharacity",
+          "name": "橿原市 コミュニティバス",
+          "gtfs_url": "https://data.bodik.jp/dataset/62293ce7-7172-430d-a76d-eb31020a9b37/resource/465866ec-f455-4528-9912-7f338d452243/download",
+          "source_category": "operator-direct",
+          "source_category_label": "BODIK（ビッグデータ&オープンデータ・イニシアティブ九州）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://data.bodik.jp/dataset/292052_timetable_community_bus",
+          "license_source_note": "BODIKのデータセットのページにCC BY 4.0とある（2026-12-24確認）"
+        },
+        {
+          "id": "bodik.ikomacity",
+          "name": "生駒市 コミュニティバス たけまる号",
+          "gtfs_url": "https://data.bodik.jp/dataset/f305e5a9-a0ee-4d71-8313-2cf7e25bc483/resource/bb299b6f-5560-417d-b183-6d11c0a55726/download",
+          "source_category": "operator-direct",
+          "source_category_label": "BODIK（ビッグデータ&オープンデータ・イニシアティブ九州）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://data.bodik.jp/dataset/292095_1714108666",
+          "license_source_note": "BODIKのデータセットのページにCC BY 4.0とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "31": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "tottoripref.bus1",
+          "name": "日本交通",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/1.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus2",
+          "name": "日ノ丸自動車",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/2.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus3",
+          "name": "鳥取市",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/3.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus4",
+          "name": "岩美町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/4.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus5",
+          "name": "若桜町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/5.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus6",
+          "name": "八頭町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/6.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus7",
+          "name": "三朝町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/7.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus8",
+          "name": "琴浦町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/8.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus11",
+          "name": "南部町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/11.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus12",
+          "name": "日南町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/12.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus13",
+          "name": "日野町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/13.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        },
+        {
+          "id": "tottoripref.bus14",
+          "name": "江府町",
+          "gtfs_url": "https://odp-pref-tottori.tori-info.co.jp/bus_data/14.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "鳥取県オープンデータ（ジョルダン作成）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 2.1 JP（クリエイティブ・コモンズ 表示 2.1 日本）",
+          "license_url": "https://creativecommons.org/licenses/by/2.1/jp/",
+          "license_source_url": "https://odp-pref-tottori.tori-info.co.jp/agreement.html",
+          "license_source_note": "バスのページ（https://odp-pref-tottori.tori-info.co.jp/bus.html）にライセンスの記載はなく、サイトの利用規約に「注があるものを除いてCCライセンス表示2.1日本」とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "34": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "buskyo.mobusta8",
+          "name": "広島電鉄（バス）",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/8/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta9",
+          "name": "広島バス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/9/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta10",
+          "name": "広島交通",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/10/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta11",
+          "name": "芸陽バス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/11/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta12",
+          "name": "備北交通",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/12/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta13",
+          "name": "ボンバス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/13/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta14",
+          "name": "フォーブル",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/14/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta15",
+          "name": "中国ジェイアールバス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/15/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta17",
+          "name": "ささき観光",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/17/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta18",
+          "name": "呉市生活バス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/18/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta19",
+          "name": "廿日市市",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/19/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta53",
+          "name": "おのみちバス",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/53/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.mobusta54",
+          "name": "朝日交通",
+          "gtfs_url": "https://ajt-mobusta-gtfs.mcapps.jp/static/54/current_data.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.etajimabus",
+          "name": "江田島バス",
+          "gtfs_url": "https://gtfs-st.busit.jp/api/etajimabus",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.chugokubus",
+          "name": "中国バス",
+          "gtfs_url": "https://bus-vision.jp/gtfs_v2/chugokubus/gtfsFeed",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        },
+        {
+          "id": "buskyo.tomotetsubus",
+          "name": "鞆鉄道",
+          "gtfs_url": "https://bus-vision.jp/gtfs_v2/tomotetsubus/gtfsFeed",
+          "source_category": "operator-direct",
+          "source_category_label": "広島県バス協会のGTFSオープンデータから直接取得",
+          "source_category_note": null,
+          "license_label": "CC0 1.0（クリエイティブ・コモンズ・ゼロ）",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+          "license_source_url": "https://www.bus-kyo.or.jp/gtfs-open-data",
+          "license_source_note": "広島県バス協会のGTFSオープンデータのページに「クリエイティブ・コモンズ CC0の下に提供」とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "38": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "ozucity.gururin",
+          "name": "大洲市 ぐるりんおおず",
+          "gtfs_url": "https://www.city.ozu.ehime.jp/uploaded/attachment/47696.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "大洲市のサイトから直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.city.ozu.ehime.jp/site/opendata/44871.html",
+          "license_source_note": "大洲市のオープンデータのページのライセンスの表示がCC BY 4.0（2026-12-24確認）"
+        }
+      ]
+    },
+    "41": {
+      "include_gtfs_data_jp": true,
+      "operators": [
+        {
+          "id": "sagabus.saga",
+          "name": "佐賀県のバス（佐賀市交通局・昭和自動車・祐徳自動車・佐賀市・嬉野市）",
+          "gtfs_url": "http://opendata.sagabus.info/saga-current.zip",
+          "source_category": "operator-direct",
+          "source_category_label": "佐賀のバスのオープンデータのサイトから直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "http://opendata.sagabus.info/",
+          "license_source_note": "ページに「クリエイティブ・コモンズ 表示 4.0 国際 ライセンスの下に提供」とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "45": {
+      "include_gtfs_data_jp": false,
+      "operators": [
+        {
+          "id": "bodik.nobeokacity",
+          "name": "延岡市 コミュニティバス",
+          "gtfs_url": "https://data.bodik.jp/dataset/6089397a-8bb5-409b-94e2-f579450207ac/resource/2bcef726-46d5-4721-852f-01d95db04bf5/download",
+          "source_category": "operator-direct",
+          "source_category_label": "BODIK（ビッグデータ&オープンデータ・イニシアティブ九州）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://data.bodik.jp/dataset/20221024_bus-taxi",
+          "license_source_note": "BODIKのデータセットのページにCC BY 4.0とある（2026-12-24確認）"
+        },
+        {
+          "id": "bodik.tsunotown",
+          "name": "都農町 コミュニティバス",
+          "gtfs_url": "https://data.bodik.jp/dataset/130b7f5f-d6e0-493d-a6cf-dae8184a65e5/resource/22040e40-88a9-4bdc-9f20-0caef084f086/download",
+          "source_category": "operator-direct",
+          "source_category_label": "BODIK（ビッグデータ&オープンデータ・イニシアティブ九州）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://data.bodik.jp/dataset/454061_",
+          "license_source_note": "BODIKのデータセットのページにCC BY 4.0とある（2026-12-24確認）"
+        }
+      ]
+    },
+    "47": {
+      "include_gtfs_data_jp": true,
+      "operators": [
+        {
+          "id": "ottop.2360001015810",
+          "name": "東陽バス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/2360001015810",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.9360001013023",
+          "name": "東（あずま）バス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/9360001013023",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.3000020472158",
+          "name": "南城市 Nバス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/3000020472158",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.1000020472093",
+          "name": "名護市 コミュニティバス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/1000020472093",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.7000020473243",
+          "name": "読谷村 コミュニティバス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/7000020473243",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.5000020473286",
+          "name": "中城村 コミュニティバス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/5000020473286",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.5000020472115",
+          "name": "沖縄市 循環バス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/5000020472115",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.7360003005301",
+          "name": "宮古協栄バス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/7360003005301",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.7011501003070",
+          "name": "東京バス（沖縄）",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/7011501003070",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.360005005779",
+          "name": "エアポートシャトル",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/360005005779",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.3360002008754",
+          "name": "カリー観光",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/3360002008754",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.7360001012745",
+          "name": "中央交通",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/7360001012745",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        },
+        {
+          "id": "ottop.4000020473758",
+          "name": "多良間村 村営バス",
+          "gtfs_url": "https://api3.ottop.org/download/gtfs/ooXuXei4op7y/4000020473758",
+          "source_category": "operator-direct",
+          "source_category_label": "沖縄の公共交通オープンデータ（OTTOP）から直接取得",
+          "source_category_note": null,
+          "license_label": "CC BY 4.0（クリエイティブ・コモンズ 表示 4.0 国際）",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+          "license_source_url": "https://www.ottop.org/opendata-feed",
+          "license_source_note": "OTTOPの利用規約（https://ed03df75-bc23-4500-9df5-95a5c7474464.usrfiles.com/ugd/ed03df_48bfea864e684299b4156482e08bd483.pdf、2024年8月版）に「CC BY 4.0」とある。ダウンロードのURLはOTTOPのページ（https://www.ottop.org/opendata-feed）に載っているもの（2026-12-24確認）"
+        }
+      ],
+      "excluded_operators": [
+        {
+          "operator": "ottop.2360001000457",
+          "operator_name": "沖縄バス",
+          "reason": "運賃データが一部の路線だけ（fare_rules.txtの運賃の組が50路線のうち6路線分の454組で、492駅のうち459駅から行き先が出ない）。次の版で運賃が整ったら取り込む"
+        }
+      ]
+    }
+  }
+}

@@ -19,6 +19,7 @@ import {
   calculateDistance,
   isProblematicImage,
 } from './generate-spots.json.js';
+import { qleverQuery } from './qlever-wikidata.js';
 
 function median(values) {
   const sorted = [...values].sort((a, b) => a - b);
@@ -195,7 +196,7 @@ export async function resolveUnresolvedPrefecturesViaFollowUp(items) {
     PREFIX wdt: <http://www.wikidata.org/prop/direct/>
     PREFIX wd: <http://www.wikidata.org/entity/>
     PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    SELECT ?item (GROUP_CONCAT(DISTINCT ?loc2Label; separator="|") AS ?loc2Labels) WHERE {
+    SELECT ?item (GROUP_CONCAT(DISTINCT STR(?loc2Label); separator="|") AS ?loc2Labels) WHERE {
       VALUES ?item { ${values} }
       ?item wdt:P131 ?loc1.
       ?loc1 wdt:P131 ?loc2.
@@ -204,6 +205,24 @@ export async function resolveUnresolvedPrefecturesViaFollowUp(items) {
     GROUP BY ?item
   `;
 
+  if (sparqlBackend === 'qlever') {
+    const r = await qleverQuery(query);
+    if (!r.ok) {
+      console.warn(`   ⚠️  県判定の追加クエリ失敗（QLever）: ${r.reason}（フォールバックのまま続行）`);
+      return { targetCount: targets.length, resolvedCount: 0, elapsedMs: r.elapsedMs || 0 };
+    }
+    const loc2ByQidQ = new Map();
+    for (const binding of r.bindings) {
+      loc2ByQidQ.set(qidFromUri(binding.item.value), splitConcat(binding.loc2Labels?.value));
+    }
+    let resolvedQ = 0;
+    for (const item of targets) {
+      item.loc2Labels = loc2ByQidQ.get(item.id) || [];
+      if (resolvePrefecture(item).pref !== null) resolvedQ += 1;
+    }
+    console.log(`   → 県判定の追加クエリ完了（QLever）: 対象${targets.length}件中${resolvedQ}件を追加解決 (${r.elapsedMs}ms)`);
+    return { targetCount: targets.length, resolvedCount: resolvedQ, elapsedMs: r.elapsedMs };
+  }
   const t0 = Date.now();
   const params = new URLSearchParams({ query, format: 'json' });
   const response = await fetch(WIKIDATA_SPARQL, {
@@ -259,6 +278,19 @@ const STATS_MAX_SPLIT_DEPTH = 4;
 let maxSplitDepth = MAX_SPLIT_DEPTH;
 export function setMaxSplitDepth(depth) {
   maxSplitDepth = depth;
+}
+
+// 【85】問い合わせ先。'wdqs'（query.wikidata.org、今までどおり）か 'qlever'（qlever-wikidata.js）。
+// 'qlever' にするのは build-prefecture.js の QLEVER_PREFS の県（東京）だけ。'qlever' のときは
+// ガードテスト・範囲の取得・県判定の追加の問い合わせ・除外統計・誤除外チェックのすべてを QLever へ送り、
+// WDQS には何も送らない（1/4 の石川の作り直しで WDQS に止められないため）。
+let sparqlBackend = 'wdqs';
+export function setSparqlBackend(backend) {
+  if (!['wdqs', 'qlever'].includes(backend)) throw new Error(`知らない問い合わせ先です: ${backend}`);
+  sparqlBackend = backend;
+}
+export function getSparqlBackend() {
+  return sparqlBackend;
 }
 const SIBLING_QUERY_INTERVAL_MS = 800; // 兄弟クエリ間の間隔（WDQSへの配慮）
 // WDQSの応答時間は日によって変動する（同じクエリが1回目504・2回目26秒等）。
@@ -471,7 +503,8 @@ function parseAllCoordinatesDeterministic(coordinateStrings) {
   const parsed = [];
   const seen = new Set();
   for (const value of coordinateStrings) {
-    const match = value.match(/Point\(([^ ]+) ([^ ]+)\)/);
+    // QLever は "POINT(…)"（大文字）で返すため、大文字・小文字を区別しない（【85】）
+    const match = value.match(/Point\(([^ ]+) ([^ ]+)\)/i);
     if (!match) continue;
     const longitude = parseFloat(match[1]);
     const latitude = parseFloat(match[2]);
@@ -546,7 +579,168 @@ function parseExcludedItems(bindings) {
  * タイムアウト/5xxはリトライ対象。リトライを使い切っても失敗した場合は ok:false を返す
  * （呼び出し側で分割にエスカレーションする）。
  */
+// ───── 【85】QLever で範囲の項目を取り、採用・除外を JS で分ける ─────
+// buildBoxQuery()・buildExcludedItemsQuery() と同じ決まりを、QLever で速く動く小さな問い合わせに分けて組み立てる：
+//   ① 範囲の項目（座標が範囲内・日本語版の記事・日本語の名前・sitelinks）
+//   ② その項目の写真・P31・P131の名前
+//   ③ 除外クラスに当たるか（どの除外クラスか）④ 守護クラスに当たるか ⑤ P31 が「Category:」のクラスか
+// 採用＝⑤でなく、③に当たらないか④に当たるか個別許可。除外＝⑤でなく、③に当たり④に当たらず個別許可でない。
+// 1つの大きな問い合わせにすると QLever は「?anyClass の並べ替え」で時間切れになった（2026-12-24、日比谷の範囲）。
+const QLEVER_VALUES_BATCH = 1500;
+const qleverBoxCache = new Map();
+const QLEVER_PREFIXES = `
+    PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+    PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+    PREFIX wikibase: <http://wikiba.se/ontology#>
+    PREFIX schema: <http://schema.org/>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX wd: <http://www.wikidata.org/entity/>
+`;
+const individualOverrideQidSet = new Set(individualOverrideQids);
+// P31 のクラス → { excluded: 当たる除外クラスの IRI の集合, protected: 守護クラスに当たるか, category: 英語名が「Category:」か }
+const qleverClassCache = new Map();
+const QLEVER_CLASS_BATCH = 2000;
+
+async function qleverClassifyClasses(classQids) {
+  const todo = classQids.filter((c) => !qleverClassCache.has(c));
+  let slowestMs = 0;
+  for (let i = 0; i < todo.length; i += QLEVER_CLASS_BATCH) {
+    const chunk = todo.slice(i, i + QLEVER_CLASS_BATCH);
+    const values = chunk.map((q) => `wd:${q}`).join(' ');
+    const found = new Map(chunk.map((c) => [c, { excluded: new Set(), protected: false, category: false }]));
+    const queries = {
+      excluded: `${QLEVER_PREFIXES}
+        SELECT DISTINCT ?c ?t WHERE { VALUES ?c { ${values} } VALUES ?t { ${excludedClassQids} } ?c wdt:P279* ?t. }`,
+      protected: `${QLEVER_PREFIXES}
+        SELECT DISTINCT ?c WHERE { VALUES ?c { ${values} } VALUES ?t { ${protectedClassQids} } ?c wdt:P279* ?t. }`,
+      category: `${QLEVER_PREFIXES}
+        SELECT DISTINCT ?c WHERE { VALUES ?c { ${values} } ?c rdfs:label ?l.
+          FILTER (LANG(?l) = "en" && STRSTARTS(?l, "Category:")) }`,
+    };
+    for (const [name, query] of Object.entries(queries)) {
+      const r = await qleverQuery(query);
+      if (!r.ok) return { ok: false, reason: `${r.reason}（クラスの判定 ${name}）` };
+      slowestMs = Math.max(slowestMs, r.elapsedMs);
+      for (const b of r.bindings) {
+        const info = found.get(qidFromUri(b.c.value));
+        if (!info) continue;
+        if (name === 'excluded') info.excluded.add(b.t.value);
+        else if (name === 'protected') info.protected = true;
+        else info.category = true;
+      }
+    }
+    for (const [c, info] of found) qleverClassCache.set(c, info);
+  }
+  return { ok: true, elapsedMs: slowestMs };
+}
+
+function qleverClassifyBox(bbox) {
+  const key = [bbox.west, bbox.east, bbox.south, bbox.north].join(',');
+  if (!qleverBoxCache.has(key)) qleverBoxCache.set(key, qleverClassifyBoxUncached(bbox));
+  return qleverBoxCache.get(key);
+}
+
+async function qleverClassifyBoxUncached(bbox) {
+  const a = await qleverQuery(`${QLEVER_PREFIXES}
+    SELECT ?item ?itemLabel ?sitelinks
+      (GROUP_CONCAT(DISTINCT STR(?coordinate); separator="|") AS ?coordinates)
+      (GROUP_CONCAT(DISTINCT STR(?article); separator="|") AS ?articles)
+    WHERE {
+      ?item wdt:P625 ?coordinate.
+      FILTER (geof:longitude(?coordinate) >= ${bbox.west} && geof:longitude(?coordinate) <= ${bbox.east} &&
+              geof:latitude(?coordinate) >= ${bbox.south} && geof:latitude(?coordinate) <= ${bbox.north})
+      ?article schema:about ?item; schema:isPartOf <https://ja.wikipedia.org/>.
+      ?item wikibase:sitelinks ?sitelinks.
+      ?item rdfs:label ?itemLabel. FILTER (LANG(?itemLabel) = "ja")
+    }
+    GROUP BY ?item ?itemLabel ?sitelinks`);
+  if (!a.ok) return { ok: false, reason: a.reason };
+  let slowestMs = a.elapsedMs;
+  const base = a.bindings;
+  const ids = [...new Set(base.map((b) => qidFromUri(b.item.value)))];
+  const details = new Map();
+  for (let i = 0; i < ids.length; i += QLEVER_VALUES_BATCH) {
+    const values = ids.slice(i, i + QLEVER_VALUES_BATCH).map((q) => `wd:${q}`).join(' ');
+    const r = await qleverQuery(`${QLEVER_PREFIXES}
+        SELECT ?item
+          (GROUP_CONCAT(DISTINCT STR(?image); separator="|") AS ?images)
+          (GROUP_CONCAT(DISTINCT STR(?instanceOf); separator="|") AS ?instanceOfs)
+          (GROUP_CONCAT(DISTINCT STR(?loc1Label); separator="|") AS ?loc1Labels)
+        WHERE { VALUES ?item { ${values} }
+          OPTIONAL { ?item wdt:P18 ?image. }
+          OPTIONAL { ?item wdt:P31 ?instanceOf. }
+          OPTIONAL { ?item wdt:P131 ?loc1. ?loc1 rdfs:label ?loc1Label. FILTER(LANG(?loc1Label) = "ja") }
+        } GROUP BY ?item`);
+    if (!r.ok) return { ok: false, reason: `${r.reason}（details）` };
+    slowestMs = Math.max(slowestMs, r.elapsedMs);
+    for (const b of r.bindings) details.set(qidFromUri(b.item.value), b);
+  }
+  // 「項目 wdt:P31/wdt:P279* クラス」は「項目の P31 のどれかが wdt:P279* でクラスにつながる」と同じ。
+  // QLever の1時間あたりの枠（600秒）に収めるため、項目ごとではなく P31 のクラスごとに1回だけ判定して覚える。
+  const classes = new Set();
+  for (const d of details.values()) for (const c of splitConcat(d.instanceOfs?.value)) classes.add(qidFromUri(c));
+  const r2 = await qleverClassifyClasses([...classes]);
+  if (!r2.ok) return { ok: false, reason: r2.reason };
+  slowestMs = Math.max(slowestMs, r2.elapsedMs);
+  const excludedMatches = new Map();
+  const protectedSet = new Set();
+  const categorySet = new Set();
+  for (const qid of ids) {
+    for (const c of splitConcat(details.get(qid)?.instanceOfs?.value).map(qidFromUri)) {
+      const info = qleverClassCache.get(c);
+      if (!info) continue;
+      if (info.excluded.size > 0) {
+        if (!excludedMatches.has(qid)) excludedMatches.set(qid, new Set());
+        for (const t of info.excluded) excludedMatches.get(qid).add(t);
+      }
+      if (info.protected) protectedSet.add(qid);
+      if (info.category) categorySet.add(qid);
+    }
+  }
+
+  const keptBindings = [];
+  const excludedBindings = [];
+  const suspiciousBindings = [];
+  for (const row of base) {
+    const qid = qidFromUri(row.item.value);
+    if (categorySet.has(qid)) continue;
+    const d = details.get(qid) || {};
+    const isExcluded = excludedMatches.has(qid);
+    const isProtected = protectedSet.has(qid);
+    const isOverride = individualOverrideQidSet.has(qid);
+    const binding = {
+      item: row.item,
+      itemLabel: row.itemLabel,
+      sitelinks: row.sitelinks,
+      coordinates: row.coordinates,
+      articles: row.articles,
+      images: d.images,
+      instanceOfs: d.instanceOfs,
+      loc1Labels: d.loc1Labels,
+    };
+    if (!isExcluded || isProtected || isOverride) {
+      keptBindings.push(binding);
+      continue;
+    }
+    const exBinding = { ...binding, matchedExcludedTypes: { value: [...excludedMatches.get(qid)].join('|') } };
+    excludedBindings.push(exBinding);
+    const sitelinks = row.sitelinks?.value ? parseInt(row.sitelinks.value, 10) : 0;
+    if (d.images?.value && sitelinks >= 3) suspiciousBindings.push(exBinding);
+  }
+  return {
+    ok: true,
+    elapsedMs: slowestMs,
+    kept: parseBoxResultItems(keptBindings),
+    excluded: parseExcludedItems(excludedBindings),
+    suspicious: parseExcludedItems(suspiciousBindings),
+  };
+}
+
 async function fetchBoxQueryWithRetry(bbox) {
+  if (sparqlBackend === 'qlever') {
+    const r = await qleverClassifyBox(bbox);
+    return r.ok ? { ok: true, elapsedMs: r.elapsedMs, items: r.kept } : { ok: false, reason: r.reason };
+  }
   for (let attempt = 0; attempt <= BOX_QUERY_MAX_RETRIES; attempt += 1) {
     const query = buildBoxQuery(bbox);
     const params = new URLSearchParams({ query, format: 'json' });
@@ -610,7 +804,21 @@ export async function verifyExclusionGuards() {
   console.log(`🛡️  ガードテスト実行中... (除外QID${excludedQids.length}件 × 守護QID${protectedQids.length}件)`);
   const GUARD_QUERY_MAX_RETRIES = 3;
   const conflicts = [];
-  for (const excludedQid of excludedQids) {
+  // 【85】QLever では、除外クラスごとの165回を1回の問い合わせにまとめる（同じ組み合わせを一度に聞くだけ。
+  // QLever の1時間あたりの枠を、ガードテストだけで使い切らないため）
+  if (sparqlBackend === 'qlever') {
+    const r = await qleverQuery(`
+      PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+      PREFIX wd: <http://www.wikidata.org/entity/>
+      SELECT DISTINCT ?guard ?ex WHERE {
+        VALUES ?guard { ${protectedValues} }
+        VALUES ?ex { ${excludedQids.map((q) => `wd:${q}`).join(' ')} }
+        ?guard wdt:P279* ?ex.
+      }`);
+    if (!r.ok) throw new Error(`ガードテストのクエリに失敗しました（QLever）: ${r.reason}`);
+    for (const b of r.bindings) conflicts.push({ excludedQid: qidFromUri(b.ex.value), guardQid: qidFromUri(b.guard.value) });
+  }
+  for (const excludedQid of sparqlBackend === 'qlever' ? [] : excludedQids) {
     const query = `
       PREFIX wdt: <http://www.wikidata.org/prop/direct/>
       PREFIX wd: <http://www.wikidata.org/entity/>
@@ -622,7 +830,12 @@ export async function verifyExclusionGuards() {
     const params = new URLSearchParams({ query, format: 'json' });
 
     let data = null;
-    for (let attempt = 0; attempt <= GUARD_QUERY_MAX_RETRIES; attempt += 1) {
+    if (sparqlBackend === 'qlever') {
+      const r = await qleverQuery(query);
+      if (!r.ok) throw new Error(`ガードテストのクエリに失敗しました（QLever）: ${r.reason}（excludedQid=${excludedQid}）`);
+      data = { results: { bindings: r.bindings } };
+    }
+    for (let attempt = 0; !data && attempt <= GUARD_QUERY_MAX_RETRIES; attempt += 1) {
       try {
         const response = await fetch(`${WIKIDATA_SPARQL}?${params}`, {
           headers: { Accept: 'application/sparql-results+json', 'User-Agent': WIKIDATA_USER_AGENT },
@@ -682,6 +895,12 @@ export async function verifyExclusionGuards() {
 }
 
 async function fetchExcludedItemsQueryOnce(bbox, suspiciousOnly) {
+  if (sparqlBackend === 'qlever') {
+    const r = await qleverClassifyBox(bbox);
+    return r.ok
+      ? { ok: true, elapsedMs: r.elapsedMs, items: suspiciousOnly ? r.suspicious : r.excluded }
+      : { ok: false, reason: r.reason };
+  }
   const query = buildExcludedItemsQuery(bbox, { suspiciousOnly });
   const params = new URLSearchParams({ query, format: 'json' });
   const t0 = Date.now();

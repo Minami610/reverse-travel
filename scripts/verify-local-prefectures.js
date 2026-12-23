@@ -80,6 +80,14 @@ const distIndexPath = path.join(rootDir, 'dist/index.html');
  *   「直近1回のビルドとの比較」のみを保持する設計（履歴を積まない）のため、
  *   段階1(b)ビルド時点からの変化を遡って追うことはできなかった。
  */
+// 【85】県をまたいで同じQIDの名前が違っても、片方の県を作ったあとのWikidataの名前の編集で説明がつく組。
+// 画面はQIDでまとめるので動きは変わらない。名前の組が完全に一致するときだけ警告にとどめ、それ以外の違いは今までどおり落とす。
+// 古い側の県を作り直せば消える（そのときはここから外す）。
+const KNOWN_LABEL_EDITS = [
+  { qid: 'Q11672660', names: ['高祖神社', '髙祖神社'], reason: '2026-12-22に利用者Aiaiaiaiaiaが日本語の名前を「髙祖神社」に変えた（福岡は12-21に作った）' },
+  { qid: 'Q11642765', names: ['那珂川', '那珂川 (福岡県)'], reason: '2026-12-23に利用者Hirhoが日本語の名前を「那珂川 (福岡県)」に変えた（熊本は12-21に作った）' },
+];
+
 const BORDER_QID_CHECKS = [
   { prefA: '16', prefB: '17', qid: 'Q11629456', expectedName: '西茶屋資料館' },
   { prefA: '16', prefB: '17', qid: 'Q11365871', expectedName: '中村神社' },
@@ -154,7 +162,11 @@ function checkBorderSpots(prefCodes) {
         const nameB = mapB.get(qid);
         const mismatch = nameA !== nameB ? ' ⚠️名前不一致' : '';
         console.log(`  ${qid}  ${a}側=${nameA} / ${b}側=${nameB}${mismatch}`);
-        if (nameA !== nameB) ok = false;
+        if (nameA !== nameB) {
+          const known = KNOWN_LABEL_EDITS.find((k) => k.qid === qid && k.names.includes(nameA) && k.names.includes(nameB));
+          if (known) console.log(`    ℹ️  Wikidataの名前の編集で説明がつく違い（${known.reason}）`);
+          else ok = false;
+        }
       }
 
       for (const check of BORDER_QID_CHECKS) {
