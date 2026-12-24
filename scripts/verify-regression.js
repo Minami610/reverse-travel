@@ -154,6 +154,48 @@ async function checkPrefecture(codeStr, prefBaseline, modules) {
   return failures;
 }
 
+/**
+ * 【86】個別除外（config/spot-config.json の individual_exclusions）の QID が、公開中のどの県の
+ * spots-by-station.json にも無いことを確かめる。1件でもあれば失敗にする。
+ * 【85】で大阪の見直しの個別除外（大阪メモリアルパーク）を大阪のデータにだけ当て、同じ場所を
+ * 持つ奈良のデータに残したまま公開した。個別除外を足したら、その場所を持つすべての県に
+ * 当てる（scripts/expansion/apply-exclusions.mjs）必要がある。
+ * 公開されるもの（docs/data/pref）と、検索の検証が読む正本（data/derived/pref）の両方を見る。
+ */
+function checkIndividualExclusionsAbsent(published) {
+  const cfg = JSON.parse(fs.readFileSync(path.join(rootDir, 'config/spot-config.json'), 'utf-8'));
+  const excluded = new Map((cfg.individual_exclusions?.qids || []).map((x) => [x.qid, x.name]));
+  if (excluded.size === 0) {
+    console.error('❌ 個別除外の一覧が空です（config/spot-config.json を読めていない恐れ）');
+    return 1;
+  }
+  let found = 0;
+  let checkedFiles = 0;
+  for (const code of published) {
+    const codeStr = prefCodeStr(code);
+    for (const base of ['docs/data/pref', 'data/derived/pref']) {
+      const file = path.join(rootDir, base, codeStr, 'spots-by-station.json');
+      if (!fs.existsSync(file)) {
+        console.error(`❌ ${base}/${codeStr}/spots-by-station.json がありません`);
+        found += 1;
+        continue;
+      }
+      const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
+      checkedFiles += 1;
+      (data.spotsIndex || []).forEach((qid, i) => {
+        if (excluded.has(qid)) {
+          console.error(`❌ 個別除外の場所が残っています: ${base}/${codeStr} ${qid} ${data.spots?.[i]?.name ?? ''}（node scripts/expansion/apply-exclusions.mjs ${codeStr} で取り除く）`);
+          found += 1;
+        }
+      });
+    }
+  }
+  if (found === 0) {
+    console.log(`✅ 個別除外${excluded.size}件は、公開中の${published.length}都道府県のどの行き先にもありません（${checkedFiles}ファイル）`);
+  }
+  return found;
+}
+
 async function main() {
   // このスクリプト自身はソース（assets/js・data/derived/pref/配下）を直接読むため
   // dist/index.htmlの古さには影響されないが、「これが通ったから実際に
@@ -202,6 +244,8 @@ async function main() {
     }
     failures += await checkPrefecture(codeStr, prefBaseline, modules);
   }
+
+  failures += checkIndividualExclusionsAbsent(published);
 
   console.log('');
   if (failures > 0) {

@@ -777,7 +777,7 @@
         {
           "display_name": "立川駅北口",
           "note": "",
-          "budgets": { "400": { "reachable": 6, "spots": 25 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 6, "spots": 24 }, "1000": { "reachable": 6, "spots": 0 }, "2000": { "reachable": 6, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "神津島港",
@@ -794,17 +794,17 @@
         {
           "display_name": "鳥取駅",
           "note": "",
-          "budgets": { "400": { "reachable": 75, "spots": 37 }, "1000": { "reachable": 399, "spots": 9 }, "2000": { "reachable": 938, "spots": 3, "transfer": 3 } }
+          "budgets": { "400": { "reachable": 75, "spots": 36 }, "1000": { "reachable": 399, "spots": 9 }, "2000": { "reachable": 938, "spots": 3, "transfer": 3 } }
         },
         {
           "display_name": "米子駅",
           "note": "",
-          "budgets": { "400": { "reachable": 39, "spots": 17 }, "1000": { "reachable": 266, "spots": 8 }, "2000": { "reachable": 593, "spots": 7, "transfer": 7 } }
+          "budgets": { "400": { "reachable": 39, "spots": 17 }, "1000": { "reachable": 266, "spots": 8 }, "2000": { "reachable": 593, "spots": 6, "transfer": 6 } }
         },
         {
           "display_name": "倉吉駅",
           "note": "",
-          "budgets": { "400": { "reachable": 33, "spots": 31 }, "1000": { "reachable": 226, "spots": 6 }, "2000": { "reachable": 519, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 33, "spots": 29 }, "1000": { "reachable": 226, "spots": 6 }, "2000": { "reachable": 519, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -816,17 +816,17 @@
         {
           "display_name": "広島駅",
           "note": "",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 600, "spots": 9 }, "2000": { "reachable": 1262, "spots": 26, "transfer": 24 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 600, "spots": 7 }, "2000": { "reachable": 1262, "spots": 24, "transfer": 23 } }
         },
         {
           "display_name": "尾道駅前",
           "note": "",
-          "budgets": { "400": { "reachable": 76, "spots": 37 }, "1000": { "reachable": 243, "spots": 3 }, "2000": { "reachable": 467, "spots": 21, "transfer": 9 } }
+          "budgets": { "400": { "reachable": 76, "spots": 35 }, "1000": { "reachable": 243, "spots": 3 }, "2000": { "reachable": 467, "spots": 20, "transfer": 9 } }
         },
         {
           "display_name": "呉駅前",
           "note": "",
-          "budgets": { "400": { "reachable": 77, "spots": 21 }, "1000": { "reachable": 183, "spots": 2 }, "2000": { "reachable": 500, "spots": 1, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 77, "spots": 21 }, "1000": { "reachable": 183, "spots": 2 }, "2000": { "reachable": 500, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -838,7 +838,7 @@
         {
           "display_name": "佐賀駅北口(1)",
           "note": "",
-          "budgets": { "400": { "reachable": 30, "spots": 31 }, "1000": { "reachable": 567, "spots": 15 }, "2000": { "reachable": 868, "spots": 2, "transfer": 2 } }
+          "budgets": { "400": { "reachable": 30, "spots": 30 }, "1000": { "reachable": 567, "spots": 15 }, "2000": { "reachable": 868, "spots": 2, "transfer": 2 } }
         }
       ]
     },
@@ -850,7 +850,7 @@
         {
           "display_name": "敦賀駅",
           "note": "",
-          "budgets": { "400": { "reachable": 213, "spots": 61 }, "1000": { "reachable": 214, "spots": 0 }, "2000": { "reachable": 214, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 213, "spots": 59 }, "1000": { "reachable": 214, "spots": 0 }, "2000": { "reachable": 214, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "越前大野駅",
@@ -872,7 +872,7 @@
         {
           "display_name": "生駒駅南口",
           "note": "",
-          "budgets": { "400": { "reachable": 34, "spots": 23 }, "1000": { "reachable": 39, "spots": 0 }, "2000": { "reachable": 39, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 34, "spots": 20 }, "1000": { "reachable": 39, "spots": 0 }, "2000": { "reachable": 39, "spots": 0, "transfer": 0 } }
         }
       ]
     },
@@ -908,12 +908,12 @@
         {
           "display_name": "那覇バスターミナル",
           "note": "",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 57, "spots": 10 }, "2000": { "reachable": 249, "spots": 2, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 57, "spots": 8 }, "2000": { "reachable": 249, "spots": 2, "transfer": 1 } }
         },
         {
           "display_name": "与那覇（宮古島市）",
           "note": "",
-          "budgets": { "400": { "reachable": 10, "spots": 6 }, "1000": { "reachable": 69, "spots": 2 }, "2000": { "reachable": 128, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 10, "spots": 5 }, "1000": { "reachable": 69, "spots": 2 }, "2000": { "reachable": 128, "spots": 0, "transfer": 0 } }
         }
       ]
     }
