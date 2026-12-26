@@ -129,7 +129,7 @@
         {
           "display_name": "長野駅",
           "note": "長野県の県庁所在地。¥2,000の帯16か所のうち12か所が乗換で着く",
-          "budgets": { "400": { "reachable": 23, "spots": 48 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
+          "budgets": { "400": { "reachable": 23, "spots": 47 }, "1000": { "reachable": 178, "spots": 6 }, "2000": { "reachable": 559, "spots": 16, "transfer": 12 } }
         },
         {
           "display_name": "松本バスターミナル",
@@ -150,7 +150,7 @@
         {
           "display_name": "高山濃飛バスセンター",
           "note": "高山市（飛騨）。¥400で216駅に行けるが帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 216, "spots": 0 }, "1000": { "reachable": 413, "spots": 9 }, "2000": { "reachable": 719, "spots": 1, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 216, "spots": 0 }, "1000": { "reachable": 413, "spots": 8 }, "2000": { "reachable": 719, "spots": 1, "transfer": 0 } }
         },
         {
           "display_name": "大垣駅前",
@@ -220,7 +220,7 @@
         {
           "display_name": "八日市駅",
           "note": "東近江市（ちょこっとバス）。¥1,000・¥2,000では帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 151, "spots": 19 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 151, "spots": 18 }, "1000": { "reachable": 186, "spots": 0 }, "2000": { "reachable": 186, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "近江今津駅",
@@ -281,7 +281,7 @@
         {
           "display_name": "いわき駅前",
           "note": "いわき市（新常磐交通）。¥2,000の帯1か所は乗換で着く",
-          "budgets": { "400": { "reachable": 59, "spots": 19 }, "1000": { "reachable": 298, "spots": 8 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 59, "spots": 19 }, "1000": { "reachable": 298, "spots": 7 }, "2000": { "reachable": 506, "spots": 1, "transfer": 1 } }
         },
         {
           "display_name": "富岡駅前",
@@ -374,7 +374,7 @@
         {
           "display_name": "津駅西口",
           "note": "津市。¥400では行ける駅が0、¥2,000の帯4か所はすべて乗換で着く",
-          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 149, "spots": 6 }, "2000": { "reachable": 283, "spots": 4, "transfer": 4 } }
+          "budgets": { "400": { "reachable": 0, "spots": 0 }, "1000": { "reachable": 149, "spots": 5 }, "2000": { "reachable": 283, "spots": 4, "transfer": 4 } }
         },
         {
           "display_name": "名張駅前",
@@ -396,7 +396,7 @@
         {
           "display_name": "豊田市",
           "note": "豊田市（おいでんバス）。¥2,000の帯の場所は0（基準も0）",
-          "budgets": { "400": { "reachable": 73, "spots": 5 }, "1000": { "reachable": 349, "spots": 9 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 73, "spots": 5 }, "1000": { "reachable": 349, "spots": 8 }, "2000": { "reachable": 441, "spots": 0, "transfer": 0 } }
         },
         {
           "display_name": "知多半田駅",
@@ -523,7 +523,7 @@
         {
           "display_name": "山形駅前",
           "note": "山形市。¥2,000の帯25か所のうち6か所が乗換で着く",
-          "budgets": { "400": { "reachable": 44, "spots": 26 }, "1000": { "reachable": 365, "spots": 7 }, "2000": { "reachable": 840, "spots": 22, "transfer": 6 } }
+          "budgets": { "400": { "reachable": 44, "spots": 26 }, "1000": { "reachable": 365, "spots": 6 }, "2000": { "reachable": 840, "spots": 22, "transfer": 6 } }
         },
         {
           "display_name": "鶴岡駅",
@@ -572,7 +572,7 @@
         {
           "display_name": "田沢湖駅前",
           "note": "仙北市（羽後交通田沢湖地区）",
-          "budgets": { "400": { "reachable": 2, "spots": 1 }, "1000": { "reachable": 28, "spots": 3 }, "2000": { "reachable": 54, "spots": 1, "transfer": 0 } }
+          "budgets": { "400": { "reachable": 2, "spots": 1 }, "1000": { "reachable": 28, "spots": 2 }, "2000": { "reachable": 54, "spots": 1, "transfer": 0 } }
         },
         {
           "display_name": "秋田駅前",
@@ -694,7 +694,7 @@
         {
           "display_name": "熊本駅前",
           "note": "熊本市（産交バス・熊本バス・都市バス・電鉄バス）。¥2,000の帯7か所のうち1か所が乗換で着く",
-          "budgets": { "400": { "reachable": 56, "spots": 50 }, "1000": { "reachable": 514, "spots": 20 }, "2000": { "reachable": 1297, "spots": 7, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 56, "spots": 50 }, "1000": { "reachable": 514, "spots": 19 }, "2000": { "reachable": 1297, "spots": 7, "transfer": 1 } }
         },
         {
           "display_name": "阿蘇駅前",
@@ -704,7 +704,7 @@
         {
           "display_name": "山鹿バスセンター",
           "note": "山鹿市。¥2,000の帯32か所のうち1か所が乗換で着く",
-          "budgets": { "400": { "reachable": 16, "spots": 11 }, "1000": { "reachable": 80, "spots": 3 }, "2000": { "reachable": 285, "spots": 31, "transfer": 1 } }
+          "budgets": { "400": { "reachable": 16, "spots": 11 }, "1000": { "reachable": 80, "spots": 2 }, "2000": { "reachable": 285, "spots": 31, "transfer": 1 } }
         }
       ]
     },
